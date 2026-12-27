@@ -83,6 +83,7 @@ object PhoneContract {
     const val shareHiddenWords = 50
     const val shareHiddenWord = 200
     const val shareName = 60
+    const val sharePreviewWaitMs: Long = 3000
     const val takeBackWindowMs: Double = 60000.0
     const val cards = "inf:cards:list"
     const val feed = "inf:feed:recent"

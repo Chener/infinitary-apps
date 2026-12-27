@@ -81,6 +81,7 @@ public enum PhoneContract {
     public static let shareHiddenWords = 50
     public static let shareHiddenWord = 200
     public static let shareName = 60
+    public static let sharePreviewWaitMs = 3000
     public static let takeBackWindowMs: Double = 60000
     public static let cards = "inf:cards:list"
     public static let feed = "inf:feed:recent"
