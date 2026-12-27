@@ -442,7 +442,13 @@ A card's demo recording plays in this app's picture viewer a range at a time (a 
 ## What the first mate asks of a window
 
 A window's own settings are its computer's, so the first mate changes them at the window the captain names, never at its own computer's in their place (the captain's pick on the Settings parity review).
-`app_state` marks those actions, `a window's own` on an area's line and `window: true` on the action's own page: a window's look and layout, update check and channel, key reminder, dictation and speech model (`WINDOW_CHANNELS`, `src/shared/windowAsks.ts`).
+`app_state` marks those actions,
+`a window's own` on an area's line and `window: true` on the action's own page:
+a window's look and layout,
+update check and channel,
+key reminder,
+dictation and speech model (`WINDOW_CHANNELS`,
+`src/shared/windowAsks.ts`).
 The home's Devices (`DeviceTailscaleHub`, `src/core/tailscale/deviceTailscale.ts`) also asks a connected window its local built-in Tailscale channels (`inf:devices:local-tailscale:get`, `:set`, and `:logout` in `WINDOW_CHANNELS`) when that window lists the `computer-tailnet` change, so Settings → Devices on the home or any controlling app can turn built-in Tailscale on or off, open its sign-in link, and sign out for that computer.
 When Move now in this window needs confirmation to carry Secrets, the first mate asks only this paired computer over `inf:view:ask` (`inf:devices:confirm-move`, `move-from-a-view`).
 The window's program checks its pending destination before asking its own approval signer; its page and the first mate's tools cannot call the signer (`docs/secrets.md`, "Remote decisions").

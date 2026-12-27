@@ -734,6 +734,9 @@ export const CORE_LIMITS: Record<string, Record<string, LimitEntry>> = {
     LINE_VALUE_MAX: physical(
       "an area's line gives a longer value's length; the first mate reads it whole on the action's page",
     ),
+    SAME_VALUE_MIN: physical(
+      "nothing is lost: a shorter repeated value is said again, a longer one names the line that shows it",
+    ),
   },
   "src/core/overflow.ts": {
     MESSAGE_EXCERPT_LIMIT: physical("spilled whole to a file; the excerpt carries a pointer to it"),
