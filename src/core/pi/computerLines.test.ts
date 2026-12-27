@@ -131,12 +131,54 @@ describe("the first mate's computers read", () => {
     );
     expect(lines).toEqual([
       "Studio (this-mac, the first mate's own): read 1s ago; processors 75% busy of 14; memory 38.3 GB used of 64.0 GB, pressure normal, 4.7 GB swapped; disk Startup disk 89.3 GB free of 926.4 GB; nobody at it; outside tasks 3.3p 12.7 GB; heavy-run line 1 let in, 3 waiting",
-      "- machine android-avd probe of aaaa1111: 3.3 GB",
+      "- machine android-avd probe of aaaa1111: p unknown 3.3 GB",
       "- aaaa1111: 1.9p 20.3 GB; running 1m asks 2p 8.0 GB",
       "- cccc3333: 0.2 GB; 2 wait, first 0 ahead longest 1h16m asks up to 4p 13.7 GB, capacity, the line has 4.3p 3.7 GB",
       "- bbbb2222: waits 45 ahead 28h54m asks 2p 7.0 GB, priority 3",
       "Laptop (device-2): no reading now (out-of-reach)",
     ]);
+  });
+
+  it("warns only of a disk under pressure, of waits macOS still holds, and says a processor figure is unread", async () => {
+    const seen = structuredClone(view.computers[0]) as unknown as {
+      reading: { observation: Record<string, unknown> & { processes: { tasks: object[] } } };
+      load: Record<string, unknown>;
+    };
+    const { observation } = seen.reading;
+    const volume = { totalBytes: 994_662_584_320, diagnosing: false, growth: [] };
+    observation.disk = {
+      incomplete: false,
+      volumes: [
+        { ...volume, id: 1, freeBytes: 148_391_636_992, state: "unknown" },
+        { ...volume, id: 2, freeBytes: 95_915_495_424, state: "normal" },
+        { ...volume, id: 3, freeBytes: 21_474_836_480, state: "low" },
+      ],
+    };
+    observation.processes.tasks = [
+      { taskId: "dddd4444", processCount: 3, residentBytes: 1_073_741_824 },
+      { taskId: "eeee5555", processCount: 3, residentBytes: 1_073_741_824, cpuCores: 0.01 },
+    ];
+    const wait = { question: "files", program: "node", agoMs: 60_000 };
+    seen.load.privacyWaits = [
+      { ...wait, id: "wait-1", state: "waiting" },
+      { ...wait, id: "wait-2", state: "allowed" },
+      { ...wait, id: "wait-3", state: "stopped" },
+    ];
+    const lines = async () =>
+      (
+        await runAppRead(
+          (async () => ({ computers: [seen] })) as unknown as CoreDispatch,
+          "computers.resources",
+          undefined,
+        )
+      ).split("\n");
+    const [, studio, ...rest] = await lines();
+    expect(studio?.match(/a disk with [^;]*/g)).toEqual(["a disk with 20.0 GB free is low"]);
+    expect(studio).toContain("; 1 programs held by macOS");
+    expect(rest).toContain("- dddd4444: p unknown 1.0 GB");
+    expect(rest).toContain("- eeee5555: 1.0 GB");
+    seen.load.privacyWaits = [{ ...wait, id: "wait-2", state: "allowed" }];
+    expect((await lines())[1]).not.toContain("held by macOS");
   });
 
   it("answers one computer whole by its name in any case or its id, and names them for any other", async () => {

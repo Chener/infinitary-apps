@@ -1,5 +1,6 @@
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { type ComputerResourcesView, memoryHeld } from "@shared/resources";
+import { disksUnderPressure } from "../placed/diskWarning";
 
 /**
  * The computers read as the first mate gets it: one line for each computer and one for each task on
@@ -33,7 +34,11 @@ function age(ms: number): string {
 function shareWords({ cpuCores, graphicsFraction, ...share }: Share): string {
   // i18n-exempt: served to the first mate, a model, never shown
   return [
-    ...(cpuCores !== undefined && cpuCores >= 0.05 ? [`${cpuCores.toFixed(1)}p`] : []),
+    ...(cpuCores === undefined
+      ? ["p unknown"]
+      : cpuCores >= 0.05
+        ? [`${cpuCores.toFixed(1)}p`]
+        : []),
     `${gb(memoryHeld(share))} GB`,
     ...(graphicsFraction === undefined ? [] : [`graphics ${percent(graphicsFraction)}`]),
   ].join(" ");
@@ -78,7 +83,7 @@ function waitingWords(runs: readonly Run[]): string[] {
 
 function readingWords({ observation, memoryUsedBytes, disks, ageMs }: Reading): string[] {
   const { cpu, memory, graphics, disk, processes, someoneUsing } = observation;
-  const warned = disk?.volumes.filter((volume) => volume.state !== "normal") ?? [];
+  const warned = disksUnderPressure(disk?.volumes ?? []);
   const growing = disk?.volumes.flatMap((volume) => volume.growth).length ?? 0;
   // i18n-exempt: served to the first mate, a model, never shown
   return [
@@ -93,7 +98,9 @@ function readingWords({ observation, memoryUsedBytes, disks, ageMs }: Reading): 
     ...warned.map(({ state, freeBytes }) => `a disk with ${gb(freeBytes)} GB free is ${state}`),
     ...(disk?.incomplete ? ["a disk could not be read"] : []),
     ...(growing ? [`${growing} fast-growing files or folders`] : []),
-    ...(disk?.paused?.length ? [`${disk.paused.length} programs paused for disk space`] : []),
+    ...(disk?.paused?.length
+      ? [`${disk.paused.length} programs lately paused for disk space`]
+      : []),
     ...(someoneUsing === undefined ? [] : [someoneUsing ? "someone is using it" : "nobody at it"]),
     ...(processes?.status === "sampled"
       ? [`outside tasks ${shareWords(processes.other)}`]
@@ -103,16 +110,20 @@ function readingWords({ observation, memoryUsedBytes, disks, ageMs }: Reading): 
 
 function lineWords(load: NonNullable<Computer["load"]>): string[] {
   const waiting = load.runs.filter((run) => run.state === "waiting").length;
+  // The list also keeps waits that ended in the last ten minutes.
+  const held = load.privacyWaits?.filter((wait) => wait.state === "waiting").length ?? 0;
   // i18n-exempt: served to the first mate, a model, never shown
   return [
     `heavy-run line ${load.runs.length - waiting} let in, ${waiting} waiting${load.status === "unknown" ? ", as last known, not now" : ""}`,
     ...(load.scheduler === "off" ? ["its scheduler is off"] : []),
     ...(load.stopped ? [`the line is stopped (${load.stopped.cause})`] : []),
     ...(load.captureStops?.length
-      ? [`${load.captureStops.length} programs stopped for opening a device`]
+      ? [`${load.captureStops.length} programs stopped in the last 10m for opening a device`]
       : []),
-    ...(load.privacyWaits?.length ? [`${load.privacyWaits.length} programs held by macOS`] : []),
-    ...(load.crew?.events.length ? [`${load.crew.events.length} crew memory events`] : []),
+    ...(held ? [`${held} programs held by macOS`] : []),
+    ...(load.crew?.events.length
+      ? [`${load.crew.events.length} crew memory events in the last 10m`]
+      : []),
   ];
 }
 
@@ -165,7 +176,7 @@ export function computersNamed(view: ComputerResourcesView, computer: string): C
 export function computersInLines(view: ComputerResourcesView, one: string): string {
   // i18n-exempt: served to the first mate, a model, never shown
   return [
-    `Computers: ${view.computers.length}. Under each, its tasks by id: processors in use (p, left out near 0), memory held, heavy runs with what they ask. ${one} answers one whole, with what these lines leave out: counts of programs, memory by kind, each heavy run by its id with its own wait and ask, each disk's growth and pauses, the macOS file change service.`,
+    `Computers: ${view.computers.length}. Under each, its tasks by id: processors in use (p, left out near 0, unknown where not read), memory held, heavy runs with what they ask. ${one} answers one whole, with what these lines leave out: counts of programs, memory by kind, each heavy run by its id with its own wait and ask, each disk's growth and pauses, the macOS file change service.`,
     ...view.computers.flatMap(computerLines),
   ].join("\n");
 }

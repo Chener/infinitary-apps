@@ -36,22 +36,32 @@ describe("an area's lines", () => {
   });
 
   it("show a value whole, the action that shows the same one, or its length", () => {
-    const rules = { rules: [{ id: "rule-1", name: "Morning review", state: "on" }] };
+    const rules = {
+      rules: [
+        { id: "0d3c5a52-7f0e-4a55-9a1c-2f6f0a4b7c11", name: "Morning review", state: "on" },
+        { id: "5b8e1f0a-3c77-4d0e-8f42-91d6a7c3e205", name: "Weekly crew review", state: "on" },
+        { id: "c4a9d2e6-1b35-46f8-a0d7-6e2b9f815c3a", name: "Daily alpha release", state: "off" },
+      ],
+    };
+    const on = { enabled: true };
     const long = { rules: "x".repeat(LINE_VALUE_MAX) };
-    const [, first, second, third, fourth, fifth] = linesOf([
+    const [, first, second, third, fourth, fifth, sixth, seventh] = linesOf([
       reading("automation-state", rules),
       reading("automation-delete", rules),
       reading("automation-edit", long),
       reading("theme", {}),
       { ...reading("purge", { on: true }), firstmateAllowed: false, allowedNow: false },
+      reading("show-in-dock", on),
+      reading("notifications", on),
     ]);
-    expect(first).toContain(
-      ' Now: {"rules":[{"id":"rule-1","name":"Morning review","state":"on"}]}',
-    );
+    expect(first).toContain('"name":"Weekly crew review","state":"on"}');
     expect(second).toContain(" Now: as automation-state.");
     expect(third).toContain(" Now: 4012 characters, on its page.");
     expect(fourth).not.toContain(" Now: ");
     expect(fifth).toContain(", captain only): ");
     expect(fifth).toContain(' Now: {"on":true}');
+    // Two unrelated switches that are both on: a pointer between them would suggest a link.
+    expect(sixth).toContain(' Now: {"enabled":true}');
+    expect(seventh).toContain(' Now: {"enabled":true}');
   });
 });

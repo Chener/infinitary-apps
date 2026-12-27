@@ -1445,8 +1445,8 @@ function verbExamples(
  * A verb's help, concise or whole. Concise: every flag with its type or JSON
  * shape, whether it is required and its allowed values, required first; the
  * first sentence of the tool's description and of each field's; the forms
- * its flags use and a few examples; and `--full` named once at its end when
- * a description was cut. Whole (`--full`): the same rows with every
+ * its flags use and a few examples; and `--full` named at its end when a
+ * description was cut, with the way to one option's help where the seat has it. Whole (`--full`): the same rows with every
  * description word for word.
  */
 function verbHelpAnswer(
