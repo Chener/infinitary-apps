@@ -1140,6 +1140,16 @@ public enum PhoneMessages {
     public static func `cardPlanCritiqueStartedWords`(`words`: String) -> String { PhoneWords.format("cardPlanCritiqueStartedWords", [`words`]) }
     public static func `cardPlanCritiqueStarting`() -> String { PhoneWords.format("cardPlanCritiqueStarting", []) }
     public static func `cardPlanCritiqueStopped`() -> String { PhoneWords.format("cardPlanCritiqueStopped", []) }
+    public static func `cardPostAnswer`() -> String { PhoneWords.format("cardPostAnswer", []) }
+    public static func `cardPostAsks`() -> String { PhoneWords.format("cardPostAsks", []) }
+    public static func `cardPostChoices`(`count`: Int) -> String { PhoneWords.format("cardPostChoices", [`count`]) }
+    public static func `cardPostName`(`name`: String) -> String { PhoneWords.format("cardPostName", [`name`]) }
+    public static func `cardPostRead`() -> String { PhoneWords.format("cardPostRead", []) }
+    public static func `cardPostShared`() -> String { PhoneWords.format("cardPostShared", []) }
+    public static func `cardPostSharedPair`() -> String { PhoneWords.format("cardPostSharedPair", []) }
+    public static func `cardPostSomeone`() -> String { PhoneWords.format("cardPostSomeone", []) }
+    public static func `cardPostTitle`(`what`: String, `who`: String) -> String { PhoneWords.format("cardPostTitle", [`what`, `who`]) }
+    public static func `cardPostUntil`(`date`: String) -> String { PhoneWords.format("cardPostUntil", [`date`]) }
     public static func `cardQuickAnswer`() -> String { PhoneWords.format("cardQuickAnswer", []) }
     public static func `cardReaderAsksTitle`(`place`: String) -> String { PhoneWords.format("cardReaderAsksTitle", [`place`]) }
     public static func `cardReaderCallChanges`() -> String { PhoneWords.format("cardReaderCallChanges", []) }
@@ -1333,6 +1343,14 @@ public enum PhoneMessages {
     public static func `cardSharePictureNumber`(`number`: String) -> String { PhoneWords.format("cardSharePictureNumber", [`number`]) }
     public static func `cardSharePicturesHeading`() -> String { PhoneWords.format("cardSharePicturesHeading", []) }
     public static func `cardSharePicturesLead`() -> String { PhoneWords.format("cardSharePicturesLead", []) }
+    public static func `cardSharePosts`() -> String { PhoneWords.format("cardSharePosts", []) }
+    public static func `cardSharePostsAdd`() -> String { PhoneWords.format("cardSharePostsAdd", []) }
+    public static func `cardSharePostsFailed`() -> String { PhoneWords.format("cardSharePostsFailed", []) }
+    public static func `cardSharePostsOff`() -> String { PhoneWords.format("cardSharePostsOff", []) }
+    public static func `cardSharePostsOn`() -> String { PhoneWords.format("cardSharePostsOn", []) }
+    public static func `cardSharePostsPicture`(`title`: String) -> String { PhoneWords.format("cardSharePostsPicture", [`title`]) }
+    public static func `cardSharePostsRemove`() -> String { PhoneWords.format("cardSharePostsRemove", []) }
+    public static func `cardSharePostsScripts`() -> String { PhoneWords.format("cardSharePostsScripts", []) }
     public static func `cardSharePreview`() -> String { PhoneWords.format("cardSharePreview", []) }
     public static func `cardShareReading`() -> String { PhoneWords.format("cardShareReading", []) }
     public static func `cardShareRefusedChanged`() -> String { PhoneWords.format("cardShareRefusedChanged", []) }
@@ -11860,6 +11878,16 @@ extension PhoneWords {
         "cardPlanCritiqueStartedWords": ["words"],
         "cardPlanCritiqueStarting": [],
         "cardPlanCritiqueStopped": [],
+        "cardPostAnswer": [],
+        "cardPostAsks": [],
+        "cardPostChoices": ["count"],
+        "cardPostName": ["name"],
+        "cardPostRead": [],
+        "cardPostShared": [],
+        "cardPostSharedPair": [],
+        "cardPostSomeone": [],
+        "cardPostTitle": ["what", "who"],
+        "cardPostUntil": ["date"],
         "cardQuickAnswer": [],
         "cardReaderAsksTitle": ["place"],
         "cardReaderCallChanges": [],
@@ -12053,6 +12081,14 @@ extension PhoneWords {
         "cardSharePictureNumber": ["number"],
         "cardSharePicturesHeading": [],
         "cardSharePicturesLead": [],
+        "cardSharePosts": [],
+        "cardSharePostsAdd": [],
+        "cardSharePostsFailed": [],
+        "cardSharePostsOff": [],
+        "cardSharePostsOn": [],
+        "cardSharePostsPicture": ["title"],
+        "cardSharePostsRemove": [],
+        "cardSharePostsScripts": [],
         "cardSharePreview": [],
         "cardShareReading": [],
         "cardShareRefusedChanged": [],
@@ -21508,6 +21544,7 @@ extension PhoneWords {
         "cardNoteQueued": "count",
         "cardNoteSend": "count",
         "cardPastPictures": "count",
+        "cardPostChoices": "count",
         "cardRecordFoldMessages": "count",
         "cardRecordSpendUnpriced": "responses",
         "cardRevisedPartsNew": "count",

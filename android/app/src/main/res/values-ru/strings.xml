@@ -1463,6 +1463,21 @@
     <string name="cardPlanCritiqueStartedWords">Критика запущена, с вашими словами: %1$s. Эта карточка вернётся, когда критика будет готова.</string>
     <string name="cardPlanCritiqueStarting">Критика: запускается.</string>
     <string name="cardPlanCritiqueStopped">Критика: не выполнена, потому что остановилась до отчёта.</string>
+    <string name="cardPostAnswer">Откройте карточку, чтобы ответить</string>
+    <string name="cardPostAsks">ждёт вашего мнения</string>
+    <plurals name="cardPostChoices">
+        <item quantity="one">%1$s вариант</item>
+        <item quantity="few">%1$s варианта</item>
+        <item quantity="many">%1$s вариантов</item>
+        <item quantity="other">%1$s варианта</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">Откройте карточку, чтобы прочитать</string>
+    <string name="cardPostShared">делится карточкой</string>
+    <string name="cardPostSharedPair">делится сравнением до и после</string>
+    <string name="cardPostSomeone">Кто-то</string>
+    <string name="cardPostTitle">%2$s %1$s</string>
+    <string name="cardPostUntil">Открыто до %1$s</string>
     <string name="cardQuickAnswer">Быстрый ответ</string>
     <string name="cardReaderAsksTitle">Разрешить запись на %1$s и открытие веб-страниц?</string>
     <string name="cardReaderCallChanges">Меняет что-то за пределами вашего проекта.</string>
@@ -1741,6 +1756,14 @@
     <string name="cardSharePictureNumber">Изображение %1$s</string>
     <string name="cardSharePicturesHeading">Изображения</string>
     <string name="cardSharePicturesLead">Текст внутри изображения не распознаётся, поэтому исключите изображение, на котором видно что-то личное. Изображения теряют скрытые метаданные.</string>
+    <string name="cardSharePosts">Превью в постах и чатах</string>
+    <string name="cardSharePostsAdd">Ссылка пока не показывает это превью. Нажмите «Обновить ссылку», чтобы добавить его, а затем снова скопируйте ссылку.</string>
+    <string name="cardSharePostsFailed">Превью не удалось нарисовать, поэтому ссылка показывает ту же картинку, что и любая другая ссылка.</string>
+    <string name="cardSharePostsOff">Ссылка показывает ту же картинку, что и любая другая ссылка. Сервер Infinitary не может прочитать ничего из карточки.</string>
+    <string name="cardSharePostsOn">Каждый, кто видит ссылку, видит эту картинку и заголовок, и приложения могут сохранить их после того, как ссылка закроется. Сервер Infinitary может их прочитать. Карточка остаётся запечатанной.</string>
+    <string name="cardSharePostsPicture">Картинка, которая видна вместе со ссылкой: %1$s</string>
+    <string name="cardSharePostsRemove">Ссылка всё ещё показывает превью. Нажмите «Обновить ссылку», чтобы убрать его.</string>
+    <string name="cardSharePostsScripts">Эта карточка запускает скрипты, поэтому ссылка показывает ту же картинку, что и любая другая ссылка.</string>
     <string name="cardSharePreview">Страница, которую увидят другие</string>
     <string name="cardShareReading">Чтение…</string>
     <string name="cardShareRefusedChanged">Карточка изменилась, пока эта панель была открыта. Проверьте страницу выше и нажмите ещё раз.</string>

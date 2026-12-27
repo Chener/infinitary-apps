@@ -1134,6 +1134,16 @@ cardPlanCritiqueStarted
 cardPlanCritiqueStartedWords	words	
 cardPlanCritiqueStarting		
 cardPlanCritiqueStopped		
+cardPostAnswer		
+cardPostAsks		
+cardPostChoices	count	count
+cardPostName	name	
+cardPostRead		
+cardPostShared		
+cardPostSharedPair		
+cardPostSomeone		
+cardPostTitle	what,who	
+cardPostUntil	date	
 cardQuickAnswer		
 cardReaderAsksTitle	place	
 cardReaderCallChanges		
@@ -1327,6 +1337,14 @@ cardSharePictureLeaveOut
 cardSharePictureNumber	number	
 cardSharePicturesHeading		
 cardSharePicturesLead		
+cardSharePosts		
+cardSharePostsAdd		
+cardSharePostsFailed		
+cardSharePostsOff		
+cardSharePostsOn		
+cardSharePostsPicture	title	
+cardSharePostsRemove		
+cardSharePostsScripts		
 cardSharePreview		
 cardShareReading		
 cardShareRefusedChanged		

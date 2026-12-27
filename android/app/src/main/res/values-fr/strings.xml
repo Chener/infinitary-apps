@@ -1398,6 +1398,20 @@
     <string name="cardPlanCritiqueStartedWords">Critique lancée, avec vos mots : %1$s. Cette carte revient quand la critique est là.</string>
     <string name="cardPlanCritiqueStarting">Critique : en démarrage.</string>
     <string name="cardPlanCritiqueStopped">Critique : pas faite, car elle s’est arrêtée avant son rapport.</string>
+    <string name="cardPostAnswer">Ouvrez la carte pour répondre</string>
+    <string name="cardPostAsks">aimerait votre avis</string>
+    <plurals name="cardPostChoices">
+        <item quantity="one">%1$s choix</item>
+        <item quantity="many">%1$s choix</item>
+        <item quantity="other">%1$s choix</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">Ouvrez la carte pour la lire</string>
+    <string name="cardPostShared">a partagé une carte</string>
+    <string name="cardPostSharedPair">a partagé un avant-après</string>
+    <string name="cardPostSomeone">Quelqu’un</string>
+    <string name="cardPostTitle">%2$s %1$s</string>
+    <string name="cardPostUntil">Actif jusqu’au %1$s</string>
     <string name="cardQuickAnswer">Réponse rapide</string>
     <string name="cardReaderAsksTitle">Autoriser les écritures sur %1$s et des pages web ?</string>
     <string name="cardReaderCallChanges">Change quelque chose en dehors de votre projet.</string>
@@ -1659,6 +1673,14 @@
     <string name="cardSharePictureNumber">Image %1$s</string>
     <string name="cardSharePicturesHeading">Images</string>
     <string name="cardSharePicturesLead">Le texte contenu dans une image n’est pas détecté, alors excluez toute image qui montre quelque chose de privé. Les images perdent leurs métadonnées cachées.</string>
+    <string name="cardSharePosts">Aperçu dans les publications et les discussions</string>
+    <string name="cardSharePostsAdd">Le lien n’affiche pas encore cet aperçu. Appuyez sur « Mettre à jour le lien » pour l’ajouter, puis copiez à nouveau le lien.</string>
+    <string name="cardSharePostsFailed">L’aperçu n’a pas pu être dessiné, le lien affiche donc la même image que tous les autres liens.</string>
+    <string name="cardSharePostsOff">Le lien affiche la même image que tous les autres liens. Le serveur d’Infinitary ne peut rien lire de la carte.</string>
+    <string name="cardSharePostsOn">Toute personne qui voit le lien voit cette image et ce titre, et les apps peuvent les conserver après la fin du lien. Le serveur d’Infinitary peut les lire. La carte reste scellée.</string>
+    <string name="cardSharePostsPicture">L’image affichée avec le lien : %1$s</string>
+    <string name="cardSharePostsRemove">Le lien affiche encore un aperçu. Appuyez sur « Mettre à jour le lien » pour le retirer.</string>
+    <string name="cardSharePostsScripts">Cette carte exécute des scripts, le lien affiche donc la même image que tous les autres liens.</string>
     <string name="cardSharePreview">La page que les gens voient</string>
     <string name="cardShareReading">Lecture…</string>
     <string name="cardShareRefusedChanged">La carte a changé pendant que ce panneau était ouvert. Vérifiez la page ci-dessus, puis appuyez de nouveau.</string>

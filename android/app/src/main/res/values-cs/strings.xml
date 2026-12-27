@@ -1463,6 +1463,21 @@
     <string name="cardPlanCritiqueStartedWords">Kritika spuštěna s vašimi slovy: %1$s. Tato karta se vrátí, až bude kritika hotová.</string>
     <string name="cardPlanCritiqueStarting">Kritika: spouští se.</string>
     <string name="cardPlanCritiqueStopped">Kritika: neproběhla, protože se zastavila dřív, než podala hlášení.</string>
+    <string name="cardPostAnswer">Otevřete kartu a odpovězte</string>
+    <string name="cardPostAsks">chce znát váš názor</string>
+    <plurals name="cardPostChoices">
+        <item quantity="one">%1$s možnost</item>
+        <item quantity="few">%1$s možnosti</item>
+        <item quantity="many">%1$s možnosti</item>
+        <item quantity="other">%1$s možností</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">Otevřete kartu a přečtěte si ji</string>
+    <string name="cardPostShared">sdílí kartu</string>
+    <string name="cardPostSharedPair">sdílí srovnání před a po</string>
+    <string name="cardPostSomeone">Někdo</string>
+    <string name="cardPostTitle">%2$s %1$s</string>
+    <string name="cardPostUntil">Platí do %1$s</string>
     <string name="cardQuickAnswer">Rychlá odpověď</string>
     <string name="cardReaderAsksTitle">Povolit zápisy ve službě %1$s a webové stránky?</string>
     <string name="cardReaderCallChanges">Mění něco mimo váš projekt.</string>
@@ -1741,6 +1756,14 @@
     <string name="cardSharePictureNumber">Obrázek %1$s</string>
     <string name="cardSharePicturesHeading">Obrázky</string>
     <string name="cardSharePicturesLead">Text uvnitř obrázků se neprohledává, proto vynechte obrázek, na kterém je něco soukromého. Obrázky přijdou o svá skrytá metadata.</string>
+    <string name="cardSharePosts">Náhled v příspěvcích a chatech</string>
+    <string name="cardSharePostsAdd">Odkaz tento náhled zatím neukazuje. Stisknutím „Aktualizovat odkaz“ ho přidáte, pak odkaz znovu zkopírujte.</string>
+    <string name="cardSharePostsFailed">Náhled se nepodařilo nakreslit, takže odkaz ukazuje stejný obrázek jako každý jiný odkaz.</string>
+    <string name="cardSharePostsOff">Odkaz ukazuje stejný obrázek jako každý jiný odkaz. Server Infinitary z karty nic nepřečte.</string>
+    <string name="cardSharePostsOn">Každý, kdo uvidí odkaz, uvidí tento obrázek a název a aplikace si je mohou ponechat i po skončení odkazu. Server Infinitary je může přečíst. Karta zůstává zapečetěná.</string>
+    <string name="cardSharePostsPicture">Obrázek zobrazený s odkazem: %1$s</string>
+    <string name="cardSharePostsRemove">Odkaz stále ukazuje náhled. Odeberete ho stisknutím „Aktualizovat odkaz“.</string>
+    <string name="cardSharePostsScripts">Tato karta spouští skripty, takže odkaz ukazuje stejný obrázek jako každý jiný odkaz.</string>
     <string name="cardSharePreview">Stránka, kterou lidé uvidí</string>
     <string name="cardShareReading">Načítání…</string>
     <string name="cardShareRefusedChanged">Karta se změnila, zatímco byl tento panel otevřený. Zkontrolujte stránku výše a stiskněte tlačítko znovu.</string>

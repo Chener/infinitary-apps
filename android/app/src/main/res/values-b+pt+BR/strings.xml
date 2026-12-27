@@ -1398,6 +1398,20 @@
     <string name="cardPlanCritiqueStartedWords">Crítica iniciada, com suas palavras: %1$s. Este cartão volta quando a crítica chegar.</string>
     <string name="cardPlanCritiqueStarting">Crítica: começando.</string>
     <string name="cardPlanCritiqueStopped">Crítica: não feita, porque parou antes de relatar.</string>
+    <string name="cardPostAnswer">Abra o cartão para responder</string>
+    <string name="cardPostAsks">quer sua opinião</string>
+    <plurals name="cardPostChoices">
+        <item quantity="one">%1$s opção</item>
+        <item quantity="many">%1$s opções</item>
+        <item quantity="other">%1$s opções</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">Abra o cartão para ler</string>
+    <string name="cardPostShared">compartilhou um cartão</string>
+    <string name="cardPostSharedPair">compartilhou um antes e depois</string>
+    <string name="cardPostSomeone">Alguém</string>
+    <string name="cardPostTitle">%2$s %1$s</string>
+    <string name="cardPostUntil">Aberto até %1$s</string>
     <string name="cardQuickAnswer">Resposta rápida</string>
     <string name="cardReaderAsksTitle">Permitir escritas em %1$s e páginas da web?</string>
     <string name="cardReaderCallChanges">Muda algo fora do seu projeto.</string>
@@ -1659,6 +1673,14 @@
     <string name="cardSharePictureNumber">Imagem %1$s</string>
     <string name="cardSharePicturesHeading">Imagens</string>
     <string name="cardSharePicturesLead">Texto dentro de uma imagem não é encontrado, então deixe de fora qualquer imagem que mostre algo privado. As imagens perdem seus metadados ocultos.</string>
+    <string name="cardSharePosts">Prévia em posts e chats</string>
+    <string name="cardSharePostsAdd">O link ainda não mostra esta prévia. Clique em “Atualizar link” para adicioná-la e copie o link de novo.</string>
+    <string name="cardSharePostsFailed">Não foi possível desenhar a prévia, então o link mostra a mesma imagem que qualquer outro link.</string>
+    <string name="cardSharePostsOff">O link mostra a mesma imagem que qualquer outro link. O servidor do Infinitary não consegue ler nada do cartão.</string>
+    <string name="cardSharePostsOn">Quem vê o link vê esta imagem e este título, e os apps podem guardá-los depois que o link terminar. O servidor do Infinitary pode lê-los. O cartão continua lacrado.</string>
+    <string name="cardSharePostsPicture">A imagem mostrada com o link: %1$s</string>
+    <string name="cardSharePostsRemove">O link ainda mostra uma prévia. Clique em “Atualizar link” para removê-la.</string>
+    <string name="cardSharePostsScripts">Este cartão executa scripts, então o link mostra a mesma imagem que qualquer outro link.</string>
     <string name="cardSharePreview">A página que as pessoas veem</string>
     <string name="cardShareReading">Lendo…</string>
     <string name="cardShareRefusedChanged">O cartão mudou enquanto este painel estava aberto. Confira a página acima e pressione de novo.</string>

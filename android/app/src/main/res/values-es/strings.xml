@@ -1398,6 +1398,20 @@
     <string name="cardPlanCritiqueStartedWords">Crítica iniciada, con tus palabras: %1$s. Esta tarjeta vuelve cuando llegue la crítica.</string>
     <string name="cardPlanCritiqueStarting">Crítica: empezando.</string>
     <string name="cardPlanCritiqueStopped">Crítica: no se hizo, porque se detuvo antes de informar.</string>
+    <string name="cardPostAnswer">Abre la tarjeta para responder</string>
+    <string name="cardPostAsks">quiere tu opinión</string>
+    <plurals name="cardPostChoices">
+        <item quantity="one">%1$s opción</item>
+        <item quantity="many">%1$s opciones</item>
+        <item quantity="other">%1$s opciones</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">Abre la tarjeta para leerla</string>
+    <string name="cardPostShared">compartió una tarjeta</string>
+    <string name="cardPostSharedPair">compartió un antes y después</string>
+    <string name="cardPostSomeone">Alguien</string>
+    <string name="cardPostTitle">%2$s %1$s</string>
+    <string name="cardPostUntil">Abierto hasta el %1$s</string>
     <string name="cardQuickAnswer">Respuesta rápida</string>
     <string name="cardReaderAsksTitle">¿Permitir escrituras en %1$s y páginas web?</string>
     <string name="cardReaderCallChanges">Cambia algo fuera de tu proyecto.</string>
@@ -1659,6 +1673,14 @@
     <string name="cardSharePictureNumber">Imagen %1$s</string>
     <string name="cardSharePicturesHeading">Imágenes</string>
     <string name="cardSharePicturesLead">El texto dentro de una imagen no se detecta, así que excluye cualquier imagen que muestre algo privado. Las imágenes pierden sus metadatos ocultos.</string>
+    <string name="cardSharePosts">Vista previa en publicaciones y chats</string>
+    <string name="cardSharePostsAdd">El enlace aún no muestra esta vista previa. Pulsa «Actualizar enlace» para añadirla y vuelve a copiar el enlace.</string>
+    <string name="cardSharePostsFailed">No se pudo dibujar la vista previa, así que el enlace muestra la misma imagen que cualquier otro enlace.</string>
+    <string name="cardSharePostsOff">El enlace muestra la misma imagen que cualquier otro enlace. El servidor de Infinitary no puede leer nada de la tarjeta.</string>
+    <string name="cardSharePostsOn">Quien vea el enlace ve esta imagen y este título, y las apps pueden conservarlos después de que el enlace termine. El servidor de Infinitary puede leerlos. La tarjeta sigue sellada.</string>
+    <string name="cardSharePostsPicture">La imagen que se muestra con el enlace: %1$s</string>
+    <string name="cardSharePostsRemove">El enlace todavía muestra una vista previa. Pulsa «Actualizar enlace» para quitarla.</string>
+    <string name="cardSharePostsScripts">Esta tarjeta ejecuta scripts, así que el enlace muestra la misma imagen que cualquier otro enlace.</string>
     <string name="cardSharePreview">La página que ven los demás</string>
     <string name="cardShareReading">Leyendo…</string>
     <string name="cardShareRefusedChanged">La tarjeta cambió mientras este panel estaba abierto. Revisa la página de arriba y vuelve a pulsar.</string>

@@ -1268,6 +1268,18 @@
     <string name="cardPlanCritiqueStartedWords">批評を開始しました（あなたの言葉：%1$s）。批評が届くとこのカードが戻ります。</string>
     <string name="cardPlanCritiqueStarting">批評：開始中。</string>
     <string name="cardPlanCritiqueStopped">批評：未実行。報告の前に止まりました。</string>
+    <string name="cardPostAnswer">カードを開いて回答</string>
+    <string name="cardPostAsks">意見を募集中</string>
+    <plurals name="cardPostChoices">
+        <item quantity="other">%1$sつの選択肢</item>
+    </plurals>
+    <string name="cardPostName">%1$sさんが</string>
+    <string name="cardPostRead">カードを開いて読む</string>
+    <string name="cardPostShared">カードを共有</string>
+    <string name="cardPostSharedPair">前と後を共有</string>
+    <string name="cardPostSomeone">誰かが</string>
+    <string name="cardPostTitle">%2$s%1$s</string>
+    <string name="cardPostUntil">%1$sまで公開</string>
     <string name="cardQuickAnswer">クイック回答</string>
     <string name="cardReaderAsksTitle">%1$s への書き込みと Web ページを許可しますか？</string>
     <string name="cardReaderCallChanges">プロジェクトの外にあるものを変更します。</string>
@@ -1495,6 +1507,14 @@
     <string name="cardSharePictureNumber">画像 %1$s</string>
     <string name="cardSharePicturesHeading">画像</string>
     <string name="cardSharePicturesLead">画像内の文字は検出されないため、個人的な内容が写った画像は除外してください。画像の隠れたメタデータは削除されます。</string>
+    <string name="cardSharePosts">投稿とチャットでのプレビュー</string>
+    <string name="cardSharePostsAdd">リンクにはまだこのプレビューが表示されません。「リンクを更新」を押して追加し、もう一度リンクをコピーしてください。</string>
+    <string name="cardSharePostsFailed">プレビューを描画できなかったため、リンクにはほかのすべてのリンクと同じ画像が表示されます。</string>
+    <string name="cardSharePostsOff">リンクには、ほかのすべてのリンクと同じ画像が表示されます。Infinitary のサーバーはカードの内容を何も読み取れません。</string>
+    <string name="cardSharePostsOn">リンクを見た人には、この画像とタイトルが表示されます。リンクの終了後もアプリに残ることがあります。Infinitary のサーバーはこの 2 つを読み取れます。カードは封をされたままです。</string>
+    <string name="cardSharePostsPicture">リンクとともに表示される画像: %1$s</string>
+    <string name="cardSharePostsRemove">リンクにはまだプレビューが表示されます。「リンクを更新」を押すと取り除けます。</string>
+    <string name="cardSharePostsScripts">このカードはスクリプトを実行するため、リンクにはほかのすべてのリンクと同じ画像が表示されます。</string>
     <string name="cardSharePreview">相手に表示されるページ</string>
     <string name="cardShareReading">読み込み中…</string>
     <string name="cardShareRefusedChanged">このパネルを開いている間にカードが変わりました。上のページを確認してから、もう一度押してください。</string>

@@ -1303,6 +1303,26 @@
       <string>Obrázky: %2$@</string>
     </dict>
   </dict>
+  <key>cardPostChoices</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld možnost</string>
+      <key>few</key>
+      <string>%1$ld možnosti</string>
+      <key>many</key>
+      <string>%1$ld možnosti</string>
+      <key>other</key>
+      <string>%1$ld možností</string>
+    </dict>
+  </dict>
   <key>cardRecordFoldMessages</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

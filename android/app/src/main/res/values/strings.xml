@@ -1333,6 +1333,19 @@
     <string name="cardPlanCritiqueStartedWords">Critique started, with your words: %1$s. This card comes back when the critique is in.</string>
     <string name="cardPlanCritiqueStarting">Critique: starting.</string>
     <string name="cardPlanCritiqueStopped">Critique: not run, because it stopped before it reported.</string>
+    <string name="cardPostAnswer">Open the card to answer</string>
+    <string name="cardPostAsks">wants your input</string>
+    <plurals name="cardPostChoices">
+        <item quantity="one">%1$s choice</item>
+        <item quantity="other">%1$s choices</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">Open the card to read it</string>
+    <string name="cardPostShared">shared a card</string>
+    <string name="cardPostSharedPair">shared a before and after</string>
+    <string name="cardPostSomeone">Someone</string>
+    <string name="cardPostTitle">%2$s %1$s</string>
+    <string name="cardPostUntil">Open until %1$s</string>
     <string name="cardQuickAnswer">Quick answer</string>
     <string name="cardReaderAsksTitle">Allow writes on %1$s and web pages?</string>
     <string name="cardReaderCallChanges">Changes something outside your project.</string>
@@ -1577,6 +1590,14 @@
     <string name="cardSharePictureNumber">Picture %1$s</string>
     <string name="cardSharePicturesHeading">Pictures</string>
     <string name="cardSharePicturesLead">Text inside a picture is not found, so leave out a picture that shows something private. Pictures lose their hidden metadata.</string>
+    <string name="cardSharePosts">Preview in posts and chats</string>
+    <string name="cardSharePostsAdd">The link does not show this preview yet. Press Update link to add it, then copy the link again.</string>
+    <string name="cardSharePostsFailed">The preview could not be drawn, so the link shows the same picture as every other link.</string>
+    <string name="cardSharePostsOff">The link shows the same picture as every other link. Nothing of the card is readable to Infinitary’s server.</string>
+    <string name="cardSharePostsOn">Anyone who sees the link sees this picture and title, and apps may keep them after the link ends. Infinitary’s server can read them. The card stays sealed.</string>
+    <string name="cardSharePostsPicture">The picture shown with the link: %1$s</string>
+    <string name="cardSharePostsRemove">The link still shows a preview. Press Update link to take it away.</string>
+    <string name="cardSharePostsScripts">This card runs scripts, so the link shows the same picture as every other link.</string>
     <string name="cardSharePreview">The page people see</string>
     <string name="cardShareReading">Reading…</string>
     <string name="cardShareRefusedChanged">The card changed while this panel was open. Check the page above, then press again.</string>

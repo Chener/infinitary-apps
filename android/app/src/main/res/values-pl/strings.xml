@@ -1463,6 +1463,21 @@
     <string name="cardPlanCritiqueStartedWords">Krytyka uruchomiona, z twoimi słowami: %1$s. Ta karta wróci, gdy krytyka będzie gotowa.</string>
     <string name="cardPlanCritiqueStarting">Krytyka: uruchamianie.</string>
     <string name="cardPlanCritiqueStopped">Krytyka: nie uruchomiono, bo zatrzymała się przed złożeniem raportu.</string>
+    <string name="cardPostAnswer">Otwórz kartę, aby odpowiedzieć</string>
+    <string name="cardPostAsks">prosi o twoją opinię</string>
+    <plurals name="cardPostChoices">
+        <item quantity="one">%1$s opcja</item>
+        <item quantity="few">%1$s opcje</item>
+        <item quantity="many">%1$s opcji</item>
+        <item quantity="other">%1$s opcji</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">Otwórz kartę, aby ją przeczytać</string>
+    <string name="cardPostShared">udostępnia kartę</string>
+    <string name="cardPostSharedPair">udostępnia porównanie przed i po</string>
+    <string name="cardPostSomeone">Ktoś</string>
+    <string name="cardPostTitle">%2$s %1$s</string>
+    <string name="cardPostUntil">Otwarte do %1$s</string>
     <string name="cardQuickAnswer">Szybka odpowiedź</string>
     <string name="cardReaderAsksTitle">Zezwolić na zapisy w serwisie %1$s i na strony internetowe?</string>
     <string name="cardReaderCallChanges">Zmienia coś poza twoim projektem.</string>
@@ -1741,6 +1756,14 @@
     <string name="cardSharePictureNumber">Obraz %1$s</string>
     <string name="cardSharePicturesHeading">Obrazy</string>
     <string name="cardSharePicturesLead">Tekst wewnątrz obrazu nie jest wykrywany, więc pomiń obraz, który pokazuje coś prywatnego. Obrazy tracą ukryte metadane.</string>
+    <string name="cardSharePosts">Podgląd w postach i czatach</string>
+    <string name="cardSharePostsAdd">Link jeszcze nie pokazuje tego podglądu. Naciśnij „Zaktualizuj link”, aby go dodać, a potem skopiuj link ponownie.</string>
+    <string name="cardSharePostsFailed">Nie udało się narysować podglądu, więc link pokazuje ten sam obraz co każdy inny link.</string>
+    <string name="cardSharePostsOff">Link pokazuje ten sam obraz co każdy inny link. Serwer Infinitary nie może odczytać niczego z karty.</string>
+    <string name="cardSharePostsOn">Każdy, kto widzi link, widzi ten obraz i tytuł, a aplikacje mogą je zachować po zakończeniu linku. Serwer Infinitary może je odczytać. Karta pozostaje zapieczętowana.</string>
+    <string name="cardSharePostsPicture">Obraz pokazywany z linkiem: %1$s</string>
+    <string name="cardSharePostsRemove">Link nadal pokazuje podgląd. Naciśnij „Zaktualizuj link”, aby go usunąć.</string>
+    <string name="cardSharePostsScripts">Ta karta uruchamia skrypty, więc link pokazuje ten sam obraz co każdy inny link.</string>
     <string name="cardSharePreview">Strona, którą zobaczą inni</string>
     <string name="cardShareReading">Odczytywanie…</string>
     <string name="cardShareRefusedChanged">Karta zmieniła się, gdy ten panel był otwarty. Sprawdź stronę powyżej i naciśnij ponownie.</string>

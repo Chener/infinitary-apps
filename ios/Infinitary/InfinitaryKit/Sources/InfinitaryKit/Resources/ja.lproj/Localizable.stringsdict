@@ -913,6 +913,20 @@
       <string>画像：%2$@</string>
     </dict>
   </dict>
+  <key>cardPostChoices</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ldつの選択肢</string>
+    </dict>
+  </dict>
   <key>cardRecordFoldMessages</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

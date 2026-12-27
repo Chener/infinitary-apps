@@ -1563,6 +1563,30 @@
       <string>الصور: %2$@</string>
     </dict>
   </dict>
+  <key>cardPostChoices</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld خيار</string>
+      <key>one</key>
+      <string>خيار واحد</string>
+      <key>two</key>
+      <string>خياران</string>
+      <key>few</key>
+      <string>%1$ld خيارات</string>
+      <key>many</key>
+      <string>%1$ld خيارًا</string>
+      <key>other</key>
+      <string>%1$ld خيار</string>
+    </dict>
+  </dict>
   <key>cardRecordFoldMessages</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

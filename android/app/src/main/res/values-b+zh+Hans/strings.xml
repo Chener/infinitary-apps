@@ -1268,6 +1268,18 @@
     <string name="cardPlanCritiqueStartedWords">评审已开始，附上你的话：%1$s。评审结果出来后，这张卡片会回来。</string>
     <string name="cardPlanCritiqueStarting">评审：正在开始。</string>
     <string name="cardPlanCritiqueStopped">评审：未进行，因为它在报告前停止了。</string>
+    <string name="cardPostAnswer">打开卡片回答</string>
+    <string name="cardPostAsks">想听听你的意见</string>
+    <plurals name="cardPostChoices">
+        <item quantity="other">%1$s 个选项</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">打开卡片阅读</string>
+    <string name="cardPostShared">分享了一张卡片</string>
+    <string name="cardPostSharedPair">分享了前后对比</string>
+    <string name="cardPostSomeone">有人</string>
+    <string name="cardPostTitle">%2$s%1$s</string>
+    <string name="cardPostUntil">有效至 %1$s</string>
     <string name="cardQuickAnswer">快速回答</string>
     <string name="cardReaderAsksTitle">允许在 %1$s 上写入并打开网页吗？</string>
     <string name="cardReaderCallChanges">更改你项目之外的内容。</string>
@@ -1495,6 +1507,14 @@
     <string name="cardSharePictureNumber">图片 %1$s</string>
     <string name="cardSharePicturesHeading">图片</string>
     <string name="cardSharePicturesLead">图片中的文字无法被找到，所以请排除显示了私人内容的图片。图片会去掉其中隐藏的元数据。</string>
+    <string name="cardSharePosts">帖子和聊天中的预览</string>
+    <string name="cardSharePostsAdd">链接还没有显示这个预览。点按“更新链接”添加，然后重新复制链接。</string>
+    <string name="cardSharePostsFailed">无法绘制预览，所以链接显示的图片与其他所有链接相同。</string>
+    <string name="cardSharePostsOff">链接显示的图片与其他所有链接相同。Infinitary 的服务器无法读取卡片的任何内容。</string>
+    <string name="cardSharePostsOn">任何看到链接的人都会看到这张图片和标题，链接结束后，应用仍可能保留它们。Infinitary 的服务器可以读取这两项。卡片始终保持密封。</string>
+    <string name="cardSharePostsPicture">随链接显示的图片：%1$s</string>
+    <string name="cardSharePostsRemove">链接仍在显示预览。点按“更新链接”即可移除。</string>
+    <string name="cardSharePostsScripts">这张卡片会运行脚本，所以链接显示的图片与其他所有链接相同。</string>
     <string name="cardSharePreview">别人看到的页面</string>
     <string name="cardShareReading">正在读取…</string>
     <string name="cardShareRefusedChanged">此面板打开期间卡片已更改。请检查上方的页面，然后再按一次。</string>

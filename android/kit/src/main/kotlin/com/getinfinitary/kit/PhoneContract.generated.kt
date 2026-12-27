@@ -52,8 +52,6 @@ object PhoneContract {
     const val callOutput = "call-output"
     const val callVoiceCardIds = "call-voice-card-ids"
     const val callBetweenParts = "call-between-parts"
-    const val callTurns = "call-turns"
-    const val callTurnsKept = 6
     const val callLive = "inf:call:live"
     const val callAudioInRate = 16000
     const val callAudioOutRate = 24000
@@ -79,7 +77,7 @@ object PhoneContract {
     const val outputReport = "output-report"
     const val cardLinks = "card-links"
     const val cardLinkInput = "card-link-input"
-    val voiceCardActs = listOf("card.pick", "card.type", "card.press", "card.confirm", "card.reply").toSet()
+    const val cardLinkPreviews = "card-link-previews"
     const val shareLinks = 10
     const val shareDays = 30
     const val shareHiddenWords = 50
@@ -214,6 +212,8 @@ enum class PhoneRequest(val raw: String) {
     `cardLinks`("inf:card-links:get"),
     `cardLinkCard`("inf:card-links:card"),
     `cardLinkPreview`("inf:card-links:preview"),
+    `cardLinkPost`("inf:card-links:post"),
+    `cardLinkPostSwitch`("inf:card-links:post-switch"),
     `cardLinkCreate`("inf:card-links:create"),
     `cardLinkUpdate`("inf:card-links:update"),
     `cardLinkEnd`("inf:card-links:end"),
@@ -226,7 +226,7 @@ enum class PhoneRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `runbookRemove`, `addedUpdate`, `addedTurnOn`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `callOutput`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `runbookRemove`, `addedUpdate`, `addedTurnOn`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `callOutput`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkPostSwitch`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
             else -> false
         }
 

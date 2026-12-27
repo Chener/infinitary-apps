@@ -1333,6 +1333,19 @@
     <string name="cardPlanCritiqueStartedWords">Kritik gestartet, mit deinen Worten: %1$s. Diese Karte kommt zurück, sobald die Kritik da ist.</string>
     <string name="cardPlanCritiqueStarting">Kritik: startet.</string>
     <string name="cardPlanCritiqueStopped">Kritik: nicht gelaufen, weil sie vor ihrem Bericht anhielt.</string>
+    <string name="cardPostAnswer">Öffne die Karte, um zu antworten</string>
+    <string name="cardPostAsks">möchte deine Meinung</string>
+    <plurals name="cardPostChoices">
+        <item quantity="one">%1$s Option</item>
+        <item quantity="other">%1$s Optionen</item>
+    </plurals>
+    <string name="cardPostName">%1$s</string>
+    <string name="cardPostRead">Öffne die Karte, um sie zu lesen</string>
+    <string name="cardPostShared">hat eine Karte geteilt</string>
+    <string name="cardPostSharedPair">hat ein Vorher und Nachher geteilt</string>
+    <string name="cardPostSomeone">Jemand</string>
+    <string name="cardPostTitle">%2$s %1$s</string>
+    <string name="cardPostUntil">Offen bis zum %1$s</string>
     <string name="cardQuickAnswer">Schnelle Antwort</string>
     <string name="cardReaderAsksTitle">Schreibzugriffe auf %1$s und Webseiten erlauben?</string>
     <string name="cardReaderCallChanges">Ändert etwas außerhalb deines Projekts.</string>
@@ -1577,6 +1590,14 @@
     <string name="cardSharePictureNumber">Bild %1$s</string>
     <string name="cardSharePicturesHeading">Bilder</string>
     <string name="cardSharePicturesLead">Text in einem Bild wird nicht gefunden, lass also jedes Bild weg, das etwas Privates zeigt. Bilder verlieren ihre versteckten Metadaten.</string>
+    <string name="cardSharePosts">Vorschau in Beiträgen und Chats</string>
+    <string name="cardSharePostsAdd">Der Link zeigt diese Vorschau noch nicht. Drücke auf „Link aktualisieren“, um sie hinzuzufügen, und kopiere den Link dann noch einmal.</string>
+    <string name="cardSharePostsFailed">Die Vorschau konnte nicht gezeichnet werden, daher zeigt der Link dasselbe Bild wie jeder andere Link.</string>
+    <string name="cardSharePostsOff">Der Link zeigt dasselbe Bild wie jeder andere Link. Der Server von Infinitary kann nichts von der Karte lesen.</string>
+    <string name="cardSharePostsOn">Wer den Link sieht, sieht dieses Bild und diesen Titel, und Apps können beides behalten, nachdem der Link endet. Der Server von Infinitary kann beides lesen. Die Karte bleibt versiegelt.</string>
+    <string name="cardSharePostsPicture">Das Bild, das mit dem Link erscheint: %1$s</string>
+    <string name="cardSharePostsRemove">Der Link zeigt noch eine Vorschau. Drücke auf „Link aktualisieren“, um sie zu entfernen.</string>
+    <string name="cardSharePostsScripts">Diese Karte führt Skripte aus, daher zeigt der Link dasselbe Bild wie jeder andere Link.</string>
     <string name="cardSharePreview">Die Seite, die andere sehen</string>
     <string name="cardShareReading">Wird gelesen …</string>
     <string name="cardShareRefusedChanged">Die Karte hat sich geändert, während dieses Feld offen war. Prüfe die Seite oben und drücke dann erneut.</string>
