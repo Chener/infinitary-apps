@@ -43,8 +43,9 @@ import { foundListings, LISTINGS_READ, listingAsk, listingSearchArgs } from "./l
  *
  * A read the window's read catalog already names (`readCatalog`,
  * src/shared/reads.ts) is run through that entry's own args and request, so
- * the first mate and a panel read the same thing the same way; only
- * `computers.resources` takes an arg of its own, which narrows its answer. The rest read
+ * the first mate and a panel read the same thing the same way;
+ * `computers.resources` and `automation.history` also take an arg of their own,
+ * which narrows the answer. The rest read
  * a core channel Settings already asks, and are the first mate's alone: a
  * catalog entry would also open them to panels, which is a separate choice.
  */
