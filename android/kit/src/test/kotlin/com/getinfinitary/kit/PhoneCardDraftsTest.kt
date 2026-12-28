@@ -9,6 +9,9 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -69,7 +72,7 @@ class PhoneCardDraftsTest {
             draft = draft.copy(revision = revision, answers = answers, words = words ?: draft.words)
             return JsonObject(mapOf("draft" to json(mapOf(
                 "cardId" to draft.cardId, "lifecycle" to draft.lifecycle, "revision" to draft.revision,
-                "answers" to draft.answers, "words" to draft.words, "notes" to draft.notes,
+                "answers" to draft.answers, "words" to draft.words, "notes" to draft.notes, "unsentPicks" to draft.unsentPicks,
             ))))
         }
 
@@ -125,10 +128,7 @@ class PhoneCardDraftsTest {
     private fun TestScope.typedIn(words: String): Pair<Home, Kept> {
         val kept = Kept(PhoneCardDraft(CARD, "open-1", 1, listOf(SOUTH, crewNote(words))))
         val home = Home(this, kept)
-        home.drafts.cards(listOf(PhoneCard.read(json(mapOf(
-            "id" to CARD, "lifecycleId" to "open-1", "title" to "Pick one", "author" to "firstmate",
-            "body" to "<p>Pick one</p>", "actions" to emptyList<Any>(),
-        )))))
+        home.drafts.cards(listOf(card()))
         home.drafts.welcome(listOf(kept.draft))
         home.settle()
         return home to kept
@@ -270,8 +270,64 @@ class PhoneCardDraftsTest {
         assertEquals(42, cases)
     }
 
+    /**
+     * Intent (docs/card-authoring.md, "What you left on a card that ended"): words typed as the card ends go to its draft,
+     * and the phone offers Send my answers while a pick, words or a note is not sent, on an ended card only.
+     */
+    @Test fun anEndedCardKeepsWhatWasTypedAsItEndedAndOffersToSendIt() = runTest {
+        val (home, kept) = typedIn("Bring the chart")
+        assertFalse(home.drafts.sendsAnswers(CARD))
+        home.drafts.type(CARD, "After the morning tide")
+        home.drafts.cards(listOf(card(ended = true)))
+        kept.draft = kept.draft.copy(unsentPicks = 2)
+        home.drafts.welcome(listOf(kept.draft))
+        assertEquals("After the morning tide", home.drafts.words.value[CARD])
+        home.quiet()
+        assertEquals("After the morning tide", kept.draft.words)
+        assertEquals(2, home.drafts.unsentPicks.value[CARD])
+        assertTrue(home.drafts.sendsAnswers(CARD))
+        // The reply took the words, and the computer counts its picks as sent.
+        home.drafts.type(CARD, "")
+        home.quiet()
+        kept.draft = kept.draft.copy(revision = kept.draft.revision + 1, unsentPicks = 0)
+        home.drafts.heard(kept.draft)
+        assertFalse(home.drafts.sendsAnswers(CARD))
+        // Close takes the card from the computer's cards, and all it held here goes with it.
+        home.drafts.cards(emptyList())
+        assertNull(home.drafts.answers.value[CARD])
+        assertNull(home.drafts.unsentPicks.value[CARD])
+    }
+
+    /**
+     * Intent (the same section): a computer that keeps no ended card's draft leaves the phone's own picks and words as they
+     * are, and the phone offers Close alone.
+     */
+    @Test fun anEndedCardWithNoDraftOnTheComputerKeepsWhatThePhoneHolds() = runTest {
+        val (home, kept) = typedIn("Bring the chart")
+        home.drafts.type(CARD, "After the morning tide")
+        home.quiet()
+        val picks = kept.draft.answers
+        home.drafts.cards(listOf(card(ended = true)))
+        home.drafts.welcome(emptyList())
+        home.quiet()
+        assertEquals(JsonArray(picks), home.drafts.answers.value[CARD])
+        assertEquals("After the morning tide", home.drafts.words.value[CARD])
+        assertFalse(home.drafts.sendsAnswers(CARD))
+    }
+
     private companion object {
         const val CARD = "card-1"
+
+        fun card(ended: Boolean = false): PhoneCard = PhoneCard.read(json(buildMap {
+            putAll(mapOf(
+                "id" to CARD, "lifecycleId" to "open-1", "title" to "Pick one", "author" to "firstmate",
+                "body" to "<p>Pick one</p>", "actions" to emptyList<Any>(),
+            ))
+            if (ended) put("ended", mapOf(
+                "by" to "firstmate", "at" to 2000, "line" to "Your first mate ended this card. Nothing on it waits on you.",
+            ))
+        }))
+
         val SOUTH = answer("harbour", "south", "South Basin")
         val NORTH = answer("harbour", "north", "North Basin")
 
