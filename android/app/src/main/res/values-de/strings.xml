@@ -1182,6 +1182,11 @@
     <string name="cardFirstmateCrewOnlyChoose">Um ein anderes Modell für deinen ersten Offizier zu wählen, öffne Einstellungen → Intelligenz.</string>
     <string name="cardFirstmateCrewOnlyOpen">Einstellungen öffnen</string>
     <string name="cardFirstmateCrewOnlyTitle">Dein erster Offizier ist zu %1$s gewechselt</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="one">Dein erster Offizier hat seit %1$s Minute nichts gesagt, obwohl er arbeitet, und hängt vielleicht fest. Unterbrechen beendet seinen Durchgang. Die Nachricht, an der er saß, wartet dann auf „Erneut versuchen“.</item>
+        <item quantity="other">Dein erster Offizier hat seit %1$s Minuten nichts gesagt, obwohl er arbeitet, und hängt vielleicht fest. Unterbrechen beendet seinen Durchgang. Die Nachricht, an der er saß, wartet dann auf „Erneut versuchen“.</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">Unterbrechen</string>
     <string name="cardFirstmateRefusedMove">Zu %1$s wechseln setzt deinen ersten Offizier auf ein anderes Modell desselben Kontos, und er beantwortet deine Nachrichten dort.</string>
     <string name="cardFirstmateRefusedNoOther">Kein anderes Modell dieses Kontos kann deinen ersten Offizier gerade ausführen. Wähl in den Einstellungen ein anderes Modell oder Konto, oder drück „Erneut versuchen“, sobald dieses verfügbar ist.</string>
     <string name="cardFirstmateRefusedStopped">%2$s lehnt deinen ersten Offizier auf %1$s jedes Mal auf dieselbe Weise ab, deshalb versucht er es nicht weiter. Deine Nachrichten bleiben gespeichert.</string>
@@ -1870,6 +1875,7 @@
     <string name="commandFirstMatesOpen">Ersten Offizier wechseln</string>
     <string name="commandFirstMatesOpenWords">erster Offizier, Computer, wechseln, anderer</string>
     <string name="commandFirstMatesShow">Deinen ersten Offizier auf %1$s zeigen</string>
+    <string name="commandFirstmateInterruptWords">unterbrechen, stoppen, anhalten, abbrechen, beenden, hängt, festgefahren, erster Offizier</string>
     <string name="commandFirstmateReply">Unterhaltung öffnen</string>
     <string name="commandFirstmateReplyWords">Unterhaltung, Chat, Verlauf, Antwort, Nachricht, Karten</string>
     <string name="commandFocusCardActions">Zu den Tasten der Karte gehen</string>
@@ -6836,6 +6842,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">Jede neue Karte wurde schon gezeigt</string>
     <string name="refuseEveryProjectIsShown">Alle Projekte werden angezeigt</string>
     <string name="refuseFirstMateCannotControl">Dieser Computer kann ihn nicht steuern</string>
+    <string name="refuseFirstMateNotWorking">Dein erster Offizier arbeitet gerade nicht</string>
     <string name="refuseFirstMateShownNow">Er wird gerade gezeigt</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde</string>
     <string name="refuseNoCallIsOn">Es läuft kein Anruf</string>
@@ -11054,6 +11061,11 @@
     <string name="shellDiagnosticsRetry">Drück noch einmal auf „Ausschalten“ oder „OK“, um deine Wahl zu speichern.</string>
     <string name="shellDiagnosticsSaving">Wird gespeichert ...</string>
     <string name="shellDiagnosticsTurnOff">Ausschalten</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="one">Dein erster Offizier hat seit %1$s Minute nichts gesagt.</item>
+        <item quantity="other">Dein erster Offizier hat seit %1$s Minuten nichts gesagt.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">Unterbrechen</string>
     <string name="shellGateBack">Wo ich wohne</string>
     <string name="shellGateChoiceAnother">Ein anderer Computer</string>
     <string name="shellGateChoiceAnotherSub">Lass mich auf einem anderen Computer laufen. Du steuerst mich von hier aus.</string>
@@ -11084,6 +11096,8 @@
     <string name="shellGateStillNeeds">Dein erster Offizier braucht noch ein Konto, das antwortet: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter mit einem API-Schlüssel oder Amazon Bedrock mit deiner AWS-Anmeldung.</string>
     <string name="shellGateTitle">Verbinde ein Abo, um anzufangen</string>
     <string name="shellGateWhere">Wo soll ich wohnen? Wähl einen Computer, der möglichst immer eingeschaltet bleibt.</string>
+    <string name="shellInterruptFirstmate">Deinen ersten Offizier unterbrechen</string>
+    <string name="shellInterrupting">Wird unterbrochen …</string>
     <string name="shellKeyReminderHint">einmal drücken, dann endet dieser Hinweis</string>
     <string name="shellKeyReminderNotTyping">außer beim Tippen</string>
     <string name="shellLastTurnFromCommand">Von %1$s</string>
@@ -11120,6 +11134,7 @@
     <string name="shellPromptFirstTaskVoice">gib deinem ersten Offizier eine Aufgabe oder drück/halte rechte %1$s zum Sprechen</string>
     <string name="shellPromptFirstTaskVoiceShort">gib eine Aufgabe oder halte rechte %1$s zum Sprechen</string>
     <string name="shellPromptMessageFirstMate">an deinen ersten Offizier</string>
+    <string name="shellPromptMessageShortest">Nachricht</string>
     <string name="shellPromptOnCall">sprechen oder tippen</string>
     <string name="shellPromptReturnToMessage">drück %1$s, um eine Nachricht zu schreiben</string>
     <string name="shellPromptReturnToMessageShort">drück %1$s zum Schreiben</string>
@@ -11164,6 +11179,7 @@
     <string name="shellTranscribeFailed">Das konnte nicht umgewandelt werden. Du kannst trotzdem tippen.</string>
     <string name="shellTranscribeGraphicsMemory">Das Diktat braucht etwa 2,5 GB Grafikkartenspeicher, mehr als dieser Computer frei hat. Du kannst trotzdem tippen.</string>
     <string name="shellTranscribeGraphicsUnsupported">Das Diktat läuft auf der Grafikkarte dieses Computers nicht. Du kannst trotzdem tippen.</string>
+    <string name="shellTryAgain">Erneut versuchen</string>
     <string name="shellUpdateAlpha">Alpha-Updates</string>
     <string name="shellUpdateAvailable">Update verfügbar: %1$s</string>
     <string name="shellUpdateInstall">Installieren</string>

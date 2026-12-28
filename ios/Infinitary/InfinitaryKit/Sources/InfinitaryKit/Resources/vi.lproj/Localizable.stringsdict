@@ -787,6 +787,20 @@
       <string>Thêm %1$ld tệp nữa</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Thuyền phó của bạn đã im lặng %1$ld phút khi đang làm việc, nên có thể đang bị kẹt. Ngắt sẽ kết thúc lượt này. Tin nhắn đang xử lý sau đó sẽ chờ bạn chọn Thử lại.</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4775,6 +4789,20 @@
       <string>ld</string>
       <key>other</key>
       <string>Đến nay có %1$ld phiếu. Hãy bình chọn để xem kết quả.</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Thuyền phó của bạn đã im lặng %1$ld phút.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

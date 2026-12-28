@@ -1294,6 +1294,13 @@
     <string name="cardFirstmateCrewOnlyChoose">Aby wybrać inny model dla swojego pierwszego oficera, otwórz Ustawienia → Inteligencja.</string>
     <string name="cardFirstmateCrewOnlyOpen">Otwórz ustawienia</string>
     <string name="cardFirstmateCrewOnlyTitle">Twój pierwszy oficer przeszedł na model %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="one">Twój pierwszy oficer nic nie mówi od %1$s minuty, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.</item>
+        <item quantity="few">Twój pierwszy oficer nic nie mówi od %1$s minut, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.</item>
+        <item quantity="many">Twój pierwszy oficer nic nie mówi od %1$s minut, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.</item>
+        <item quantity="other">Twój pierwszy oficer nic nie mówi od %1$s minuty, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">Przerwij</string>
     <string name="cardFirstmateRefusedMove">„Przenieś na model %1$s” przenosi twojego pierwszego oficera na inny model tego samego konta i tam odpowie on na twoje wiadomości.</string>
     <string name="cardFirstmateRefusedNoOther">Żaden inny model tego konta nie może teraz obsługiwać twojego pierwszego oficera. Wybierz inny model lub konto w Ustawieniach albo naciśnij „Ponów”, gdy ten będzie dostępny.</string>
     <string name="cardFirstmateRefusedStopped">%2$s za każdym razem tak samo odrzuca zapytania twojego pierwszego oficera na modelu %1$s, więc przestał on próbować. Twoje wiadomości są zachowane.</string>
@@ -2042,6 +2049,7 @@
     <string name="commandFirstMatesOpen">Przełącz pierwszego oficera</string>
     <string name="commandFirstMatesOpenWords">pierwszy oficer, komputer, przełącz, inny</string>
     <string name="commandFirstMatesShow">Pokaż swojego pierwszego oficera na komputerze %1$s</string>
+    <string name="commandFirstmateInterruptWords">przerwij, zatrzymaj, anuluj, zakończ, utknął, zawieszony, odblokuj, pierwszy oficer</string>
     <string name="commandFirstmateReply">Otwórz rozmowę</string>
     <string name="commandFirstmateReplyWords">rozmowa, czat, historia, odpowiedź, wiadomość, karty</string>
     <string name="commandFocusCardActions">Przejdź do przycisków karty</string>
@@ -7324,6 +7332,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">Każdą nową kartę już pokazano</string>
     <string name="refuseEveryProjectIsShown">Wszystkie projekty są pokazane</string>
     <string name="refuseFirstMateCannotControl">Ten komputer nie może nim sterować</string>
+    <string name="refuseFirstMateNotWorking">Twój pierwszy oficer teraz nie pracuje</string>
     <string name="refuseFirstMateShownNow">Jest teraz pokazany</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary nie może potwierdzić, jak zainstalowano tę kopię</string>
     <string name="refuseNoCallIsOn">Nie trwa żadne połączenie</string>
@@ -11736,6 +11745,13 @@
     <string name="shellDiagnosticsRetry">Kliknij ponownie „Wyłącz” lub „OK”, aby zapisać swój wybór.</string>
     <string name="shellDiagnosticsSaving">Zapisywanie...</string>
     <string name="shellDiagnosticsTurnOff">Wyłącz</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="one">Twój pierwszy oficer nic nie mówi od %1$s minuty.</item>
+        <item quantity="few">Twój pierwszy oficer nic nie mówi od %1$s minut.</item>
+        <item quantity="many">Twój pierwszy oficer nic nie mówi od %1$s minut.</item>
+        <item quantity="other">Twój pierwszy oficer nic nie mówi od %1$s minuty.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">Przerwij</string>
     <string name="shellGateBack">Gdzie mieszkam</string>
     <string name="shellGateChoiceAnother">Inny komputer</string>
     <string name="shellGateChoiceAnotherSub">Pozwól mi działać na innym komputerze. Sterujesz mną stąd.</string>
@@ -11768,6 +11784,8 @@
     <string name="shellGateStillNeeds">Twój pierwszy oficer nadal potrzebuje konta, które odpowiada: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter z kluczem API lub Amazon Bedrock z twoim logowaniem AWS.</string>
     <string name="shellGateTitle">Połącz subskrypcję, aby zacząć</string>
     <string name="shellGateWhere">Gdzie mam mieszkać? Wybierz komputer, który jest włączony możliwie jak najdłużej.</string>
+    <string name="shellInterruptFirstmate">Przerwij pracę pierwszego oficera</string>
+    <string name="shellInterrupting">Przerywanie…</string>
     <string name="shellKeyReminderHint">naciśnij go raz, a to zniknie</string>
     <string name="shellKeyReminderNotTyping">gdy nie piszesz</string>
     <string name="shellLastTurnFromCommand">Z polecenia %1$s</string>
@@ -11808,6 +11826,7 @@
     <string name="shellPromptFirstTaskVoice">daj zadanie swojemu pierwszemu oficerowi albo naciśnij lub przytrzymaj prawy %1$s, aby mówić</string>
     <string name="shellPromptFirstTaskVoiceShort">daj zadanie albo przytrzymaj prawy %1$s, aby mówić</string>
     <string name="shellPromptMessageFirstMate">do pierwszego oficera</string>
+    <string name="shellPromptMessageShortest">wiadomość</string>
     <string name="shellPromptOnCall">mów albo pisz</string>
     <string name="shellPromptReturnToMessage">naciśnij %1$s, aby napisać wiadomość</string>
     <string name="shellPromptReturnToMessageShort">naciśnij %1$s, aby pisać</string>
@@ -11852,6 +11871,7 @@
     <string name="shellTranscribeFailed">Nie udało się tego transkrybować. Nadal możesz pisać.</string>
     <string name="shellTranscribeGraphicsMemory">Dyktowanie potrzebuje około 2,5 GB pamięci karty graficznej, więcej, niż ten komputer ma wolnej. Nadal możesz pisać.</string>
     <string name="shellTranscribeGraphicsUnsupported">Dyktowanie nie może działać na karcie graficznej tego komputera. Nadal możesz pisać.</string>
+    <string name="shellTryAgain">Spróbuj ponownie</string>
     <string name="shellUpdateAlpha">Aktualizacje alfa</string>
     <string name="shellUpdateAvailable">Dostępna aktualizacja: %1$s</string>
     <string name="shellUpdateInstall">Zainstaluj</string>

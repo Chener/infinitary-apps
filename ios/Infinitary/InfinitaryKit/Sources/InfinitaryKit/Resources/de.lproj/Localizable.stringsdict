@@ -899,6 +899,22 @@
       <string>%1$ld weitere Dateien</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Dein erster Offizier hat seit %1$ld Minute nichts gesagt, obwohl er arbeitet, und hängt vielleicht fest. Unterbrechen beendet seinen Durchgang. Die Nachricht, an der er saß, wartet dann auf „Erneut versuchen“.</string>
+      <key>other</key>
+      <string>Dein erster Offizier hat seit %1$ld Minuten nichts gesagt, obwohl er arbeitet, und hängt vielleicht fest. Unterbrechen beendet seinen Durchgang. Die Nachricht, an der er saß, wartet dann auf „Erneut versuchen“.</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5457,6 +5473,22 @@
       <string>Bisher %1$ld Stimme. Stimm ab, um das Ergebnis zu sehen.</string>
       <key>other</key>
       <string>Bisher %1$ld Stimmen. Stimm ab, um zu sehen, wie sie sich verteilen.</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Dein erster Offizier hat seit %1$ld Minute nichts gesagt.</string>
+      <key>other</key>
+      <string>Dein erster Offizier hat seit %1$ld Minuten nichts gesagt.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

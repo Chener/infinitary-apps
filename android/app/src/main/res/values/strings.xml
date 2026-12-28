@@ -1182,6 +1182,11 @@
     <string name="cardFirstmateCrewOnlyChoose">To choose another model for your first mate, open Settings → Intelligence.</string>
     <string name="cardFirstmateCrewOnlyOpen">Open settings</string>
     <string name="cardFirstmateCrewOnlyTitle">Your first mate moved to %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="one">Your first mate has said nothing for %1$s minute while working, so it may be stuck. Interrupt ends its turn. The message it was on then waits for Try again.</item>
+        <item quantity="other">Your first mate has said nothing for %1$s minutes while working, so it may be stuck. Interrupt ends its turn. The message it was on then waits for Try again.</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">Interrupt</string>
     <string name="cardFirstmateRefusedMove">Move to %1$s puts your first mate on another model of the same account, and it answers your messages there.</string>
     <string name="cardFirstmateRefusedNoOther">No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry once this one is available.</string>
     <string name="cardFirstmateRefusedStopped">%2$s refused your first mate on %1$s the same way each time, so your first mate stopped trying. Your messages are kept.</string>
@@ -1870,6 +1875,7 @@
     <string name="commandFirstMatesOpen">Switch first mate</string>
     <string name="commandFirstMatesOpenWords">first mate, computer, switch, other</string>
     <string name="commandFirstMatesShow">Show your first mate on %1$s</string>
+    <string name="commandFirstmateInterruptWords">interrupt, stop, cancel, end, stuck, unstuck, hung, first mate</string>
     <string name="commandFirstmateReply">Open the conversation</string>
     <string name="commandFirstmateReplyWords">conversation, chat, history, reply, message, cards</string>
     <string name="commandFocusCardActions">Go to the card\'s buttons</string>
@@ -6836,6 +6842,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">Each new card was already shown</string>
     <string name="refuseEveryProjectIsShown">Every project is shown</string>
     <string name="refuseFirstMateCannotControl">This computer cannot control it</string>
+    <string name="refuseFirstMateNotWorking">Your first mate is not working</string>
     <string name="refuseFirstMateShownNow">It is shown now</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary could not confirm how this copy was installed</string>
     <string name="refuseNoCallIsOn">No call is on</string>
@@ -11054,6 +11061,11 @@
     <string name="shellDiagnosticsRetry">Try Turn off or OK again to save your choice.</string>
     <string name="shellDiagnosticsSaving">Saving...</string>
     <string name="shellDiagnosticsTurnOff">Turn off</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="one">Your first mate has said nothing for %1$s minute.</item>
+        <item quantity="other">Your first mate has said nothing for %1$s minutes.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">Interrupt</string>
     <string name="shellGateBack">Where I live</string>
     <string name="shellGateChoiceAnother">Another computer</string>
     <string name="shellGateChoiceAnotherSub">Let me run on another computer. You control me from here.</string>
@@ -11084,6 +11096,8 @@
     <string name="shellGateStillNeeds">Your first mate still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.</string>
     <string name="shellGateTitle">Connect a subscription to begin</string>
     <string name="shellGateWhere">Where should I live? Pick a computer that stays on as much as possible.</string>
+    <string name="shellInterruptFirstmate">Interrupt your first mate</string>
+    <string name="shellInterrupting">Interrupting…</string>
     <string name="shellKeyReminderHint">press it once and this stops</string>
     <string name="shellKeyReminderNotTyping">when not typing</string>
     <string name="shellLastTurnFromCommand">From %1$s</string>
@@ -11120,6 +11134,7 @@
     <string name="shellPromptFirstTaskVoice">give your first mate a task, or press/hold right %1$s to talk</string>
     <string name="shellPromptFirstTaskVoiceShort">give your first mate a task, or hold right %1$s to talk</string>
     <string name="shellPromptMessageFirstMate">message your first mate</string>
+    <string name="shellPromptMessageShortest">message</string>
     <string name="shellPromptOnCall">talk, or type</string>
     <string name="shellPromptReturnToMessage">press %1$s to write a message</string>
     <string name="shellPromptReturnToMessageShort">press %1$s to write</string>
@@ -11164,6 +11179,7 @@
     <string name="shellTranscribeFailed">Could not transcribe that. You can still type.</string>
     <string name="shellTranscribeGraphicsMemory">Dictation needs about 2.5 GB of graphics card memory, more than this computer has free. You can still type.</string>
     <string name="shellTranscribeGraphicsUnsupported">Dictation cannot run on this computer\'s graphics card. You can still type.</string>
+    <string name="shellTryAgain">Try again</string>
     <string name="shellUpdateAlpha">Alpha updates</string>
     <string name="shellUpdateAvailable">Update available: %1$s</string>
     <string name="shellUpdateInstall">Install</string>

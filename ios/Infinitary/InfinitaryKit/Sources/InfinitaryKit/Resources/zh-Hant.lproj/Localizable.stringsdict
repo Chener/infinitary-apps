@@ -787,6 +787,20 @@
       <string>另外 %1$ld 個檔案</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>你的大副在工作中已經 %1$ld 分鐘沒有動靜，可能卡住了。「中斷」會結束它這一輪，它正在處理的訊息會等你按「再試一次」。</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4775,6 +4789,20 @@
       <string>ld</string>
       <key>other</key>
       <string>目前 %1$ld 票。投票後就能看到結果。</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>你的大副已經 %1$ld 分鐘沒有動靜。</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

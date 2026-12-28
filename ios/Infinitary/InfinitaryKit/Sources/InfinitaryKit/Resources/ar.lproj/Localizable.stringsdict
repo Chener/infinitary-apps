@@ -1347,6 +1347,30 @@
       <string>%1$ld ملف آخر</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لم يقل نائب القبطان شيئًا منذ %1$ld دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</string>
+      <key>one</key>
+      <string>لم يقل نائب القبطان شيئًا منذ دقيقة واحدة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</string>
+      <key>two</key>
+      <string>لم يقل نائب القبطان شيئًا منذ دقيقتين أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</string>
+      <key>few</key>
+      <string>لم يقل نائب القبطان شيئًا منذ %1$ld دقائق أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</string>
+      <key>many</key>
+      <string>لم يقل نائب القبطان شيئًا منذ %1$ld دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</string>
+      <key>other</key>
+      <string>لم يقل نائب القبطان شيئًا منذ %1$ld دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -8185,6 +8209,30 @@
       <string>%1$ld صوتًا حتى الآن. صوّت لترى كيف توزعت.</string>
       <key>other</key>
       <string>%1$ld صوت حتى الآن. صوّت لترى كيف توزعت.</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لم يقل نائب القبطان شيئًا منذ %1$ld دقيقة.</string>
+      <key>one</key>
+      <string>لم يقل نائب القبطان شيئًا منذ دقيقة واحدة.</string>
+      <key>two</key>
+      <string>لم يقل نائب القبطان شيئًا منذ دقيقتين.</string>
+      <key>few</key>
+      <string>لم يقل نائب القبطان شيئًا منذ %1$ld دقائق.</string>
+      <key>many</key>
+      <string>لم يقل نائب القبطان شيئًا منذ %1$ld دقيقة.</string>
+      <key>other</key>
+      <string>لم يقل نائب القبطان شيئًا منذ %1$ld دقيقة.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

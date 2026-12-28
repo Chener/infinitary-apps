@@ -1126,6 +1126,10 @@
     <string name="cardFirstmateCrewOnlyChoose">要为大副选择其他模型，请打开 设置 → 智能。</string>
     <string name="cardFirstmateCrewOnlyOpen">打开设置</string>
     <string name="cardFirstmateCrewOnlyTitle">你的大副已换到 %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="other">你的大副在工作中已经 %1$s 分钟没有动静，可能卡住了。“中断”会结束它这一轮，它正在处理的消息会等你点“重试”。</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">中断</string>
     <string name="cardFirstmateRefusedMove">改用 %1$s 会让你的大副换到同一账户的另一个模型，并在那里回答你的消息。</string>
     <string name="cardFirstmateRefusedNoOther">这个账户目前没有其他模型可以用作你的大副。请在“设置”中选择其他模型或账户，或等这个模型可用后点按“重试”。</string>
     <string name="cardFirstmateRefusedStopped">%2$s 每次都以同样的理由拒绝你的大副使用 %1$s，所以大副已停止重试。你的消息已保存。</string>
@@ -1784,6 +1788,7 @@
     <string name="commandFirstMatesOpen">切换大副</string>
     <string name="commandFirstMatesOpenWords">大副, 电脑, 切换, 其他</string>
     <string name="commandFirstMatesShow">显示 %1$s 上的大副</string>
+    <string name="commandFirstmateInterruptWords">中断, 停止, 取消, 结束, 卡住, 卡死, 没反应, 大副</string>
     <string name="commandFirstmateReply">打开对话</string>
     <string name="commandFirstmateReplyWords">对话, 聊天, 历史, 回复, 消息, 卡片</string>
     <string name="commandFocusCardActions">前往卡片的按钮</string>
@@ -6592,6 +6597,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">每张新卡片都已显示过</string>
     <string name="refuseEveryProjectIsShown">所有项目都已显示</string>
     <string name="refuseFirstMateCannotControl">这台电脑无法控制它</string>
+    <string name="refuseFirstMateNotWorking">你的大副现在没有在工作</string>
     <string name="refuseFirstMateShownNow">已在显示</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary 无法确认这份副本的安装方式</string>
     <string name="refuseNoCallIsOn">当前没有通话</string>
@@ -10713,6 +10719,10 @@
     <string name="shellDiagnosticsRetry">请再次点击“关闭”或“好”来保存你的选择。</string>
     <string name="shellDiagnosticsSaving">正在保存...</string>
     <string name="shellDiagnosticsTurnOff">关闭</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="other">你的大副已经 %1$s 分钟没有动静。</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">中断</string>
     <string name="shellGateBack">我住在哪里</string>
     <string name="shellGateChoiceAnother">另一台电脑</string>
     <string name="shellGateChoiceAnotherSub">让我在另一台电脑上运行。你在这里控制我。</string>
@@ -10742,6 +10752,8 @@
     <string name="shellGateStillNeeds">你的大副还需要一个能应答的账号：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、使用 API 密钥的 OpenRouter，或使用 AWS 登录的 Amazon Bedrock。</string>
     <string name="shellGateTitle">连接一个订阅即可开始</string>
     <string name="shellGateWhere">我应该住在哪里？请选一台尽量保持开机的电脑。</string>
+    <string name="shellInterruptFirstmate">中断你的大副</string>
+    <string name="shellInterrupting">正在中断…</string>
     <string name="shellKeyReminderHint">按一次后不再显示</string>
     <string name="shellKeyReminderNotTyping">不在打字时</string>
     <string name="shellLastTurnFromCommand">来自 %1$s</string>
@@ -10776,6 +10788,7 @@
     <string name="shellPromptFirstTaskVoice">给你的大副一个任务，或按一下/按住右侧 %1$s 说话</string>
     <string name="shellPromptFirstTaskVoiceShort">给你的大副一个任务，或按住右侧 %1$s 说话</string>
     <string name="shellPromptMessageFirstMate">给你的大副发消息</string>
+    <string name="shellPromptMessageShortest">发消息</string>
     <string name="shellPromptOnCall">说话，或输入文字</string>
     <string name="shellPromptReturnToMessage">按 %1$s 写消息</string>
     <string name="shellPromptReturnToMessageShort">按 %1$s 输入</string>
@@ -10820,6 +10833,7 @@
     <string name="shellTranscribeFailed">无法转写这段话。你仍然可以打字。</string>
     <string name="shellTranscribeGraphicsMemory">听写需要约 2.5 GB 显卡内存，超过了这台电脑的可用内存。你仍然可以打字。</string>
     <string name="shellTranscribeGraphicsUnsupported">这台电脑的显卡无法运行听写。你仍然可以打字。</string>
+    <string name="shellTryAgain">重试</string>
     <string name="shellUpdateAlpha">Alpha 版更新</string>
     <string name="shellUpdateAvailable">有可用更新：%1$s</string>
     <string name="shellUpdateInstall">安装</string>

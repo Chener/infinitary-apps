@@ -955,6 +955,7 @@
 "cardFirstmateCrewOnlyChoose" = "일등항해사의 다른 모델을 고르려면 설정 → 지능을 여세요.";
 "cardFirstmateCrewOnlyOpen" = "설정 열기";
 "cardFirstmateCrewOnlyTitle" = "일등항해사가 %1$@(으)로 옮겼어요";
+"cardFirstmateQuietInterrupt" = "중단";
 "cardFirstmateRefusedMove" = "%1$@(으)로 옮기기를 누르면 일등항해사가 같은 계정의 다른 모델로 바뀌고, 거기서 메시지에 답해요.";
 "cardFirstmateRefusedNoOther" = "지금 이 계정에는 일등항해사로 쓸 수 있는 다른 모델이 없어요. 설정에서 다른 모델이나 계정을 고르거나, 이 모델을 쓸 수 있게 되면 다시 시도를 누르세요.";
 "cardFirstmateRefusedStopped" = "%2$@에서 %1$@ 모델을 쓰는 일등항해사의 요청을 매번 같은 이유로 거부해서 일등항해사가 재시도를 멈췄어요. 메시지는 저장돼 있어요.";
@@ -1523,6 +1524,7 @@
 "commandFirstMatesOpen" = "일등항해사 전환";
 "commandFirstMatesOpenWords" = "일등항해사, 컴퓨터, 전환, 다른";
 "commandFirstMatesShow" = "%1$@의 일등항해사 표시";
+"commandFirstmateInterruptWords" = "중단, 멈추기, 정지, 취소, 종료, 막힘, 멈춤, 일등항해사";
 "commandFirstmateReply" = "대화 열기";
 "commandFirstmateReplyWords" = "대화, 채팅, 기록, 답장, 메시지, 카드";
 "commandFocusCardActions" = "카드 버튼으로 이동";
@@ -5857,6 +5859,7 @@
 "refuseEachNewCardWasAlreadyShown" = "새 카드를 모두 이미 보여 드렸어요";
 "refuseEveryProjectIsShown" = "모든 프로젝트가 표시되어 있어요";
 "refuseFirstMateCannotControl" = "이 컴퓨터에서는 제어할 수 없어요";
+"refuseFirstMateNotWorking" = "일등항해사가 작업 중이 아니에요";
 "refuseFirstMateShownNow" = "지금 표시 중이에요";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary가 이 사본의 설치 방식을 확인하지 못했어요";
 "refuseNoCallIsOn" = "통화 중이 아니에요";
@@ -9689,6 +9692,7 @@
 "shellDiagnosticsRetry" = "선택을 저장하려면 끄기나 확인을 다시 누르세요.";
 "shellDiagnosticsSaving" = "저장 중...";
 "shellDiagnosticsTurnOff" = "끄기";
+"shellFirstmateQuietInterrupt" = "중단";
 "shellGateBack" = "제가 사는 곳";
 "shellGateChoiceAnother" = "다른 컴퓨터";
 "shellGateChoiceAnotherSub" = "다른 컴퓨터에서 저를 실행해 주세요. 조작은 여기서 합니다.";
@@ -9715,6 +9719,8 @@
 "shellGateStillNeeds" = "일등항해사에게 아직 응답하는 계정이 필요해요. Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, API 키를 사용하는 OpenRouter 또는 AWS로 로그인하는 Amazon Bedrock을 연결하세요.";
 "shellGateTitle" = "시작하려면 구독을 연결하세요";
 "shellGateWhere" = "제가 어디에 살면 될까요? 되도록 계속 켜져 있는 컴퓨터를 고르세요.";
+"shellInterruptFirstmate" = "일등항해사 중단하기";
+"shellInterrupting" = "중단하는 중…";
 "shellKeyReminderHint" = "한 번 누르면 더 이상 보이지 않아요";
 "shellKeyReminderNotTyping" = "입력 중이 아닐 때";
 "shellLastTurnFromCommand" = "%1$@에서";
@@ -9743,6 +9749,7 @@
 "shellPromptFirstTaskVoice" = "일등항해사에게 작업을 맡기거나, 오른쪽 %1$@ 키를 누르거나 누른 채로 말하기";
 "shellPromptFirstTaskVoiceShort" = "일등항해사에게 작업을 맡기거나, 오른쪽 %1$@ 키 누른 채 말하기";
 "shellPromptMessageFirstMate" = "일등항해사에게 메시지 보내기";
+"shellPromptMessageShortest" = "메시지";
 "shellPromptOnCall" = "말하거나 입력하기";
 "shellPromptReturnToMessage" = "%1$@ 키를 눌러 메시지 쓰기";
 "shellPromptReturnToMessageShort" = "%1$@ 키를 눌러 쓰기";
@@ -9787,6 +9794,7 @@
 "shellTranscribeFailed" = "받아쓰지 못했어요. 그래도 입력할 수 있어요.";
 "shellTranscribeGraphicsMemory" = "받아쓰기에는 그래픽 카드 메모리가 약 2.5 GB 필요한데, 이 컴퓨터의 남은 메모리로는 부족해요. 그래도 입력할 수 있어요.";
 "shellTranscribeGraphicsUnsupported" = "이 컴퓨터의 그래픽 카드로는 받아쓰기를 실행할 수 없어요. 그래도 입력할 수 있어요.";
+"shellTryAgain" = "다시 시도";
 "shellUpdateAlpha" = "알파 버전 업데이트";
 "shellUpdateAvailable" = "업데이트 가능: %1$@";
 "shellUpdateInstall" = "설치";

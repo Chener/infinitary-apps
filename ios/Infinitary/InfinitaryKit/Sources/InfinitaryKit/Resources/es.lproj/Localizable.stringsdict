@@ -1011,6 +1011,24 @@
       <string>%1$ld archivos más</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Tu primer oficial lleva %1$ld minuto sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.</string>
+      <key>many</key>
+      <string>Tu primer oficial lleva %1$ld de minutos sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.</string>
+      <key>other</key>
+      <string>Tu primer oficial lleva %1$ld minutos sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -6139,6 +6157,24 @@
       <string>%1$ld de votos por ahora. Vota para ver cómo se reparten.</string>
       <key>other</key>
       <string>%1$ld votos por ahora. Vota para ver cómo se reparten.</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Tu primer oficial lleva %1$ld minuto sin decir nada.</string>
+      <key>many</key>
+      <string>Tu primer oficial lleva %1$ld de minutos sin decir nada.</string>
+      <key>other</key>
+      <string>Tu primer oficial lleva %1$ld minutos sin decir nada.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

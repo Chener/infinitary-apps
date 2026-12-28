@@ -955,6 +955,7 @@
 "cardFirstmateCrewOnlyChoose" = "Aby wybrać inny model dla swojego pierwszego oficera, otwórz Ustawienia → Inteligencja.";
 "cardFirstmateCrewOnlyOpen" = "Otwórz ustawienia";
 "cardFirstmateCrewOnlyTitle" = "Twój pierwszy oficer przeszedł na model %1$@";
+"cardFirstmateQuietInterrupt" = "Przerwij";
 "cardFirstmateRefusedMove" = "„Przenieś na model %1$@” przenosi twojego pierwszego oficera na inny model tego samego konta i tam odpowie on na twoje wiadomości.";
 "cardFirstmateRefusedNoOther" = "Żaden inny model tego konta nie może teraz obsługiwać twojego pierwszego oficera. Wybierz inny model lub konto w Ustawieniach albo naciśnij „Ponów”, gdy ten będzie dostępny.";
 "cardFirstmateRefusedStopped" = "%2$@ za każdym razem tak samo odrzuca zapytania twojego pierwszego oficera na modelu %1$@, więc przestał on próbować. Twoje wiadomości są zachowane.";
@@ -1523,6 +1524,7 @@
 "commandFirstMatesOpen" = "Przełącz pierwszego oficera";
 "commandFirstMatesOpenWords" = "pierwszy oficer, komputer, przełącz, inny";
 "commandFirstMatesShow" = "Pokaż swojego pierwszego oficera na komputerze %1$@";
+"commandFirstmateInterruptWords" = "przerwij, zatrzymaj, anuluj, zakończ, utknął, zawieszony, odblokuj, pierwszy oficer";
 "commandFirstmateReply" = "Otwórz rozmowę";
 "commandFirstmateReplyWords" = "rozmowa, czat, historia, odpowiedź, wiadomość, karty";
 "commandFocusCardActions" = "Przejdź do przycisków karty";
@@ -5857,6 +5859,7 @@
 "refuseEachNewCardWasAlreadyShown" = "Każdą nową kartę już pokazano";
 "refuseEveryProjectIsShown" = "Wszystkie projekty są pokazane";
 "refuseFirstMateCannotControl" = "Ten komputer nie może nim sterować";
+"refuseFirstMateNotWorking" = "Twój pierwszy oficer teraz nie pracuje";
 "refuseFirstMateShownNow" = "Jest teraz pokazany";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary nie może potwierdzić, jak zainstalowano tę kopię";
 "refuseNoCallIsOn" = "Nie trwa żadne połączenie";
@@ -9687,6 +9690,7 @@
 "shellDiagnosticsRetry" = "Kliknij ponownie „Wyłącz” lub „OK”, aby zapisać swój wybór.";
 "shellDiagnosticsSaving" = "Zapisywanie...";
 "shellDiagnosticsTurnOff" = "Wyłącz";
+"shellFirstmateQuietInterrupt" = "Przerwij";
 "shellGateBack" = "Gdzie mieszkam";
 "shellGateChoiceAnother" = "Inny komputer";
 "shellGateChoiceAnotherSub" = "Pozwól mi działać na innym komputerze. Sterujesz mną stąd.";
@@ -9713,6 +9717,8 @@
 "shellGateStillNeeds" = "Twój pierwszy oficer nadal potrzebuje konta, które odpowiada: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter z kluczem API lub Amazon Bedrock z twoim logowaniem AWS.";
 "shellGateTitle" = "Połącz subskrypcję, aby zacząć";
 "shellGateWhere" = "Gdzie mam mieszkać? Wybierz komputer, który jest włączony możliwie jak najdłużej.";
+"shellInterruptFirstmate" = "Przerwij pracę pierwszego oficera";
+"shellInterrupting" = "Przerywanie…";
 "shellKeyReminderHint" = "naciśnij go raz, a to zniknie";
 "shellKeyReminderNotTyping" = "gdy nie piszesz";
 "shellLastTurnFromCommand" = "Z polecenia %1$@";
@@ -9741,6 +9747,7 @@
 "shellPromptFirstTaskVoice" = "daj zadanie swojemu pierwszemu oficerowi albo naciśnij lub przytrzymaj prawy %1$@, aby mówić";
 "shellPromptFirstTaskVoiceShort" = "daj zadanie albo przytrzymaj prawy %1$@, aby mówić";
 "shellPromptMessageFirstMate" = "do pierwszego oficera";
+"shellPromptMessageShortest" = "wiadomość";
 "shellPromptOnCall" = "mów albo pisz";
 "shellPromptReturnToMessage" = "naciśnij %1$@, aby napisać wiadomość";
 "shellPromptReturnToMessageShort" = "naciśnij %1$@, aby pisać";
@@ -9785,6 +9792,7 @@
 "shellTranscribeFailed" = "Nie udało się tego transkrybować. Nadal możesz pisać.";
 "shellTranscribeGraphicsMemory" = "Dyktowanie potrzebuje około 2,5 GB pamięci karty graficznej, więcej, niż ten komputer ma wolnej. Nadal możesz pisać.";
 "shellTranscribeGraphicsUnsupported" = "Dyktowanie nie może działać na karcie graficznej tego komputera. Nadal możesz pisać.";
+"shellTryAgain" = "Spróbuj ponownie";
 "shellUpdateAlpha" = "Aktualizacje alfa";
 "shellUpdateAvailable" = "Dostępna aktualizacja: %1$@";
 "shellUpdateInstall" = "Zainstaluj";

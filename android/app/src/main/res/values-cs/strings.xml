@@ -1294,6 +1294,13 @@
     <string name="cardFirstmateCrewOnlyChoose">Chcete-li pro prvního důstojníka vybrat jiný model, otevřete Nastavení → Inteligence.</string>
     <string name="cardFirstmateCrewOnlyOpen">Otevřít Nastavení</string>
     <string name="cardFirstmateCrewOnlyTitle">Váš první důstojník se přesunul na model %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="one">Váš první důstojník už %1$s minutu nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.</item>
+        <item quantity="few">Váš první důstojník už %1$s minuty nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.</item>
+        <item quantity="many">Váš první důstojník už %1$s minuty nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.</item>
+        <item quantity="other">Váš první důstojník už %1$s minut nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">Přerušit</string>
     <string name="cardFirstmateRefusedMove">„Přepnout na model %1$s“ převede vašeho prvního důstojníka na jiný model stejného účtu a on tam vaše zprávy zodpoví.</string>
     <string name="cardFirstmateRefusedNoOther">Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“, až bude tento model dostupný.</string>
     <string name="cardFirstmateRefusedStopped">%2$s pokaždé stejně odmítá požadavky vašeho prvního důstojníka na modelu %1$s, takže to přestal zkoušet. Vaše zprávy zůstávají uložené.</string>
@@ -2042,6 +2049,7 @@
     <string name="commandFirstMatesOpen">Přepnout prvního důstojníka</string>
     <string name="commandFirstMatesOpenWords">první důstojník, počítač, přepnout, jiný</string>
     <string name="commandFirstMatesShow">Zobrazit vašeho prvního důstojníka na počítači %1$s</string>
+    <string name="commandFirstmateInterruptWords">přerušit, zastavit, zrušit, ukončit, zaseknutý, uvolnit, první důstojník</string>
     <string name="commandFirstmateReply">Otevřít konverzaci</string>
     <string name="commandFirstmateReplyWords">konverzace, chat, historie, odpověď, zpráva, karty</string>
     <string name="commandFocusCardActions">Přejít na tlačítka karty</string>
@@ -7324,6 +7332,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">Každá nová karta už byla zobrazena</string>
     <string name="refuseEveryProjectIsShown">Zobrazují se všechny projekty</string>
     <string name="refuseFirstMateCannotControl">Tento počítač ho nemůže ovládat</string>
+    <string name="refuseFirstMateNotWorking">Váš první důstojník teď nepracuje</string>
     <string name="refuseFirstMateShownNow">Už je zobrazený</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Nepodařilo se ověřit, jak byla tato kopie aplikace Infinitary nainstalována</string>
     <string name="refuseNoCallIsOn">Neprobíhá žádný hovor</string>
@@ -11736,6 +11745,13 @@
     <string name="shellDiagnosticsRetry">Volbu uložíte, když znovu zkusíte „Vypnout“ nebo „OK“.</string>
     <string name="shellDiagnosticsSaving">Ukládá se...</string>
     <string name="shellDiagnosticsTurnOff">Vypnout</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="one">Váš první důstojník už %1$s minutu nic neřekl.</item>
+        <item quantity="few">Váš první důstojník už %1$s minuty nic neřekl.</item>
+        <item quantity="many">Váš první důstojník už %1$s minuty nic neřekl.</item>
+        <item quantity="other">Váš první důstojník už %1$s minut nic neřekl.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">Přerušit</string>
     <string name="shellGateBack">Kde budu žít</string>
     <string name="shellGateChoiceAnother">Jiný počítač</string>
     <string name="shellGateChoiceAnotherSub">Nechte mě běžet na jiném počítači. Ovládat mě budete odsud.</string>
@@ -11768,6 +11784,8 @@
     <string name="shellGateStillNeeds">Váš první důstojník ještě potřebuje účet, který odpovídá: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter s klíčem API nebo Amazon Bedrock s vaším přihlášením do AWS.</string>
     <string name="shellGateTitle">Pro začátek připojte předplatné</string>
     <string name="shellGateWhere">Kde mám žít? Vyberte počítač, který je co nejvíc zapnutý.</string>
+    <string name="shellInterruptFirstmate">Přerušit prvního důstojníka</string>
+    <string name="shellInterrupting">Přerušuje se…</string>
     <string name="shellKeyReminderHint">stiskněte ji jednou a tento tip zmizí</string>
     <string name="shellKeyReminderNotTyping">když nepíšete</string>
     <string name="shellLastTurnFromCommand">Z příkazu %1$s</string>
@@ -11808,6 +11826,7 @@
     <string name="shellPromptFirstTaskVoice">zadejte svému prvnímu důstojníkovi úkol, nebo pro mluvení stiskněte či podržte pravý %1$s</string>
     <string name="shellPromptFirstTaskVoiceShort">zadejte prvnímu důstojníkovi úkol, nebo pro mluvení podržte pravý %1$s</string>
     <string name="shellPromptMessageFirstMate">napište svému prvnímu důstojníkovi</string>
+    <string name="shellPromptMessageShortest">zpráva</string>
     <string name="shellPromptOnCall">mluvte, nebo pište</string>
     <string name="shellPromptReturnToMessage">stiskněte %1$s a napište zprávu</string>
     <string name="shellPromptReturnToMessageShort">stiskněte %1$s a pište</string>
@@ -11852,6 +11871,7 @@
     <string name="shellTranscribeFailed">Přepis se nepodařil. Psát můžete i tak.</string>
     <string name="shellTranscribeGraphicsMemory">Diktování potřebuje asi 2,5 GB paměti grafické karty, víc, než má tento počítač volné. Psát můžete i tak.</string>
     <string name="shellTranscribeGraphicsUnsupported">Diktování na grafické kartě tohoto počítače nemůže běžet. Psát můžete i tak.</string>
+    <string name="shellTryAgain">Zkusit znovu</string>
     <string name="shellUpdateAlpha">Alfa aktualizace</string>
     <string name="shellUpdateAvailable">Je k dispozici aktualizace: %1$s</string>
     <string name="shellUpdateInstall">Nainstalovat</string>

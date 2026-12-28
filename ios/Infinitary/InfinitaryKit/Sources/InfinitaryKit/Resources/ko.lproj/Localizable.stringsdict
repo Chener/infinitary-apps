@@ -787,6 +787,20 @@
       <string>파일 %1$ld개 더</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>일등항해사가 작업 중인데 %1$ld분 동안 아무 말이 없어서 막혔을 수 있어요. 중단하면 이번 차례가 끝나고, 처리하던 메시지는 다시 시도를 기다려요.</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4747,6 +4761,20 @@
       <string>ld</string>
       <key>other</key>
       <string>지금까지 %1$ld표. 투표하면 결과를 볼 수 있어요.</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>일등항해사가 %1$ld분 동안 아무 말이 없어요.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

@@ -1016,6 +1016,8 @@ public enum PhoneMessages {
     public static func `cardFirstmateCrewOnlyChoose`() -> String { PhoneWords.format("cardFirstmateCrewOnlyChoose", []) }
     public static func `cardFirstmateCrewOnlyOpen`() -> String { PhoneWords.format("cardFirstmateCrewOnlyOpen", []) }
     public static func `cardFirstmateCrewOnlyTitle`(`model`: String) -> String { PhoneWords.format("cardFirstmateCrewOnlyTitle", [`model`]) }
+    public static func `cardFirstmateQuiet`(`count`: Int) -> String { PhoneWords.format("cardFirstmateQuiet", [`count`]) }
+    public static func `cardFirstmateQuietInterrupt`() -> String { PhoneWords.format("cardFirstmateQuietInterrupt", []) }
     public static func `cardFirstmateRefusedMove`(`model`: String) -> String { PhoneWords.format("cardFirstmateRefusedMove", [`model`]) }
     public static func `cardFirstmateRefusedNoOther`() -> String { PhoneWords.format("cardFirstmateRefusedNoOther", []) }
     public static func `cardFirstmateRefusedStopped`(`model`: String, `provider`: String) -> String { PhoneWords.format("cardFirstmateRefusedStopped", [`model`, `provider`]) }
@@ -1614,6 +1616,7 @@ public enum PhoneMessages {
     public static func `commandFirstMatesOpen`() -> String { PhoneWords.format("commandFirstMatesOpen", []) }
     public static func `commandFirstMatesOpenWords`() -> String { PhoneWords.format("commandFirstMatesOpenWords", []) }
     public static func `commandFirstMatesShow`(`name`: String) -> String { PhoneWords.format("commandFirstMatesShow", [`name`]) }
+    public static func `commandFirstmateInterruptWords`() -> String { PhoneWords.format("commandFirstmateInterruptWords", []) }
     public static func `commandFirstmateReply`() -> String { PhoneWords.format("commandFirstmateReply", []) }
     public static func `commandFirstmateReplyWords`() -> String { PhoneWords.format("commandFirstmateReplyWords", []) }
     public static func `commandFocusCardActions`() -> String { PhoneWords.format("commandFocusCardActions", []) }
@@ -6106,6 +6109,7 @@ public enum PhoneMessages {
     public static func `refuseEachNewCardWasAlreadyShown`() -> String { PhoneWords.format("refuseEachNewCardWasAlreadyShown", []) }
     public static func `refuseEveryProjectIsShown`() -> String { PhoneWords.format("refuseEveryProjectIsShown", []) }
     public static func `refuseFirstMateCannotControl`() -> String { PhoneWords.format("refuseFirstMateCannotControl", []) }
+    public static func `refuseFirstMateNotWorking`() -> String { PhoneWords.format("refuseFirstMateNotWorking", []) }
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseInfinitaryCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", []) }
     public static func `refuseNoCallIsOn`() -> String { PhoneWords.format("refuseNoCallIsOn", []) }
@@ -10033,6 +10037,8 @@ public enum PhoneMessages {
     public static func `shellDiagnosticsRetry`() -> String { PhoneWords.format("shellDiagnosticsRetry", []) }
     public static func `shellDiagnosticsSaving`() -> String { PhoneWords.format("shellDiagnosticsSaving", []) }
     public static func `shellDiagnosticsTurnOff`() -> String { PhoneWords.format("shellDiagnosticsTurnOff", []) }
+    public static func `shellFirstmateQuiet`(`count`: Int) -> String { PhoneWords.format("shellFirstmateQuiet", [`count`]) }
+    public static func `shellFirstmateQuietInterrupt`() -> String { PhoneWords.format("shellFirstmateQuietInterrupt", []) }
     public static func `shellGateBack`() -> String { PhoneWords.format("shellGateBack", []) }
     public static func `shellGateChoiceAnother`() -> String { PhoneWords.format("shellGateChoiceAnother", []) }
     public static func `shellGateChoiceAnotherSub`() -> String { PhoneWords.format("shellGateChoiceAnotherSub", []) }
@@ -10060,6 +10066,8 @@ public enum PhoneMessages {
     public static func `shellGateStillNeeds`() -> String { PhoneWords.format("shellGateStillNeeds", []) }
     public static func `shellGateTitle`() -> String { PhoneWords.format("shellGateTitle", []) }
     public static func `shellGateWhere`() -> String { PhoneWords.format("shellGateWhere", []) }
+    public static func `shellInterruptFirstmate`() -> String { PhoneWords.format("shellInterruptFirstmate", []) }
+    public static func `shellInterrupting`() -> String { PhoneWords.format("shellInterrupting", []) }
     public static func `shellKeyReminderHint`() -> String { PhoneWords.format("shellKeyReminderHint", []) }
     public static func `shellKeyReminderNotTyping`() -> String { PhoneWords.format("shellKeyReminderNotTyping", []) }
     public static func `shellLastTurnFromCommand`(`command`: String) -> String { PhoneWords.format("shellLastTurnFromCommand", [`command`]) }
@@ -10090,6 +10098,7 @@ public enum PhoneMessages {
     public static func `shellPromptFirstTaskVoice`(`key`: String) -> String { PhoneWords.format("shellPromptFirstTaskVoice", [`key`]) }
     public static func `shellPromptFirstTaskVoiceShort`(`key`: String) -> String { PhoneWords.format("shellPromptFirstTaskVoiceShort", [`key`]) }
     public static func `shellPromptMessageFirstMate`() -> String { PhoneWords.format("shellPromptMessageFirstMate", []) }
+    public static func `shellPromptMessageShortest`() -> String { PhoneWords.format("shellPromptMessageShortest", []) }
     public static func `shellPromptOnCall`() -> String { PhoneWords.format("shellPromptOnCall", []) }
     public static func `shellPromptReturnToMessage`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessage", [`key`]) }
     public static func `shellPromptReturnToMessageShort`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessageShort", [`key`]) }
@@ -10134,6 +10143,7 @@ public enum PhoneMessages {
     public static func `shellTranscribeFailed`() -> String { PhoneWords.format("shellTranscribeFailed", []) }
     public static func `shellTranscribeGraphicsMemory`() -> String { PhoneWords.format("shellTranscribeGraphicsMemory", []) }
     public static func `shellTranscribeGraphicsUnsupported`() -> String { PhoneWords.format("shellTranscribeGraphicsUnsupported", []) }
+    public static func `shellTryAgain`() -> String { PhoneWords.format("shellTryAgain", []) }
     public static func `shellUpdateAlpha`() -> String { PhoneWords.format("shellUpdateAlpha", []) }
     public static func `shellUpdateAvailable`(`version`: String) -> String { PhoneWords.format("shellUpdateAvailable", [`version`]) }
     public static func `shellUpdateInstall`() -> String { PhoneWords.format("shellUpdateInstall", []) }
@@ -11952,6 +11962,8 @@ extension PhoneWords {
         "cardFirstmateCrewOnlyChoose": [],
         "cardFirstmateCrewOnlyOpen": [],
         "cardFirstmateCrewOnlyTitle": ["model"],
+        "cardFirstmateQuiet": ["count"],
+        "cardFirstmateQuietInterrupt": [],
         "cardFirstmateRefusedMove": ["model"],
         "cardFirstmateRefusedNoOther": [],
         "cardFirstmateRefusedStopped": ["model", "provider"],
@@ -12550,6 +12562,7 @@ extension PhoneWords {
         "commandFirstMatesOpen": [],
         "commandFirstMatesOpenWords": [],
         "commandFirstMatesShow": ["name"],
+        "commandFirstmateInterruptWords": [],
         "commandFirstmateReply": [],
         "commandFirstmateReplyWords": [],
         "commandFocusCardActions": [],
@@ -17042,6 +17055,7 @@ extension PhoneWords {
         "refuseEachNewCardWasAlreadyShown": [],
         "refuseEveryProjectIsShown": [],
         "refuseFirstMateCannotControl": [],
+        "refuseFirstMateNotWorking": [],
         "refuseFirstMateShownNow": [],
         "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
         "refuseNoCallIsOn": [],
@@ -20969,6 +20983,8 @@ extension PhoneWords {
         "shellDiagnosticsRetry": [],
         "shellDiagnosticsSaving": [],
         "shellDiagnosticsTurnOff": [],
+        "shellFirstmateQuiet": ["count"],
+        "shellFirstmateQuietInterrupt": [],
         "shellGateBack": [],
         "shellGateChoiceAnother": [],
         "shellGateChoiceAnotherSub": [],
@@ -20996,6 +21012,8 @@ extension PhoneWords {
         "shellGateStillNeeds": [],
         "shellGateTitle": [],
         "shellGateWhere": [],
+        "shellInterruptFirstmate": [],
+        "shellInterrupting": [],
         "shellKeyReminderHint": [],
         "shellKeyReminderNotTyping": [],
         "shellLastTurnFromCommand": ["command"],
@@ -21026,6 +21044,7 @@ extension PhoneWords {
         "shellPromptFirstTaskVoice": ["key"],
         "shellPromptFirstTaskVoiceShort": ["key"],
         "shellPromptMessageFirstMate": [],
+        "shellPromptMessageShortest": [],
         "shellPromptOnCall": [],
         "shellPromptReturnToMessage": ["key"],
         "shellPromptReturnToMessageShort": ["key"],
@@ -21070,6 +21089,7 @@ extension PhoneWords {
         "shellTranscribeFailed": [],
         "shellTranscribeGraphicsMemory": [],
         "shellTranscribeGraphicsUnsupported": [],
+        "shellTryAgain": [],
         "shellUpdateAlpha": [],
         "shellUpdateAvailable": ["version"],
         "shellUpdateInstall": [],
@@ -21931,6 +21951,7 @@ extension PhoneWords {
         "cardContributionUncredited": "count",
         "cardFilesAll": "count",
         "cardFilesMore": "count",
+        "cardFirstmateQuiet": "count",
         "cardHeadMoreProjectsLabel": "count",
         "cardLastPartDone": "count",
         "cardLastPartDropped": "count",
@@ -22216,6 +22237,7 @@ extension PhoneWords {
         "shareNotesTab": "count",
         "shareVotesClosed": "count",
         "shareVotesSoFar": "count",
+        "shellFirstmateQuiet": "count",
         "shellGateFreshCheckLine": "count",
         "shellProjectMoreCount": "count",
         "shellProjectWaitingElsewhere": "count",

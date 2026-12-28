@@ -1123,6 +1123,26 @@
       <string>%1$ld dalších souborů</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Váš první důstojník už %1$ld minutu nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.</string>
+      <key>few</key>
+      <string>Váš první důstojník už %1$ld minuty nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.</string>
+      <key>many</key>
+      <string>Váš první důstojník už %1$ld minuty nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.</string>
+      <key>other</key>
+      <string>Váš první důstojník už %1$ld minut nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -6821,6 +6841,26 @@
       <string>Zatím %1$ld hlasu. Hlasujte a uvidíte, jak se hlasy rozdělily.</string>
       <key>other</key>
       <string>Zatím %1$ld hlasů. Hlasujte a uvidíte, jak se rozdělily.</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Váš první důstojník už %1$ld minutu nic neřekl.</string>
+      <key>few</key>
+      <string>Váš první důstojník už %1$ld minuty nic neřekl.</string>
+      <key>many</key>
+      <string>Váš první důstojník už %1$ld minuty nic neřekl.</string>
+      <key>other</key>
+      <string>Váš první důstojník už %1$ld minut nic neřekl.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

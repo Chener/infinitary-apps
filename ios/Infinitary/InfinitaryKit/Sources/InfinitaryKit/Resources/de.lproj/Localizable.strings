@@ -955,6 +955,7 @@
 "cardFirstmateCrewOnlyChoose" = "Um ein anderes Modell für deinen ersten Offizier zu wählen, öffne Einstellungen → Intelligenz.";
 "cardFirstmateCrewOnlyOpen" = "Einstellungen öffnen";
 "cardFirstmateCrewOnlyTitle" = "Dein erster Offizier ist zu %1$@ gewechselt";
+"cardFirstmateQuietInterrupt" = "Unterbrechen";
 "cardFirstmateRefusedMove" = "Zu %1$@ wechseln setzt deinen ersten Offizier auf ein anderes Modell desselben Kontos, und er beantwortet deine Nachrichten dort.";
 "cardFirstmateRefusedNoOther" = "Kein anderes Modell dieses Kontos kann deinen ersten Offizier gerade ausführen. Wähl in den Einstellungen ein anderes Modell oder Konto, oder drück „Erneut versuchen“, sobald dieses verfügbar ist.";
 "cardFirstmateRefusedStopped" = "%2$@ lehnt deinen ersten Offizier auf %1$@ jedes Mal auf dieselbe Weise ab, deshalb versucht er es nicht weiter. Deine Nachrichten bleiben gespeichert.";
@@ -1523,6 +1524,7 @@
 "commandFirstMatesOpen" = "Ersten Offizier wechseln";
 "commandFirstMatesOpenWords" = "erster Offizier, Computer, wechseln, anderer";
 "commandFirstMatesShow" = "Deinen ersten Offizier auf %1$@ zeigen";
+"commandFirstmateInterruptWords" = "unterbrechen, stoppen, anhalten, abbrechen, beenden, hängt, festgefahren, erster Offizier";
 "commandFirstmateReply" = "Unterhaltung öffnen";
 "commandFirstmateReplyWords" = "Unterhaltung, Chat, Verlauf, Antwort, Nachricht, Karten";
 "commandFocusCardActions" = "Zu den Tasten der Karte gehen";
@@ -5857,6 +5859,7 @@
 "refuseEachNewCardWasAlreadyShown" = "Jede neue Karte wurde schon gezeigt";
 "refuseEveryProjectIsShown" = "Alle Projekte werden angezeigt";
 "refuseFirstMateCannotControl" = "Dieser Computer kann ihn nicht steuern";
+"refuseFirstMateNotWorking" = "Dein erster Offizier arbeitet gerade nicht";
 "refuseFirstMateShownNow" = "Er wird gerade gezeigt";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde";
 "refuseNoCallIsOn" = "Es läuft kein Anruf";
@@ -9687,6 +9690,7 @@
 "shellDiagnosticsRetry" = "Drück noch einmal auf „Ausschalten“ oder „OK“, um deine Wahl zu speichern.";
 "shellDiagnosticsSaving" = "Wird gespeichert ...";
 "shellDiagnosticsTurnOff" = "Ausschalten";
+"shellFirstmateQuietInterrupt" = "Unterbrechen";
 "shellGateBack" = "Wo ich wohne";
 "shellGateChoiceAnother" = "Ein anderer Computer";
 "shellGateChoiceAnotherSub" = "Lass mich auf einem anderen Computer laufen. Du steuerst mich von hier aus.";
@@ -9713,6 +9717,8 @@
 "shellGateStillNeeds" = "Dein erster Offizier braucht noch ein Konto, das antwortet: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter mit einem API-Schlüssel oder Amazon Bedrock mit deiner AWS-Anmeldung.";
 "shellGateTitle" = "Verbinde ein Abo, um anzufangen";
 "shellGateWhere" = "Wo soll ich wohnen? Wähl einen Computer, der möglichst immer eingeschaltet bleibt.";
+"shellInterruptFirstmate" = "Deinen ersten Offizier unterbrechen";
+"shellInterrupting" = "Wird unterbrochen …";
 "shellKeyReminderHint" = "einmal drücken, dann endet dieser Hinweis";
 "shellKeyReminderNotTyping" = "außer beim Tippen";
 "shellLastTurnFromCommand" = "Von %1$@";
@@ -9741,6 +9747,7 @@
 "shellPromptFirstTaskVoice" = "gib deinem ersten Offizier eine Aufgabe oder drück/halte rechte %1$@ zum Sprechen";
 "shellPromptFirstTaskVoiceShort" = "gib eine Aufgabe oder halte rechte %1$@ zum Sprechen";
 "shellPromptMessageFirstMate" = "an deinen ersten Offizier";
+"shellPromptMessageShortest" = "Nachricht";
 "shellPromptOnCall" = "sprechen oder tippen";
 "shellPromptReturnToMessage" = "drück %1$@, um eine Nachricht zu schreiben";
 "shellPromptReturnToMessageShort" = "drück %1$@ zum Schreiben";
@@ -9785,6 +9792,7 @@
 "shellTranscribeFailed" = "Das konnte nicht umgewandelt werden. Du kannst trotzdem tippen.";
 "shellTranscribeGraphicsMemory" = "Das Diktat braucht etwa 2,5 GB Grafikkartenspeicher, mehr als dieser Computer frei hat. Du kannst trotzdem tippen.";
 "shellTranscribeGraphicsUnsupported" = "Das Diktat läuft auf der Grafikkarte dieses Computers nicht. Du kannst trotzdem tippen.";
+"shellTryAgain" = "Erneut versuchen";
 "shellUpdateAlpha" = "Alpha-Updates";
 "shellUpdateAvailable" = "Update verfügbar: %1$@";
 "shellUpdateInstall" = "Installieren";

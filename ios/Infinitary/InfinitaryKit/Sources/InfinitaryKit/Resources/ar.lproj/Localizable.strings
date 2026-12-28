@@ -955,6 +955,7 @@
 "cardFirstmateCrewOnlyChoose" = "لاختيار نموذج آخر لنائب القبطان، افتح الإعدادات ← الذكاء.";
 "cardFirstmateCrewOnlyOpen" = "افتح الإعدادات";
 "cardFirstmateCrewOnlyTitle" = "انتقل نائب القبطان إلى %1$@";
+"cardFirstmateQuietInterrupt" = "مقاطعة";
 "cardFirstmateRefusedMove" = "الانتقال إلى %1$@ يضع نائب القبطان على نموذج آخر من الحساب نفسه، فيجيب عن رسائلك هناك.";
 "cardFirstmateRefusedNoOther" = "لا يستطيع أي نموذج آخر من هذا الحساب تشغيل نائب القبطان الآن. اختر نموذجًا أو حسابًا آخر في الإعدادات، أو اضغط «إعادة المحاولة» حين يصبح هذا النموذج متاحًا.";
 "cardFirstmateRefusedStopped" = "يرفض %2$@ طلبات نائب القبطان على %1$@ بالطريقة نفسها كل مرة، فتوقف عن المحاولة. رسائلك محفوظة.";
@@ -1523,6 +1524,7 @@
 "commandFirstMatesOpen" = "تبديل نائب القبطان";
 "commandFirstMatesOpenWords" = "نائب القبطان, كمبيوتر, تبديل, آخر";
 "commandFirstMatesShow" = "عرض نائب القبطان على %1$@";
+"commandFirstmateInterruptWords" = "مقاطعة, إيقاف, إلغاء, إنهاء, عالق, متوقف, نائب القبطان";
 "commandFirstmateReply" = "فتح المحادثة";
 "commandFirstmateReplyWords" = "محادثة, دردشة, سجل, رد, رسالة, بطاقات";
 "commandFocusCardActions" = "الانتقال إلى أزرار البطاقة";
@@ -5857,6 +5859,7 @@
 "refuseEachNewCardWasAlreadyShown" = "سبق عرض كل بطاقة جديدة";
 "refuseEveryProjectIsShown" = "كل المشاريع معروضة";
 "refuseFirstMateCannotControl" = "لا يمكن لهذا الكمبيوتر التحكم فيه";
+"refuseFirstMateNotWorking" = "نائب القبطان لا يعمل الآن";
 "refuseFirstMateShownNow" = "إنه معروض الآن";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة";
 "refuseNoCallIsOn" = "لا توجد مكالمة جارية";
@@ -9687,6 +9690,7 @@
 "shellDiagnosticsRetry" = "اضغط «إيقاف» أو «حسنًا» مجددًا لحفظ اختيارك.";
 "shellDiagnosticsSaving" = "جارٍ الحفظ...";
 "shellDiagnosticsTurnOff" = "إيقاف";
+"shellFirstmateQuietInterrupt" = "مقاطعة";
 "shellGateBack" = "أين أسكن";
 "shellGateChoiceAnother" = "حاسوب آخر";
 "shellGateChoiceAnotherSub" = "دعني أعمل على حاسوب آخر. وتتحكم بي من هنا.";
@@ -9713,6 +9717,8 @@
 "shellGateStillNeeds" = "لا يزال نائب القبطان يحتاج إلى حساب يستجيب: Codex أو Grok أو Claude أو Kimi Code أو Copilot أو OpenCode Go أو OpenRouter بمفتاح API أو Amazon Bedrock بتسجيل دخول AWS.";
 "shellGateTitle" = "اربط اشتراكًا للبدء";
 "shellGateWhere" = "أين أسكن؟ اختر حاسوبًا يبقى قيد التشغيل قدر الإمكان.";
+"shellInterruptFirstmate" = "مقاطعة نائب القبطان";
+"shellInterrupting" = "جارٍ المقاطعة…";
 "shellKeyReminderHint" = "اضغطه مرة واحدة ولن يظهر هذا بعدها";
 "shellKeyReminderNotTyping" = "في غير أثناء الكتابة";
 "shellLastTurnFromCommand" = "من %1$@";
@@ -9741,6 +9747,7 @@
 "shellPromptFirstTaskVoice" = "كلّف نائب القبطان بمهمة، أو اضغط على %1$@ الأيمن أو استمر بالضغط للتحدث";
 "shellPromptFirstTaskVoiceShort" = "كلّف نائب القبطان بمهمة، أو تحدث بالضغط على %1$@ الأيمن";
 "shellPromptMessageFirstMate" = "راسل نائب القبطان";
+"shellPromptMessageShortest" = "رسالة";
 "shellPromptOnCall" = "تحدث، أو اكتب";
 "shellPromptReturnToMessage" = "اضغط %1$@ لكتابة رسالة";
 "shellPromptReturnToMessageShort" = "اضغط %1$@ للكتابة";
@@ -9785,6 +9792,7 @@
 "shellTranscribeFailed" = "تعذّر تحويل ذلك إلى نص. لا يزال بإمكانك الكتابة.";
 "shellTranscribeGraphicsMemory" = "يحتاج الإملاء إلى نحو 2.5 غ.ب من ذاكرة بطاقة الرسومات، وهذا أكثر مما يتوفر على هذا الحاسوب. لا يزال بإمكانك الكتابة.";
 "shellTranscribeGraphicsUnsupported" = "لا يمكن تشغيل الإملاء على بطاقة الرسومات في هذا الحاسوب. لا يزال بإمكانك الكتابة.";
+"shellTryAgain" = "إعادة المحاولة";
 "shellUpdateAlpha" = "تحديثات ألفا";
 "shellUpdateAvailable" = "يتوفر تحديث: %1$@";
 "shellUpdateInstall" = "تثبيت";

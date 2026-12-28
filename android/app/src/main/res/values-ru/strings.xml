@@ -1294,6 +1294,13 @@
     <string name="cardFirstmateCrewOnlyChoose">Чтобы выбрать для старпома другую модель, откройте Настройки → Интеллект.</string>
     <string name="cardFirstmateCrewOnlyOpen">Открыть настройки</string>
     <string name="cardFirstmateCrewOnlyTitle">Старпом перешёл на %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="one">Старпом молчит уже %1$s минуту, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».</item>
+        <item quantity="few">Старпом молчит уже %1$s минуты, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».</item>
+        <item quantity="many">Старпом молчит уже %1$s минут, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».</item>
+        <item quantity="other">Старпом молчит уже %1$s минуты, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">Прервать</string>
     <string name="cardFirstmateRefusedMove">«Перейти на %1$s» переводит вашего старпома на другую модель того же аккаунта, и он ответит на ваши сообщения уже там.</string>
     <string name="cardFirstmateRefusedNoOther">Сейчас ни одна другая модель этого аккаунта не может работать старпомом. Выберите другую модель или аккаунт в Настройках либо нажмите «Повторить», когда эта модель станет доступна.</string>
     <string name="cardFirstmateRefusedStopped">%2$s каждый раз одинаково отклоняет запросы вашего старпома на модели %1$s, поэтому он прекратил попытки. Ваши сообщения сохранены.</string>
@@ -2042,6 +2049,7 @@
     <string name="commandFirstMatesOpen">Сменить старпома</string>
     <string name="commandFirstMatesOpenWords">старпом, компьютер, сменить, другой</string>
     <string name="commandFirstMatesShow">Показать вашего старпома на компьютере %1$s</string>
+    <string name="commandFirstmateInterruptWords">прервать, остановить, стоп, отменить, завершить, завис, застрял, старпом</string>
     <string name="commandFirstmateReply">Открыть разговор</string>
     <string name="commandFirstmateReplyWords">разговор, чат, история, ответить, сообщение, карточки</string>
     <string name="commandFocusCardActions">Перейти к кнопкам карточки</string>
@@ -7324,6 +7332,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">Все новые карточки уже показаны</string>
     <string name="refuseEveryProjectIsShown">Показаны все проекты</string>
     <string name="refuseFirstMateCannotControl">Этот компьютер не может им управлять</string>
+    <string name="refuseFirstMateNotWorking">Старпом сейчас не работает</string>
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary не удалось определить, как была установлена эта копия</string>
     <string name="refuseNoCallIsOn">Сейчас нет звонка</string>
@@ -11736,6 +11745,13 @@
     <string name="shellDiagnosticsRetry">Нажмите «Выключить» или «ОК» ещё раз, чтобы сохранить выбор.</string>
     <string name="shellDiagnosticsSaving">Сохранение…</string>
     <string name="shellDiagnosticsTurnOff">Выключить</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="one">Старпом молчит уже %1$s минуту.</item>
+        <item quantity="few">Старпом молчит уже %1$s минуты.</item>
+        <item quantity="many">Старпом молчит уже %1$s минут.</item>
+        <item quantity="other">Старпом молчит уже %1$s минуты.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">Прервать</string>
     <string name="shellGateBack">Где я живу</string>
     <string name="shellGateChoiceAnother">Другой компьютер</string>
     <string name="shellGateChoiceAnotherSub">Я буду работать на другом компьютере, а вы будете управлять мной отсюда.</string>
@@ -11768,6 +11784,8 @@
     <string name="shellGateStillNeeds">Вашему старпому всё ещё нужен аккаунт, который отвечает: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter с ключом API или Amazon Bedrock с вашим входом в AWS.</string>
     <string name="shellGateTitle">Чтобы начать, подключите подписку</string>
     <string name="shellGateWhere">Где мне жить? Выберите компьютер, который включён как можно дольше.</string>
+    <string name="shellInterruptFirstmate">Прервать старпома</string>
+    <string name="shellInterrupting">Прерывается…</string>
     <string name="shellKeyReminderHint">нажмите её один раз, и напоминание исчезнет</string>
     <string name="shellKeyReminderNotTyping">когда вы не печатаете</string>
     <string name="shellLastTurnFromCommand">Через %1$s</string>
@@ -11808,6 +11826,7 @@
     <string name="shellPromptFirstTaskVoice">дайте старпому задачу или нажмите/удерживайте правый %1$s, чтобы говорить</string>
     <string name="shellPromptFirstTaskVoiceShort">дайте задачу или держите правый %1$s, чтобы говорить</string>
     <string name="shellPromptMessageFirstMate">напишите старпому</string>
+    <string name="shellPromptMessageShortest">сообщение</string>
     <string name="shellPromptOnCall">говорите или пишите</string>
     <string name="shellPromptReturnToMessage">нажмите %1$s, чтобы написать сообщение</string>
     <string name="shellPromptReturnToMessageShort">нажмите %1$s для ввода</string>
@@ -11852,6 +11871,7 @@
     <string name="shellTranscribeFailed">Не удалось распознать речь. Вы по-прежнему можете печатать.</string>
     <string name="shellTranscribeGraphicsMemory">Для диктовки нужно около 2,5 ГБ памяти видеокарты, больше, чем свободно на этом компьютере. Вы по-прежнему можете печатать.</string>
     <string name="shellTranscribeGraphicsUnsupported">Диктовка не может работать на видеокарте этого компьютера. Вы по-прежнему можете печатать.</string>
+    <string name="shellTryAgain">Попробовать снова</string>
     <string name="shellUpdateAlpha">Альфа-обновления</string>
     <string name="shellUpdateAvailable">Доступно обновление: %1$s</string>
     <string name="shellUpdateInstall">Установить</string>

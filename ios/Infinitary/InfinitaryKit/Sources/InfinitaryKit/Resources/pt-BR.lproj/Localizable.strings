@@ -955,6 +955,7 @@
 "cardFirstmateCrewOnlyChoose" = "Para escolher outro modelo para o seu imediato, abra Ajustes → Inteligência.";
 "cardFirstmateCrewOnlyOpen" = "Abrir Ajustes";
 "cardFirstmateCrewOnlyTitle" = "Seu imediato passou para %1$@";
+"cardFirstmateQuietInterrupt" = "Interromper";
 "cardFirstmateRefusedMove" = "Mudar para %1$@ coloca seu imediato em outro modelo da mesma conta, e ele responde às suas mensagens lá.";
 "cardFirstmateRefusedNoOther" = "Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo quando este estiver disponível.";
 "cardFirstmateRefusedStopped" = "%2$@ recusou seu imediato em %1$@ sempre do mesmo jeito, então ele parou de tentar. Suas mensagens ficam guardadas.";
@@ -1523,6 +1524,7 @@
 "commandFirstMatesOpen" = "Trocar de imediato";
 "commandFirstMatesOpenWords" = "imediato, computador, trocar, outro";
 "commandFirstMatesShow" = "Exibir seu imediato em %1$@";
+"commandFirstmateInterruptWords" = "interromper, parar, cancelar, encerrar, travado, destravar, preso, imediato";
 "commandFirstmateReply" = "Abrir a conversa";
 "commandFirstmateReplyWords" = "conversa, chat, histórico, resposta, mensagem, cartões";
 "commandFocusCardActions" = "Ir para os botões do cartão";
@@ -5857,6 +5859,7 @@
 "refuseEachNewCardWasAlreadyShown" = "Cada cartão novo já foi mostrado";
 "refuseEveryProjectIsShown" = "Todos os projetos estão sendo mostrados";
 "refuseFirstMateCannotControl" = "Este computador não pode controlá-lo";
+"refuseFirstMateNotWorking" = "Seu imediato não está trabalhando";
 "refuseFirstMateShownNow" = "Ele já está sendo exibido";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "O Infinitary não conseguiu confirmar como esta cópia foi instalada";
 "refuseNoCallIsOn" = "Nenhuma ligação em andamento";
@@ -9687,6 +9690,7 @@
 "shellDiagnosticsRetry" = "Tente Desativar ou OK de novo para salvar sua escolha.";
 "shellDiagnosticsSaving" = "Salvando...";
 "shellDiagnosticsTurnOff" = "Desativar";
+"shellFirstmateQuietInterrupt" = "Interromper";
 "shellGateBack" = "Onde eu moro";
 "shellGateChoiceAnother" = "Outro computador";
 "shellGateChoiceAnotherSub" = "Deixe-me rodar em outro computador. Você me controla daqui.";
@@ -9713,6 +9717,8 @@
 "shellGateStillNeeds" = "Seu imediato ainda precisa de uma conta que responda: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter com uma chave de API ou Amazon Bedrock com seu login da AWS.";
 "shellGateTitle" = "Conecte uma assinatura para começar";
 "shellGateWhere" = "Onde devo morar? Escolha um computador que fique ligado o máximo possível.";
+"shellInterruptFirstmate" = "Interromper seu imediato";
+"shellInterrupting" = "Interrompendo…";
 "shellKeyReminderHint" = "pressione uma vez e isto para";
 "shellKeyReminderNotTyping" = "quando não estiver digitando";
 "shellLastTurnFromCommand" = "De %1$@";
@@ -9741,6 +9747,7 @@
 "shellPromptFirstTaskVoice" = "dê uma tarefa ao seu imediato, ou pressione/segure o %1$@ direito para falar";
 "shellPromptFirstTaskVoiceShort" = "dê uma tarefa, ou segure o %1$@ direito para falar";
 "shellPromptMessageFirstMate" = "escreva ao seu imediato";
+"shellPromptMessageShortest" = "mensagem";
 "shellPromptOnCall" = "fale, ou digite";
 "shellPromptReturnToMessage" = "pressione %1$@ para escrever uma mensagem";
 "shellPromptReturnToMessageShort" = "pressione %1$@ para escrever";
@@ -9785,6 +9792,7 @@
 "shellTranscribeFailed" = "Não foi possível transcrever isso. Você ainda pode digitar.";
 "shellTranscribeGraphicsMemory" = "O ditado precisa de cerca de 2,5 GB de memória da placa de vídeo, mais do que este computador tem livre. Você ainda pode digitar.";
 "shellTranscribeGraphicsUnsupported" = "O ditado não funciona na placa de vídeo deste computador. Você ainda pode digitar.";
+"shellTryAgain" = "Tentar de novo";
 "shellUpdateAlpha" = "Atualizações alfa";
 "shellUpdateAvailable" = "Atualização disponível: %1$@";
 "shellUpdateInstall" = "Instalar";

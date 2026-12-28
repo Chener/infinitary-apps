@@ -955,6 +955,7 @@
 "cardFirstmateCrewOnlyChoose" = "Để chọn mô hình khác cho thuyền phó, hãy mở Cài đặt → Trí tuệ.";
 "cardFirstmateCrewOnlyOpen" = "Mở Cài đặt";
 "cardFirstmateCrewOnlyTitle" = "Thuyền phó của bạn đã chuyển sang %1$@";
+"cardFirstmateQuietInterrupt" = "Ngắt";
 "cardFirstmateRefusedMove" = "Chọn Chuyển sang %1$@ sẽ chuyển thuyền phó của bạn sang một mô hình khác của cùng tài khoản, và trả lời tin nhắn của bạn tại đó.";
 "cardFirstmateRefusedNoOther" = "Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại khi mô hình này dùng được.";
 "cardFirstmateRefusedStopped" = "%2$@ lần nào cũng từ chối thuyền phó của bạn trên %1$@ với cùng một lý do, nên thuyền phó đã ngừng thử. Tin nhắn của bạn được giữ lại.";
@@ -1523,6 +1524,7 @@
 "commandFirstMatesOpen" = "Chuyển thuyền phó";
 "commandFirstMatesOpenWords" = "thuyền phó, máy tính, chuyển, khác";
 "commandFirstMatesShow" = "Hiện thuyền phó của bạn trên %1$@";
+"commandFirstmateInterruptWords" = "ngắt, dừng, hủy, kết thúc, kẹt, treo, gỡ kẹt, thuyền phó";
 "commandFirstmateReply" = "Mở cuộc trò chuyện";
 "commandFirstmateReplyWords" = "cuộc trò chuyện, trò chuyện, lịch sử, trả lời, tin nhắn, thẻ";
 "commandFocusCardActions" = "Đi tới các nút của thẻ";
@@ -5857,6 +5859,7 @@
 "refuseEachNewCardWasAlreadyShown" = "Tất cả các thẻ mới đều đã được hiển thị";
 "refuseEveryProjectIsShown" = "Tất cả các dự án đều đang hiển thị";
 "refuseFirstMateCannotControl" = "Máy tính này không thể điều khiển nó";
+"refuseFirstMateNotWorking" = "Thuyền phó của bạn hiện không làm việc";
 "refuseFirstMateShownNow" = "Thuyền phó này đang được hiện";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào";
 "refuseNoCallIsOn" = "Không có cuộc gọi nào";
@@ -9687,6 +9690,7 @@
 "shellDiagnosticsRetry" = "Hãy nhấn Tắt hoặc OK lại để lưu lựa chọn của bạn.";
 "shellDiagnosticsSaving" = "Đang lưu…";
 "shellDiagnosticsTurnOff" = "Tắt";
+"shellFirstmateQuietInterrupt" = "Ngắt";
 "shellGateBack" = "Nơi tôi hoạt động";
 "shellGateChoiceAnother" = "Máy tính khác";
 "shellGateChoiceAnotherSub" = "Để tôi chạy trên máy tính khác. Bạn điều khiển tôi từ đây.";
@@ -9713,6 +9717,8 @@
 "shellGateStillNeeds" = "Thuyền phó của bạn vẫn cần một tài khoản có thể trả lời: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter kèm khóa API, hoặc Amazon Bedrock với đăng nhập AWS của bạn.";
 "shellGateTitle" = "Kết nối gói đăng ký để bắt đầu";
 "shellGateWhere" = "Tôi nên hoạt động ở đâu? Hãy chọn máy tính luôn bật càng nhiều càng tốt.";
+"shellInterruptFirstmate" = "Ngắt thuyền phó của bạn";
+"shellInterrupting" = "Đang ngắt…";
 "shellKeyReminderHint" = "nhấn một lần để ẩn gợi ý này";
 "shellKeyReminderNotTyping" = "khi không gõ chữ";
 "shellLastTurnFromCommand" = "Từ %1$@";
@@ -9741,6 +9747,7 @@
 "shellPromptFirstTaskVoice" = "giao tác vụ cho thuyền phó của bạn, hoặc nhấn/giữ phím %1$@ phải để nói";
 "shellPromptFirstTaskVoiceShort" = "giao tác vụ, hoặc giữ phím %1$@ phải để nói";
 "shellPromptMessageFirstMate" = "nhắn tin cho thuyền phó";
+"shellPromptMessageShortest" = "tin nhắn";
 "shellPromptOnCall" = "nói, hoặc nhập chữ";
 "shellPromptReturnToMessage" = "nhấn %1$@ để viết tin nhắn";
 "shellPromptReturnToMessageShort" = "nhấn %1$@ để viết";
@@ -9785,6 +9792,7 @@
 "shellTranscribeFailed" = "Không thể chuyển lời nói thành chữ. Bạn vẫn có thể gõ.";
 "shellTranscribeGraphicsMemory" = "Tính năng đọc chính tả cần khoảng 2,5 GB bộ nhớ card đồ họa, nhiều hơn mức còn trống trên máy tính này. Bạn vẫn có thể gõ.";
 "shellTranscribeGraphicsUnsupported" = "Card đồ họa của máy tính này không chạy được tính năng đọc chính tả. Bạn vẫn có thể gõ.";
+"shellTryAgain" = "Thử lại";
 "shellUpdateAlpha" = "Cập nhật bản thử nghiệm";
 "shellUpdateAvailable" = "Có bản cập nhật: %1$@";
 "shellUpdateInstall" = "Cài đặt";

@@ -1123,6 +1123,26 @@
       <string>Ещё %1$ld файла</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Старпом молчит уже %1$ld минуту, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».</string>
+      <key>few</key>
+      <string>Старпом молчит уже %1$ld минуты, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».</string>
+      <key>many</key>
+      <string>Старпом молчит уже %1$ld минут, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».</string>
+      <key>other</key>
+      <string>Старпом молчит уже %1$ld минуты, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -6821,6 +6841,26 @@
       <string>Пока %1$ld голосов. Проголосуйте, чтобы увидеть, как они разделились.</string>
       <key>other</key>
       <string>Пока %1$ld голоса. Проголосуйте, чтобы увидеть, как они разделились.</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Старпом молчит уже %1$ld минуту.</string>
+      <key>few</key>
+      <string>Старпом молчит уже %1$ld минуты.</string>
+      <key>many</key>
+      <string>Старпом молчит уже %1$ld минут.</string>
+      <key>other</key>
+      <string>Старпом молчит уже %1$ld минуты.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

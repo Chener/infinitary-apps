@@ -1238,6 +1238,12 @@
     <string name="cardFirstmateCrewOnlyChoose">Pour choisir un autre modèle pour votre second, ouvrez Réglages → Intelligence.</string>
     <string name="cardFirstmateCrewOnlyOpen">Ouvrir les Réglages</string>
     <string name="cardFirstmateCrewOnlyTitle">Votre second est passé à %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="one">Votre second n’a rien dit depuis %1$s minute alors qu’il travaille, il est donc peut-être bloqué. Interrompre met fin à son tour. Le message qu’il traitait attend ensuite Réessayer.</item>
+        <item quantity="many">Votre second n’a rien dit depuis %1$s minutes alors qu’il travaille, il est donc peut-être bloqué. Interrompre met fin à son tour. Le message qu’il traitait attend ensuite Réessayer.</item>
+        <item quantity="other">Votre second n’a rien dit depuis %1$s minutes alors qu’il travaille, il est donc peut-être bloqué. Interrompre met fin à son tour. Le message qu’il traitait attend ensuite Réessayer.</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">Interrompre</string>
     <string name="cardFirstmateRefusedMove">Passer à %1$s place votre second sur un autre modèle du même compte, et il y répond à vos messages.</string>
     <string name="cardFirstmateRefusedNoOther">Aucun autre modèle de ce compte ne peut faire fonctionner votre second pour l’instant. Choisissez un autre modèle ou compte dans les Réglages, ou appuyez sur Réessayer quand celui-ci sera disponible.</string>
     <string name="cardFirstmateRefusedStopped">%2$s refuse à chaque fois votre second sur %1$s de la même façon, il a donc cessé d’essayer. Vos messages sont conservés.</string>
@@ -1956,6 +1962,7 @@
     <string name="commandFirstMatesOpen">Changer de second</string>
     <string name="commandFirstMatesOpenWords">second, ordinateur, changer, autre</string>
     <string name="commandFirstMatesShow">Afficher votre second sur %1$s</string>
+    <string name="commandFirstmateInterruptWords">interrompre, arrêter, annuler, terminer, bloqué, débloquer, figé, second</string>
     <string name="commandFirstmateReply">Ouvrir la conversation</string>
     <string name="commandFirstmateReplyWords">conversation, discussion, historique, réponse, message, cartes</string>
     <string name="commandFocusCardActions">Aller aux boutons de la carte</string>
@@ -7080,6 +7087,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">Chaque nouvelle carte a déjà été affichée</string>
     <string name="refuseEveryProjectIsShown">Tous les projets sont affichés</string>
     <string name="refuseFirstMateCannotControl">Cet ordinateur ne peut pas le contrôler</string>
+    <string name="refuseFirstMateNotWorking">Votre second ne travaille pas en ce moment</string>
     <string name="refuseFirstMateShownNow">Il est déjà affiché</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary n’a pas pu confirmer comment cette copie a été installée</string>
     <string name="refuseNoCallIsOn">Aucun appel n’est en cours</string>
@@ -11395,6 +11403,12 @@
     <string name="shellDiagnosticsRetry">Appuyez de nouveau sur Désactiver ou OK pour enregistrer votre choix.</string>
     <string name="shellDiagnosticsSaving">Enregistrement...</string>
     <string name="shellDiagnosticsTurnOff">Désactiver</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="one">Votre second n’a rien dit depuis %1$s minute.</item>
+        <item quantity="many">Votre second n’a rien dit depuis %1$s minutes.</item>
+        <item quantity="other">Votre second n’a rien dit depuis %1$s minutes.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">Interrompre</string>
     <string name="shellGateBack">Où je vis</string>
     <string name="shellGateChoiceAnother">Un autre ordinateur</string>
     <string name="shellGateChoiceAnotherSub">Laissez-moi tourner sur un autre ordinateur. Vous me contrôlez d’ici.</string>
@@ -11426,6 +11440,8 @@
     <string name="shellGateStillNeeds">Votre second a encore besoin d’un compte qui répond : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter avec une clé API, ou Amazon Bedrock avec votre connexion AWS.</string>
     <string name="shellGateTitle">Connectez un abonnement pour commencer</string>
     <string name="shellGateWhere">Où dois-je vivre ? Choisissez un ordinateur qui reste allumé le plus possible.</string>
+    <string name="shellInterruptFirstmate">Interrompre votre second</string>
+    <string name="shellInterrupting">Interruption…</string>
     <string name="shellKeyReminderHint">appuyez une fois et ce rappel s’arrête</string>
     <string name="shellKeyReminderNotTyping">hors saisie</string>
     <string name="shellLastTurnFromCommand">Depuis %1$s</string>
@@ -11464,6 +11480,7 @@
     <string name="shellPromptFirstTaskVoice">confiez une tâche à votre second, ou appuyez/maintenez %1$s droite pour parler</string>
     <string name="shellPromptFirstTaskVoiceShort">confiez une tâche, ou tenez %1$s droite pour parler</string>
     <string name="shellPromptMessageFirstMate">écrivez à votre second</string>
+    <string name="shellPromptMessageShortest">message</string>
     <string name="shellPromptOnCall">parlez, ou tapez</string>
     <string name="shellPromptReturnToMessage">appuyez sur %1$s pour écrire un message</string>
     <string name="shellPromptReturnToMessageShort">appuyez sur %1$s pour écrire</string>
@@ -11508,6 +11525,7 @@
     <string name="shellTranscribeFailed">Transcription impossible. Vous pouvez toujours taper.</string>
     <string name="shellTranscribeGraphicsMemory">La dictée a besoin d’environ 2,5 Go de mémoire de carte graphique, plus que cet ordinateur n’en a de libre. Vous pouvez toujours taper.</string>
     <string name="shellTranscribeGraphicsUnsupported">La dictée ne peut pas fonctionner sur la carte graphique de cet ordinateur. Vous pouvez toujours taper.</string>
+    <string name="shellTryAgain">Réessayer</string>
     <string name="shellUpdateAlpha">Mises à jour alpha</string>
     <string name="shellUpdateAvailable">Mise à jour disponible : %1$s</string>
     <string name="shellUpdateInstall">Installer</string>

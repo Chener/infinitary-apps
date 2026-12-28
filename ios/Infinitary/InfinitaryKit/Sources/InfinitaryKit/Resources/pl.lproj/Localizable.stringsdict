@@ -1123,6 +1123,26 @@
       <string>Jeszcze %1$ld pliku</string>
     </dict>
   </dict>
+  <key>cardFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Twój pierwszy oficer nic nie mówi od %1$ld minuty, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.</string>
+      <key>few</key>
+      <string>Twój pierwszy oficer nic nie mówi od %1$ld minut, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.</string>
+      <key>many</key>
+      <string>Twój pierwszy oficer nic nie mówi od %1$ld minut, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.</string>
+      <key>other</key>
+      <string>Twój pierwszy oficer nic nie mówi od %1$ld minuty, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.</string>
+    </dict>
+  </dict>
   <key>cardHeadMoreProjectsLabel</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -6821,6 +6841,26 @@
       <string>Dotąd %1$ld głosów. Zagłosuj, aby zobaczyć, jak się rozkładają.</string>
       <key>other</key>
       <string>Dotąd %1$ld głosu. Zagłosuj, aby zobaczyć, jak się rozkładają.</string>
+    </dict>
+  </dict>
+  <key>shellFirstmateQuiet</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Twój pierwszy oficer nic nie mówi od %1$ld minuty.</string>
+      <key>few</key>
+      <string>Twój pierwszy oficer nic nie mówi od %1$ld minut.</string>
+      <key>many</key>
+      <string>Twój pierwszy oficer nic nie mówi od %1$ld minut.</string>
+      <key>other</key>
+      <string>Twój pierwszy oficer nic nie mówi od %1$ld minuty.</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

@@ -32384,6 +32384,173 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Your first mate moved to ${model}`;
   }
+  function cardFirstmateQuiet(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `لم يقل نائب القبطان شيئًا منذ ${count} دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.`;
+          case "one":
+            return `لم يقل نائب القبطان شيئًا منذ دقيقة واحدة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.`;
+          case "two":
+            return `لم يقل نائب القبطان شيئًا منذ دقيقتين أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.`;
+          case "few":
+            return `لم يقل نائب القبطان شيئًا منذ ${count} دقائق أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.`;
+          case "many":
+            return `لم يقل نائب القبطان شيئًا منذ ${count} دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.`;
+          default:
+            return `لم يقل نائب القبطان شيئًا منذ ${count} دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Váš první důstojník už ${count} minutu nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.`;
+          case "few":
+            return `Váš první důstojník už ${count} minuty nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.`;
+          case "many":
+            return `Váš první důstojník už ${count} minuty nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.`;
+          default:
+            return `Váš první důstojník už ${count} minut nic neřekl, přestože pracuje, takže se možná zasekl. Přerušit ukončí jeho tah. Zpráva, na které pracoval, pak čeká na Zkusit znovu.`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Dein erster Offizier hat seit ${count} Minute nichts gesagt, obwohl er arbeitet, und hängt vielleicht fest. Unterbrechen beendet seinen Durchgang. Die Nachricht, an der er saß, wartet dann auf „Erneut versuchen“.`;
+          default:
+            return `Dein erster Offizier hat seit ${count} Minuten nichts gesagt, obwohl er arbeitet, und hängt vielleicht fest. Unterbrechen beendet seinen Durchgang. Die Nachricht, an der er saß, wartet dann auf „Erneut versuchen“.`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Tu primer oficial lleva ${count} minuto sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.`;
+          case "many":
+            return `Tu primer oficial lleva ${count} de minutos sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.`;
+          default:
+            return `Tu primer oficial lleva ${count} minutos sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Votre second n’a rien dit depuis ${count} minute alors qu’il travaille, il est donc peut-être bloqué. Interrompre met fin à son tour. Le message qu’il traitait attend ensuite Réessayer.`;
+          case "many":
+            return `Votre second n’a rien dit depuis ${count} minutes alors qu’il travaille, il est donc peut-être bloqué. Interrompre met fin à son tour. Le message qu’il traitait attend ensuite Réessayer.`;
+          default:
+            return `Votre second n’a rien dit depuis ${count} minutes alors qu’il travaille, il est donc peut-être bloqué. Interrompre met fin à son tour. Le message qu’il traitait attend ensuite Réessayer.`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `一等航海士が作業中のまま、${count}分間何も反応がありません。止まっている可能性があります。「中断」で現在のターンが終わり、対応中だったメッセージは「もう一度試す」を待ちます。`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `일등항해사가 작업 중인데 ${count}분 동안 아무 말이 없어서 막혔을 수 있어요. 중단하면 이번 차례가 끝나고, 처리하던 메시지는 다시 시도를 기다려요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Twój pierwszy oficer nic nie mówi od ${count} minuty, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.`;
+          case "few":
+            return `Twój pierwszy oficer nic nie mówi od ${count} minut, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.`;
+          case "many":
+            return `Twój pierwszy oficer nic nie mówi od ${count} minut, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.`;
+          default:
+            return `Twój pierwszy oficer nic nie mówi od ${count} minuty, choć pracuje, więc mógł utknąć. Przerwij kończy jego turę. Wiadomość, nad którą pracował, czeka potem na „Spróbuj ponownie”.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Seu imediato está há ${count} minuto sem dizer nada enquanto trabalha, então pode estar travado. Interromper encerra o turno dele. A mensagem em que ele estava fica então à espera de Tentar de novo.`;
+          case "many":
+            return `Seu imediato está há ${count} minutos sem dizer nada enquanto trabalha, então pode estar travado. Interromper encerra o turno dele. A mensagem em que ele estava fica então à espera de Tentar de novo.`;
+          default:
+            return `Seu imediato está há ${count} minutos sem dizer nada enquanto trabalha, então pode estar travado. Interromper encerra o turno dele. A mensagem em que ele estava fica então à espera de Tentar de novo.`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Старпом молчит уже ${count} минуту, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».`;
+          case "few":
+            return `Старпом молчит уже ${count} минуты, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».`;
+          case "many":
+            return `Старпом молчит уже ${count} минут, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».`;
+          default:
+            return `Старпом молчит уже ${count} минуты, хотя работает: возможно, он завис. «Прервать» завершит его ход. Сообщение, над которым он работал, будет ждать кнопки «Попробовать снова».`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Thuyền phó của bạn đã im lặng ${count} phút khi đang làm việc, nên có thể đang bị kẹt. Ngắt sẽ kết thúc lượt này. Tin nhắn đang xử lý sau đó sẽ chờ bạn chọn Thử lại.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `你的大副在工作中已经 ${count} 分钟没有动静，可能卡住了。“中断”会结束它这一轮，它正在处理的消息会等你点“重试”。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `你的大副在工作中已經 ${count} 分鐘沒有動靜，可能卡住了。「中斷」會結束它這一輪，它正在處理的訊息會等你按「再試一次」。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáš šáîð ñöţĥîñĝ ƒöŕ ${count} ɱîñûţé ŵĥîļé ŵöŕķîñĝ, šö îţ ɱáý ƀé šţûçķ. Îñţéŕŕûþţ éñðš îţš ţûŕñ. Ţĥé ɱéššáĝé îţ ŵáš öñ ţĥéñ ŵáîţš ƒöŕ Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáš šáîð ñöţĥîñĝ ƒöŕ ${count} ɱîñûţéš ŵĥîļé ŵöŕķîñĝ, šö îţ ɱáý ƀé šţûçķ. Îñţéŕŕûþţ éñðš îţš ţûŕñ. Ţĥé ɱéššáĝé îţ ŵáš öñ ţĥéñ ŵáîţš ƒöŕ Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Your first mate has said nothing for ‬${count}‮ minute while working, so it may be stuck. Interrupt ends its turn. The message it was on then waits for Try again.‬`;
+          default:
+            return `‮Your first mate has said nothing for ‬${count}‮ minutes while working, so it may be stuck. Interrupt ends its turn. The message it was on then waits for Try again.‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Your first mate has said nothing for ${count} minute while working, so it may be stuck. Interrupt ends its turn. The message it was on then waits for Try again.`;
+      default:
+        return `Your first mate has said nothing for ${count} minutes while working, so it may be stuck. Interrupt ends its turn. The message it was on then waits for Try again.`;
+    }
+  }
+  function cardFirstmateQuietInterrupt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقاطعة`;
+      case "cs":
+        return `Přerušit`;
+      case "de":
+        return `Unterbrechen`;
+      case "es":
+        return `Interrumpir`;
+      case "fr":
+        return `Interrompre`;
+      case "ja":
+        return `中断`;
+      case "ko":
+        return `중단`;
+      case "pl":
+        return `Przerwij`;
+      case "pt-BR":
+        return `Interromper`;
+      case "ru":
+        return `Прервать`;
+      case "vi":
+        return `Ngắt`;
+      case "zh-Hans":
+        return `中断`;
+      case "zh-Hant":
+        return `中斷`;
+      case "en-XA":
+        return `[Îñţéŕŕûþţ ~~~]`;
+      case "ar-XB":
+        return `‮Interrupt‬`;
+    }
+    return `Interrupt`;
+  }
   function cardFirstmateRefusedMove(input) {
     const model = input.model;
     switch (currentLanguage()) {
@@ -56441,6 +56608,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Show your first mate on ‬${name}`;
     }
     return `Show your first mate on ${name}`;
+  }
+  function commandFirstmateInterruptWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقاطعة, إيقاف, إلغاء, إنهاء, عالق, متوقف, نائب القبطان`;
+      case "cs":
+        return `přerušit, zastavit, zrušit, ukončit, zaseknutý, uvolnit, první důstojník`;
+      case "de":
+        return `unterbrechen, stoppen, anhalten, abbrechen, beenden, hängt, festgefahren, erster Offizier`;
+      case "es":
+        return `interrumpir, parar, detener, cancelar, terminar, atascado, desatascar, colgado, primer oficial`;
+      case "fr":
+        return `interrompre, arrêter, annuler, terminer, bloqué, débloquer, figé, second`;
+      case "ja":
+        return `中断, 停止, 止める, キャンセル, 終了, 固まる, 動かない, 一等航海士`;
+      case "ko":
+        return `중단, 멈추기, 정지, 취소, 종료, 막힘, 멈춤, 일등항해사`;
+      case "pl":
+        return `przerwij, zatrzymaj, anuluj, zakończ, utknął, zawieszony, odblokuj, pierwszy oficer`;
+      case "pt-BR":
+        return `interromper, parar, cancelar, encerrar, travado, destravar, preso, imediato`;
+      case "ru":
+        return `прервать, остановить, стоп, отменить, завершить, завис, застрял, старпом`;
+      case "vi":
+        return `ngắt, dừng, hủy, kết thúc, kẹt, treo, gỡ kẹt, thuyền phó`;
+      case "zh-Hans":
+        return `中断, 停止, 取消, 结束, 卡住, 卡死, 没反应, 大副`;
+      case "zh-Hant":
+        return `中斷, 停止, 取消, 結束, 卡住, 當掉, 沒反應, 大副`;
+      case "en-XA":
+        return `[îñţéŕŕûþţ, šţöþ, çáñçéļ, éñð, šţûçķ, ûñšţûçķ, ĥûñĝ, ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮interrupt, stop, cancel, end, stuck, unstuck, hung, first mate‬`;
+    }
+    return `interrupt, stop, cancel, end, stuck, unstuck, hung, first mate`;
   }
   function commandFirstmateReply() {
     switch (currentLanguage()) {
@@ -183027,6 +183229,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮This computer cannot control it‬`;
     }
     return `This computer cannot control it`;
+  }
+  function refuseFirstMateNotWorking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان لا يعمل الآن`;
+      case "cs":
+        return `Váš první důstojník teď nepracuje`;
+      case "de":
+        return `Dein erster Offizier arbeitet gerade nicht`;
+      case "es":
+        return `Tu primer oficial no está trabajando`;
+      case "fr":
+        return `Votre second ne travaille pas en ce moment`;
+      case "ja":
+        return `一等航海士は作業中ではありません`;
+      case "ko":
+        return `일등항해사가 작업 중이 아니에요`;
+      case "pl":
+        return `Twój pierwszy oficer teraz nie pracuje`;
+      case "pt-BR":
+        return `Seu imediato não está trabalhando`;
+      case "ru":
+        return `Старпом сейчас не работает`;
+      case "vi":
+        return `Thuyền phó của bạn hiện không làm việc`;
+      case "zh-Hans":
+        return `你的大副现在没有在工作`;
+      case "zh-Hant":
+        return `你的大副現在沒有在工作`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé îš ñöţ ŵöŕķîñĝ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate is not working‬`;
+    }
+    return `Your first mate is not working`;
   }
   function refuseFirstMateShownNow() {
     switch (currentLanguage()) {
@@ -331360,6 +331597,173 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Turn off`;
   }
+  function shellFirstmateQuiet(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `لم يقل نائب القبطان شيئًا منذ ${count} دقيقة.`;
+          case "one":
+            return `لم يقل نائب القبطان شيئًا منذ دقيقة واحدة.`;
+          case "two":
+            return `لم يقل نائب القبطان شيئًا منذ دقيقتين.`;
+          case "few":
+            return `لم يقل نائب القبطان شيئًا منذ ${count} دقائق.`;
+          case "many":
+            return `لم يقل نائب القبطان شيئًا منذ ${count} دقيقة.`;
+          default:
+            return `لم يقل نائب القبطان شيئًا منذ ${count} دقيقة.`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Váš první důstojník už ${count} minutu nic neřekl.`;
+          case "few":
+            return `Váš první důstojník už ${count} minuty nic neřekl.`;
+          case "many":
+            return `Váš první důstojník už ${count} minuty nic neřekl.`;
+          default:
+            return `Váš první důstojník už ${count} minut nic neřekl.`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Dein erster Offizier hat seit ${count} Minute nichts gesagt.`;
+          default:
+            return `Dein erster Offizier hat seit ${count} Minuten nichts gesagt.`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Tu primer oficial lleva ${count} minuto sin decir nada.`;
+          case "many":
+            return `Tu primer oficial lleva ${count} de minutos sin decir nada.`;
+          default:
+            return `Tu primer oficial lleva ${count} minutos sin decir nada.`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Votre second n’a rien dit depuis ${count} minute.`;
+          case "many":
+            return `Votre second n’a rien dit depuis ${count} minutes.`;
+          default:
+            return `Votre second n’a rien dit depuis ${count} minutes.`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `一等航海士から${count}分間、何も反応がありません。`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `일등항해사가 ${count}분 동안 아무 말이 없어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Twój pierwszy oficer nic nie mówi od ${count} minuty.`;
+          case "few":
+            return `Twój pierwszy oficer nic nie mówi od ${count} minut.`;
+          case "many":
+            return `Twój pierwszy oficer nic nie mówi od ${count} minut.`;
+          default:
+            return `Twój pierwszy oficer nic nie mówi od ${count} minuty.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Seu imediato está há ${count} minuto sem dizer nada.`;
+          case "many":
+            return `Seu imediato está há ${count} minutos sem dizer nada.`;
+          default:
+            return `Seu imediato está há ${count} minutos sem dizer nada.`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Старпом молчит уже ${count} минуту.`;
+          case "few":
+            return `Старпом молчит уже ${count} минуты.`;
+          case "many":
+            return `Старпом молчит уже ${count} минут.`;
+          default:
+            return `Старпом молчит уже ${count} минуты.`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Thuyền phó của bạn đã im lặng ${count} phút.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `你的大副已经 ${count} 分钟没有动静。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `你的大副已經 ${count} 分鐘沒有動靜。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáš šáîð ñöţĥîñĝ ƒöŕ ${count} ɱîñûţé. ~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáš šáîð ñöţĥîñĝ ƒöŕ ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Your first mate has said nothing for ‬${count}‮ minute.‬`;
+          default:
+            return `‮Your first mate has said nothing for ‬${count}‮ minutes.‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Your first mate has said nothing for ${count} minute.`;
+      default:
+        return `Your first mate has said nothing for ${count} minutes.`;
+    }
+  }
+  function shellFirstmateQuietInterrupt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقاطعة`;
+      case "cs":
+        return `Přerušit`;
+      case "de":
+        return `Unterbrechen`;
+      case "es":
+        return `Interrumpir`;
+      case "fr":
+        return `Interrompre`;
+      case "ja":
+        return `中断`;
+      case "ko":
+        return `중단`;
+      case "pl":
+        return `Przerwij`;
+      case "pt-BR":
+        return `Interromper`;
+      case "ru":
+        return `Прервать`;
+      case "vi":
+        return `Ngắt`;
+      case "zh-Hans":
+        return `中断`;
+      case "zh-Hant":
+        return `中斷`;
+      case "en-XA":
+        return `[Îñţéŕŕûþţ ~~~]`;
+      case "ar-XB":
+        return `‮Interrupt‬`;
+    }
+    return `Interrupt`;
+  }
   function shellGateBack() {
     switch (currentLanguage()) {
       case "ar":
@@ -332406,6 +332810,76 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Where should I live? Pick a computer that stays on as much as possible.‬`;
     }
     return `Where should I live? Pick a computer that stays on as much as possible.`;
+  }
+  function shellInterruptFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقاطعة نائب القبطان`;
+      case "cs":
+        return `Přerušit prvního důstojníka`;
+      case "de":
+        return `Deinen ersten Offizier unterbrechen`;
+      case "es":
+        return `Interrumpir a tu primer oficial`;
+      case "fr":
+        return `Interrompre votre second`;
+      case "ja":
+        return `一等航海士を中断`;
+      case "ko":
+        return `일등항해사 중단하기`;
+      case "pl":
+        return `Przerwij pracę pierwszego oficera`;
+      case "pt-BR":
+        return `Interromper seu imediato`;
+      case "ru":
+        return `Прервать старпома`;
+      case "vi":
+        return `Ngắt thuyền phó của bạn`;
+      case "zh-Hans":
+        return `中断你的大副`;
+      case "zh-Hant":
+        return `中斷你的大副`;
+      case "en-XA":
+        return `[Îñţéŕŕûþţ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Interrupt your first mate‬`;
+    }
+    return `Interrupt your first mate`;
+  }
+  function shellInterrupting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ المقاطعة…`;
+      case "cs":
+        return `Přerušuje se…`;
+      case "de":
+        return `Wird unterbrochen …`;
+      case "es":
+        return `Interrumpiendo…`;
+      case "fr":
+        return `Interruption…`;
+      case "ja":
+        return `中断しています…`;
+      case "ko":
+        return `중단하는 중…`;
+      case "pl":
+        return `Przerywanie…`;
+      case "pt-BR":
+        return `Interrompendo…`;
+      case "ru":
+        return `Прерывается…`;
+      case "vi":
+        return `Đang ngắt…`;
+      case "zh-Hans":
+        return `正在中断…`;
+      case "zh-Hant":
+        return `正在中斷…`;
+      case "en-XA":
+        return `[Îñţéŕŕûþţîñĝ… ~~~~~]`;
+      case "ar-XB":
+        return `‮Interrupting…‬`;
+    }
+    return `Interrupting…`;
   }
   function shellKeyReminderHint() {
     switch (currentLanguage()) {
@@ -333658,6 +334132,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮message your first mate‬`;
     }
     return `message your first mate`;
+  }
+  function shellPromptMessageShortest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسالة`;
+      case "cs":
+        return `zpráva`;
+      case "de":
+        return `Nachricht`;
+      case "es":
+        return `mensaje`;
+      case "fr":
+        return `message`;
+      case "ja":
+        return `メッセージ`;
+      case "ko":
+        return `메시지`;
+      case "pl":
+        return `wiadomość`;
+      case "pt-BR":
+        return `mensagem`;
+      case "ru":
+        return `сообщение`;
+      case "vi":
+        return `tin nhắn`;
+      case "zh-Hans":
+        return `发消息`;
+      case "zh-Hant":
+        return `傳訊息`;
+      case "en-XA":
+        return `[ɱéššáĝé ~~~]`;
+      case "ar-XB":
+        return `‮message‬`;
+    }
+    return `message`;
   }
   function shellPromptOnCall() {
     switch (currentLanguage()) {
@@ -335208,6 +335717,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Dictation cannot run on this computer's graphics card. You can still type.‬`;
     }
     return `Dictation cannot run on this computer's graphics card. You can still type.`;
+  }
+  function shellTryAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة المحاولة`;
+      case "cs":
+        return `Zkusit znovu`;
+      case "de":
+        return `Erneut versuchen`;
+      case "es":
+        return `Reintentar`;
+      case "fr":
+        return `Réessayer`;
+      case "ja":
+        return `もう一度試す`;
+      case "ko":
+        return `다시 시도`;
+      case "pl":
+        return `Spróbuj ponownie`;
+      case "pt-BR":
+        return `Tentar de novo`;
+      case "ru":
+        return `Попробовать снова`;
+      case "vi":
+        return `Thử lại`;
+      case "zh-Hans":
+        return `重试`;
+      case "zh-Hant":
+        return `再試一次`;
+      case "en-XA":
+        return `[Ţŕý áĝáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Try again‬`;
+    }
+    return `Try again`;
   }
   function shellUpdateAlpha() {
     switch (currentLanguage()) {
@@ -367883,6 +368427,8 @@ var PhoneCardCatalog = (function(exports) {
     cardFirstmateCrewOnlyChoose,
     cardFirstmateCrewOnlyOpen,
     cardFirstmateCrewOnlyTitle,
+    cardFirstmateQuiet,
+    cardFirstmateQuietInterrupt,
     cardFirstmateRefusedMove,
     cardFirstmateRefusedNoOther,
     cardFirstmateRefusedStopped,
@@ -368481,6 +369027,7 @@ var PhoneCardCatalog = (function(exports) {
     commandFirstMatesOpen,
     commandFirstMatesOpenWords,
     commandFirstMatesShow,
+    commandFirstmateInterruptWords,
     commandFirstmateReply,
     commandFirstmateReplyWords,
     commandFocusCardActions,
@@ -371761,6 +372308,7 @@ var PhoneCardCatalog = (function(exports) {
     refuseEachNewCardWasAlreadyShown,
     refuseEveryProjectIsShown,
     refuseFirstMateCannotControl,
+    refuseFirstMateNotWorking,
     refuseFirstMateShownNow,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
     refuseNoCallIsOn,
@@ -375688,6 +376236,8 @@ var PhoneCardCatalog = (function(exports) {
     shellDiagnosticsRetry,
     shellDiagnosticsSaving,
     shellDiagnosticsTurnOff,
+    shellFirstmateQuiet,
+    shellFirstmateQuietInterrupt,
     shellGateBack,
     shellGateChoiceAnother,
     shellGateChoiceAnotherSub,
@@ -375715,6 +376265,8 @@ var PhoneCardCatalog = (function(exports) {
     shellGateStillNeeds,
     shellGateTitle,
     shellGateWhere,
+    shellInterruptFirstmate,
+    shellInterrupting,
     shellKeyReminderHint,
     shellKeyReminderNotTyping,
     shellLastTurnFromCommand,
@@ -375745,6 +376297,7 @@ var PhoneCardCatalog = (function(exports) {
     shellPromptFirstTaskVoice,
     shellPromptFirstTaskVoiceShort,
     shellPromptMessageFirstMate,
+    shellPromptMessageShortest,
     shellPromptOnCall,
     shellPromptReturnToMessage,
     shellPromptReturnToMessageShort,
@@ -375789,6 +376342,7 @@ var PhoneCardCatalog = (function(exports) {
     shellTranscribeFailed,
     shellTranscribeGraphicsMemory,
     shellTranscribeGraphicsUnsupported,
+    shellTryAgain,
     shellUpdateAlpha,
     shellUpdateAvailable,
     shellUpdateInstall,
@@ -377418,6 +377972,8 @@ var PhoneCardCatalog = (function(exports) {
     "cardFirstmateCrewOnlyChoose": [],
     "cardFirstmateCrewOnlyOpen": [],
     "cardFirstmateCrewOnlyTitle": ["model"],
+    "cardFirstmateQuiet": ["count"],
+    "cardFirstmateQuietInterrupt": [],
     "cardFirstmateRefusedMove": ["model"],
     "cardFirstmateRefusedNoOther": [],
     "cardFirstmateRefusedStopped": ["model", "provider"],
@@ -378016,6 +378572,7 @@ var PhoneCardCatalog = (function(exports) {
     "commandFirstMatesOpen": [],
     "commandFirstMatesOpenWords": [],
     "commandFirstMatesShow": ["name"],
+    "commandFirstmateInterruptWords": [],
     "commandFirstmateReply": [],
     "commandFirstmateReplyWords": [],
     "commandFocusCardActions": [],
@@ -381296,6 +381853,7 @@ var PhoneCardCatalog = (function(exports) {
     "refuseEachNewCardWasAlreadyShown": [],
     "refuseEveryProjectIsShown": [],
     "refuseFirstMateCannotControl": [],
+    "refuseFirstMateNotWorking": [],
     "refuseFirstMateShownNow": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
     "refuseNoCallIsOn": [],
@@ -385223,6 +385781,8 @@ var PhoneCardCatalog = (function(exports) {
     "shellDiagnosticsRetry": [],
     "shellDiagnosticsSaving": [],
     "shellDiagnosticsTurnOff": [],
+    "shellFirstmateQuiet": ["count"],
+    "shellFirstmateQuietInterrupt": [],
     "shellGateBack": [],
     "shellGateChoiceAnother": [],
     "shellGateChoiceAnotherSub": [],
@@ -385250,6 +385810,8 @@ var PhoneCardCatalog = (function(exports) {
     "shellGateStillNeeds": [],
     "shellGateTitle": [],
     "shellGateWhere": [],
+    "shellInterruptFirstmate": [],
+    "shellInterrupting": [],
     "shellKeyReminderHint": [],
     "shellKeyReminderNotTyping": [],
     "shellLastTurnFromCommand": ["command"],
@@ -385280,6 +385842,7 @@ var PhoneCardCatalog = (function(exports) {
     "shellPromptFirstTaskVoice": ["key"],
     "shellPromptFirstTaskVoiceShort": ["key"],
     "shellPromptMessageFirstMate": [],
+    "shellPromptMessageShortest": [],
     "shellPromptOnCall": [],
     "shellPromptReturnToMessage": ["key"],
     "shellPromptReturnToMessageShort": ["key"],
@@ -385324,6 +385887,7 @@ var PhoneCardCatalog = (function(exports) {
     "shellTranscribeFailed": [],
     "shellTranscribeGraphicsMemory": [],
     "shellTranscribeGraphicsUnsupported": [],
+    "shellTryAgain": [],
     "shellUpdateAlpha": [],
     "shellUpdateAvailable": ["version"],
     "shellUpdateInstall": [],
@@ -386958,6 +387522,8 @@ var PhoneCardCatalog = (function(exports) {
     cardFirstmateCrewOnlyChoose,
     cardFirstmateCrewOnlyOpen,
     cardFirstmateCrewOnlyTitle,
+    cardFirstmateQuiet,
+    cardFirstmateQuietInterrupt,
     cardFirstmateRefusedMove,
     cardFirstmateRefusedNoOther,
     cardFirstmateRefusedStopped,
@@ -387556,6 +388122,7 @@ var PhoneCardCatalog = (function(exports) {
     commandFirstMatesOpen,
     commandFirstMatesOpenWords,
     commandFirstMatesShow,
+    commandFirstmateInterruptWords,
     commandFirstmateReply,
     commandFirstmateReplyWords,
     commandFocusCardActions,
@@ -390836,6 +391403,7 @@ var PhoneCardCatalog = (function(exports) {
     refuseEachNewCardWasAlreadyShown,
     refuseEveryProjectIsShown,
     refuseFirstMateCannotControl,
+    refuseFirstMateNotWorking,
     refuseFirstMateShownNow,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
     refuseNoCallIsOn,
@@ -394763,6 +395331,8 @@ var PhoneCardCatalog = (function(exports) {
     shellDiagnosticsRetry,
     shellDiagnosticsSaving,
     shellDiagnosticsTurnOff,
+    shellFirstmateQuiet,
+    shellFirstmateQuietInterrupt,
     shellGateBack,
     shellGateChoiceAnother,
     shellGateChoiceAnotherSub,
@@ -394790,6 +395360,8 @@ var PhoneCardCatalog = (function(exports) {
     shellGateStillNeeds,
     shellGateTitle,
     shellGateWhere,
+    shellInterruptFirstmate,
+    shellInterrupting,
     shellKeyReminderHint,
     shellKeyReminderNotTyping,
     shellLastTurnFromCommand,
@@ -394820,6 +395392,7 @@ var PhoneCardCatalog = (function(exports) {
     shellPromptFirstTaskVoice,
     shellPromptFirstTaskVoiceShort,
     shellPromptMessageFirstMate,
+    shellPromptMessageShortest,
     shellPromptOnCall,
     shellPromptReturnToMessage,
     shellPromptReturnToMessageShort,
@@ -394864,6 +395437,7 @@ var PhoneCardCatalog = (function(exports) {
     shellTranscribeFailed,
     shellTranscribeGraphicsMemory,
     shellTranscribeGraphicsUnsupported,
+    shellTryAgain,
     shellUpdateAlpha,
     shellUpdateAvailable,
     shellUpdateInstall,

@@ -8154,6 +8154,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       },
       section: "calls"
     },
+    // Ending the first mate's turn (docs/composer.md, "Interrupting your first
+    // mate"): chosen by name anywhere; ⌃C is the message box's own fixed key.
+    "firstmate.interrupt": {
+      get label() {
+        return m.shellInterruptFirstmate();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "close",
+      keys: [],
+      get searchWords() {
+        return searchWords(m.commandFirstmateInterruptWords());
+      }
+    },
     // Taking back the newest message within a minute of sending it
     // (docs/composer.md "The last turn"): chosen by name, with no default key.
     "message.take-back": {
@@ -9728,6 +9743,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const FSEVENTSD_RESTART_OP = "restart-fseventsd";
   const FSEVENTSD_AUTO_RESTART_OP = "restart-fseventsd-automatic";
   const FSEVENTSD_AUTO_OFF_OP = "turn-off-fseventsd-automatic";
+  const INTERRUPT_FIRSTMATE_OP = "interrupt-firstmate";
   const HOST_OPS = [
     FSEVENTSD_RESTART_OP,
     FSEVENTSD_AUTO_RESTART_OP,
@@ -9737,6 +9753,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "decline-move-back",
     "decline-offer",
     "retry-firstmate",
+    INTERRUPT_FIRSTMATE_OP,
     "try-again",
     "keep-going-on-credits",
     "use-saved-reset",

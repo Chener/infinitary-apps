@@ -955,6 +955,7 @@
 "cardFirstmateCrewOnlyChoose" = "To choose another model for your first mate, open Settings → Intelligence.";
 "cardFirstmateCrewOnlyOpen" = "Open settings";
 "cardFirstmateCrewOnlyTitle" = "Your first mate moved to %1$@";
+"cardFirstmateQuietInterrupt" = "Interrupt";
 "cardFirstmateRefusedMove" = "Move to %1$@ puts your first mate on another model of the same account, and it answers your messages there.";
 "cardFirstmateRefusedNoOther" = "No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry once this one is available.";
 "cardFirstmateRefusedStopped" = "%2$@ refused your first mate on %1$@ the same way each time, so your first mate stopped trying. Your messages are kept.";
@@ -1523,6 +1524,7 @@
 "commandFirstMatesOpen" = "Switch first mate";
 "commandFirstMatesOpenWords" = "first mate, computer, switch, other";
 "commandFirstMatesShow" = "Show your first mate on %1$@";
+"commandFirstmateInterruptWords" = "interrupt, stop, cancel, end, stuck, unstuck, hung, first mate";
 "commandFirstmateReply" = "Open the conversation";
 "commandFirstmateReplyWords" = "conversation, chat, history, reply, message, cards";
 "commandFocusCardActions" = "Go to the card's buttons";
@@ -5857,6 +5859,7 @@
 "refuseEachNewCardWasAlreadyShown" = "Each new card was already shown";
 "refuseEveryProjectIsShown" = "Every project is shown";
 "refuseFirstMateCannotControl" = "This computer cannot control it";
+"refuseFirstMateNotWorking" = "Your first mate is not working";
 "refuseFirstMateShownNow" = "It is shown now";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary could not confirm how this copy was installed";
 "refuseNoCallIsOn" = "No call is on";
@@ -9687,6 +9690,7 @@
 "shellDiagnosticsRetry" = "Try Turn off or OK again to save your choice.";
 "shellDiagnosticsSaving" = "Saving...";
 "shellDiagnosticsTurnOff" = "Turn off";
+"shellFirstmateQuietInterrupt" = "Interrupt";
 "shellGateBack" = "Where I live";
 "shellGateChoiceAnother" = "Another computer";
 "shellGateChoiceAnotherSub" = "Let me run on another computer. You control me from here.";
@@ -9713,6 +9717,8 @@
 "shellGateStillNeeds" = "Your first mate still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.";
 "shellGateTitle" = "Connect a subscription to begin";
 "shellGateWhere" = "Where should I live? Pick a computer that stays on as much as possible.";
+"shellInterruptFirstmate" = "Interrupt your first mate";
+"shellInterrupting" = "Interrupting…";
 "shellKeyReminderHint" = "press it once and this stops";
 "shellKeyReminderNotTyping" = "when not typing";
 "shellLastTurnFromCommand" = "From %1$@";
@@ -9741,6 +9747,7 @@
 "shellPromptFirstTaskVoice" = "give your first mate a task, or press/hold right %1$@ to talk";
 "shellPromptFirstTaskVoiceShort" = "give your first mate a task, or hold right %1$@ to talk";
 "shellPromptMessageFirstMate" = "message your first mate";
+"shellPromptMessageShortest" = "message";
 "shellPromptOnCall" = "talk, or type";
 "shellPromptReturnToMessage" = "press %1$@ to write a message";
 "shellPromptReturnToMessageShort" = "press %1$@ to write";
@@ -9785,6 +9792,7 @@
 "shellTranscribeFailed" = "Could not transcribe that. You can still type.";
 "shellTranscribeGraphicsMemory" = "Dictation needs about 2.5 GB of graphics card memory, more than this computer has free. You can still type.";
 "shellTranscribeGraphicsUnsupported" = "Dictation cannot run on this computer's graphics card. You can still type.";
+"shellTryAgain" = "Try again";
 "shellUpdateAlpha" = "Alpha updates";
 "shellUpdateAvailable" = "Update available: %1$@";
 "shellUpdateInstall" = "Install";

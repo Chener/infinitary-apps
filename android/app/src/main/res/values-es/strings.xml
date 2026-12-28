@@ -1238,6 +1238,12 @@
     <string name="cardFirstmateCrewOnlyChoose">Para elegir otro modelo para tu primer oficial, abre Configuración → Inteligencia.</string>
     <string name="cardFirstmateCrewOnlyOpen">Abrir Configuración</string>
     <string name="cardFirstmateCrewOnlyTitle">Tu primer oficial pasó a %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="one">Tu primer oficial lleva %1$s minuto sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.</item>
+        <item quantity="many">Tu primer oficial lleva %1$s de minutos sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.</item>
+        <item quantity="other">Tu primer oficial lleva %1$s minutos sin decir nada mientras trabaja, así que puede estar atascado. Interrumpir termina su turno. El mensaje en el que estaba espera entonces a Reintentar.</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">Interrumpir</string>
     <string name="cardFirstmateRefusedMove">Pasar a %1$s pone a tu primer oficial en otro modelo de la misma cuenta, y ahí responde a tus mensajes.</string>
     <string name="cardFirstmateRefusedNoOther">Ningún otro modelo de esta cuenta puede hacer funcionar a tu primer oficial ahora. Elige otro modelo o cuenta en Configuración, o presiona Reintentar cuando este esté disponible.</string>
     <string name="cardFirstmateRefusedStopped">%2$s rechaza a tu primer oficial en %1$s siempre de la misma forma, así que dejó de intentarlo. Tus mensajes se guardan.</string>
@@ -1956,6 +1962,7 @@
     <string name="commandFirstMatesOpen">Cambiar de primer oficial</string>
     <string name="commandFirstMatesOpenWords">primer oficial, ordenador, cambiar, otro</string>
     <string name="commandFirstMatesShow">Mostrar tu primer oficial en %1$s</string>
+    <string name="commandFirstmateInterruptWords">interrumpir, parar, detener, cancelar, terminar, atascado, desatascar, colgado, primer oficial</string>
     <string name="commandFirstmateReply">Abrir la conversación</string>
     <string name="commandFirstmateReplyWords">conversación, chat, historial, respuesta, mensaje, tarjetas</string>
     <string name="commandFocusCardActions">Ir a los botones de la tarjeta</string>
@@ -7080,6 +7087,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">Ya se mostró cada tarjeta nueva</string>
     <string name="refuseEveryProjectIsShown">Ya se muestran todos los proyectos</string>
     <string name="refuseFirstMateCannotControl">Este ordenador no puede controlarlo</string>
+    <string name="refuseFirstMateNotWorking">Tu primer oficial no está trabajando</string>
     <string name="refuseFirstMateShownNow">Ya se muestra</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary no pudo confirmar cómo se instaló esta copia</string>
     <string name="refuseNoCallIsOn">No hay ninguna llamada en curso</string>
@@ -11395,6 +11403,12 @@
     <string name="shellDiagnosticsRetry">Vuelve a presionar Desactivar o Aceptar para guardar tu elección.</string>
     <string name="shellDiagnosticsSaving">Guardando...</string>
     <string name="shellDiagnosticsTurnOff">Desactivar</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="one">Tu primer oficial lleva %1$s minuto sin decir nada.</item>
+        <item quantity="many">Tu primer oficial lleva %1$s de minutos sin decir nada.</item>
+        <item quantity="other">Tu primer oficial lleva %1$s minutos sin decir nada.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">Interrumpir</string>
     <string name="shellGateBack">Dónde vivo</string>
     <string name="shellGateChoiceAnother">Otra computadora</string>
     <string name="shellGateChoiceAnotherSub">Déjame funcionar en otra computadora. Me controlas desde aquí.</string>
@@ -11426,6 +11440,8 @@
     <string name="shellGateStillNeeds">Tu primer oficial todavía necesita una cuenta que responda: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter con una clave de API o Amazon Bedrock con tu inicio de sesión de AWS.</string>
     <string name="shellGateTitle">Conecta una suscripción para empezar</string>
     <string name="shellGateWhere">¿Dónde debo vivir? Elige una computadora que esté encendida el mayor tiempo posible.</string>
+    <string name="shellInterruptFirstmate">Interrumpir a tu primer oficial</string>
+    <string name="shellInterrupting">Interrumpiendo…</string>
     <string name="shellKeyReminderHint">presiónala una vez y esto deja de salir</string>
     <string name="shellKeyReminderNotTyping">cuando no escribes</string>
     <string name="shellLastTurnFromCommand">Desde %1$s</string>
@@ -11464,6 +11480,7 @@
     <string name="shellPromptFirstTaskVoice">dale una tarea a tu primer oficial, o presiona o mantén %1$s derecha para hablar</string>
     <string name="shellPromptFirstTaskVoiceShort">dale una tarea, o mantén %1$s derecha para hablar</string>
     <string name="shellPromptMessageFirstMate">escribe a tu primer oficial</string>
+    <string name="shellPromptMessageShortest">mensaje</string>
     <string name="shellPromptOnCall">habla o escribe</string>
     <string name="shellPromptReturnToMessage">presiona %1$s para escribir un mensaje</string>
     <string name="shellPromptReturnToMessageShort">presiona %1$s para escribir</string>
@@ -11508,6 +11525,7 @@
     <string name="shellTranscribeFailed">No se pudo transcribir. Puedes seguir escribiendo.</string>
     <string name="shellTranscribeGraphicsMemory">El dictado necesita unos 2,5 GB de memoria de la tarjeta gráfica, más de lo que esta computadora tiene libre. Puedes seguir escribiendo.</string>
     <string name="shellTranscribeGraphicsUnsupported">El dictado no puede funcionar en la tarjeta gráfica de esta computadora. Puedes seguir escribiendo.</string>
+    <string name="shellTryAgain">Reintentar</string>
     <string name="shellUpdateAlpha">Actualizaciones alfa</string>
     <string name="shellUpdateAvailable">Actualización disponible: %1$s</string>
     <string name="shellUpdateInstall">Instalar</string>

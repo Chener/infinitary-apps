@@ -1010,6 +1010,8 @@ cardFirstmateCrewOnlyBody	model,provider
 cardFirstmateCrewOnlyChoose		
 cardFirstmateCrewOnlyOpen		
 cardFirstmateCrewOnlyTitle	model	
+cardFirstmateQuiet	count	count
+cardFirstmateQuietInterrupt		
 cardFirstmateRefusedMove	model	
 cardFirstmateRefusedNoOther		
 cardFirstmateRefusedStopped	model,provider	
@@ -1608,6 +1610,7 @@ commandFirstMatesGroup
 commandFirstMatesOpen		
 commandFirstMatesOpenWords		
 commandFirstMatesShow	name	
+commandFirstmateInterruptWords		
 commandFirstmateReply		
 commandFirstmateReplyWords		
 commandFocusCardActions		
@@ -6100,6 +6103,7 @@ refuseDevicesOn	home
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
 refuseFirstMateCannotControl		
+refuseFirstMateNotWorking		
 refuseFirstMateShownNow		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCallIsOn		
@@ -10027,6 +10031,8 @@ shellDiagnosticsOk
 shellDiagnosticsRetry		
 shellDiagnosticsSaving		
 shellDiagnosticsTurnOff		
+shellFirstmateQuiet	count	count
+shellFirstmateQuietInterrupt		
 shellGateBack		
 shellGateChoiceAnother		
 shellGateChoiceAnotherSub		
@@ -10054,6 +10060,8 @@ shellGateStaysOn
 shellGateStillNeeds		
 shellGateTitle		
 shellGateWhere		
+shellInterruptFirstmate		
+shellInterrupting		
 shellKeyReminderHint		
 shellKeyReminderNotTyping		
 shellLastTurnFromCommand	command	
@@ -10084,6 +10092,7 @@ shellPromptFirstTask
 shellPromptFirstTaskVoice	key	
 shellPromptFirstTaskVoiceShort	key	
 shellPromptMessageFirstMate		
+shellPromptMessageShortest		
 shellPromptOnCall		
 shellPromptReturnToMessage	key	
 shellPromptReturnToMessageShort	key	
@@ -10128,6 +10137,7 @@ shellTopBarWrapped	year
 shellTranscribeFailed		
 shellTranscribeGraphicsMemory		
 shellTranscribeGraphicsUnsupported		
+shellTryAgain		
 shellUpdateAlpha		
 shellUpdateAvailable	version	
 shellUpdateInstall		

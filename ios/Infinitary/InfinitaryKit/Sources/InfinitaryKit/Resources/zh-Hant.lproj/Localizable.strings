@@ -955,6 +955,7 @@
 "cardFirstmateCrewOnlyChoose" = "要為大副選擇其他模型，請打開 設定 → 智慧等級。";
 "cardFirstmateCrewOnlyOpen" = "打開設定";
 "cardFirstmateCrewOnlyTitle" = "你的大副已換到 %1$@";
+"cardFirstmateQuietInterrupt" = "中斷";
 "cardFirstmateRefusedMove" = "改用 %1$@ 會讓你的大副換到同一帳號的另一個模型，並在那裡回覆你的訊息。";
 "cardFirstmateRefusedNoOther" = "這個帳號目前沒有其他模型可以用作你的大副。請在「設定」中選擇其他模型或帳號，或等這個模型可用後按「重試」。";
 "cardFirstmateRefusedStopped" = "%2$@ 每次都以同樣的理由拒絕你的大副使用 %1$@，所以大副已停止重試。你的訊息已儲存。";
@@ -1523,6 +1524,7 @@
 "commandFirstMatesOpen" = "切換大副";
 "commandFirstMatesOpenWords" = "大副, 電腦, 切換, 其他";
 "commandFirstMatesShow" = "顯示 %1$@ 上的大副";
+"commandFirstmateInterruptWords" = "中斷, 停止, 取消, 結束, 卡住, 當掉, 沒反應, 大副";
 "commandFirstmateReply" = "開啟對話";
 "commandFirstmateReplyWords" = "對話, 聊天, 歷史, 回覆, 訊息, 卡片";
 "commandFocusCardActions" = "前往卡片的按鈕";
@@ -5857,6 +5859,7 @@
 "refuseEachNewCardWasAlreadyShown" = "每張新卡片都已顯示過";
 "refuseEveryProjectIsShown" = "所有專案都已顯示";
 "refuseFirstMateCannotControl" = "這台電腦無法控制它";
+"refuseFirstMateNotWorking" = "你的大副現在沒有在工作";
 "refuseFirstMateShownNow" = "已在顯示";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary 無法確認這份程式的安裝方式";
 "refuseNoCallIsOn" = "目前沒有通話";
@@ -9687,6 +9690,7 @@
 "shellDiagnosticsRetry" = "請再按一次「關閉」或「好」來儲存你的選擇。";
 "shellDiagnosticsSaving" = "儲存中…";
 "shellDiagnosticsTurnOff" = "關閉";
+"shellFirstmateQuietInterrupt" = "中斷";
 "shellGateBack" = "我住在哪裡";
 "shellGateChoiceAnother" = "另一台電腦";
 "shellGateChoiceAnotherSub" = "讓我在另一台電腦上執行。你在這裡控制我。";
@@ -9713,6 +9717,8 @@
 "shellGateStillNeeds" = "你的大副還需要一個能回應的帳號：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、使用 API 金鑰的 OpenRouter，或使用 AWS 登入的 Amazon Bedrock。";
 "shellGateTitle" = "連結一個訂閱方案即可開始";
 "shellGateWhere" = "我應該住在哪裡？請選一台盡量保持開機的電腦。";
+"shellInterruptFirstmate" = "中斷你的大副";
+"shellInterrupting" = "正在中斷…";
 "shellKeyReminderHint" = "按一次後就不再顯示";
 "shellKeyReminderNotTyping" = "沒在打字時";
 "shellLastTurnFromCommand" = "來自 %1$@";
@@ -9741,6 +9747,7 @@
 "shellPromptFirstTaskVoice" = "交給你的大副一項任務，或按一下/按住右側 %1$@ 說話";
 "shellPromptFirstTaskVoiceShort" = "交給你的大副一項任務，或按住右側 %1$@ 說話";
 "shellPromptMessageFirstMate" = "給你的大副傳訊息";
+"shellPromptMessageShortest" = "傳訊息";
 "shellPromptOnCall" = "說話，或輸入文字";
 "shellPromptReturnToMessage" = "按 %1$@ 撰寫訊息";
 "shellPromptReturnToMessageShort" = "按 %1$@ 輸入";
@@ -9785,6 +9792,7 @@
 "shellTranscribeFailed" = "無法轉成文字。你仍然可以用打字的。";
 "shellTranscribeGraphicsMemory" = "聽寫需要約 2.5 GB 顯示卡記憶體，超過這台電腦的可用記憶體。你仍然可以用打字的。";
 "shellTranscribeGraphicsUnsupported" = "這台電腦的顯示卡無法執行聽寫。你仍然可以用打字的。";
+"shellTryAgain" = "再試一次";
 "shellUpdateAlpha" = "Alpha 版更新";
 "shellUpdateAvailable" = "有可用的更新：%1$@";
 "shellUpdateInstall" = "安裝";

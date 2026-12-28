@@ -1238,6 +1238,12 @@
     <string name="cardFirstmateCrewOnlyChoose">Para escolher outro modelo para o seu imediato, abra Ajustes → Inteligência.</string>
     <string name="cardFirstmateCrewOnlyOpen">Abrir Ajustes</string>
     <string name="cardFirstmateCrewOnlyTitle">Seu imediato passou para %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="one">Seu imediato está há %1$s minuto sem dizer nada enquanto trabalha, então pode estar travado. Interromper encerra o turno dele. A mensagem em que ele estava fica então à espera de Tentar de novo.</item>
+        <item quantity="many">Seu imediato está há %1$s minutos sem dizer nada enquanto trabalha, então pode estar travado. Interromper encerra o turno dele. A mensagem em que ele estava fica então à espera de Tentar de novo.</item>
+        <item quantity="other">Seu imediato está há %1$s minutos sem dizer nada enquanto trabalha, então pode estar travado. Interromper encerra o turno dele. A mensagem em que ele estava fica então à espera de Tentar de novo.</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">Interromper</string>
     <string name="cardFirstmateRefusedMove">Mudar para %1$s coloca seu imediato em outro modelo da mesma conta, e ele responde às suas mensagens lá.</string>
     <string name="cardFirstmateRefusedNoOther">Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo quando este estiver disponível.</string>
     <string name="cardFirstmateRefusedStopped">%2$s recusou seu imediato em %1$s sempre do mesmo jeito, então ele parou de tentar. Suas mensagens ficam guardadas.</string>
@@ -1956,6 +1962,7 @@
     <string name="commandFirstMatesOpen">Trocar de imediato</string>
     <string name="commandFirstMatesOpenWords">imediato, computador, trocar, outro</string>
     <string name="commandFirstMatesShow">Exibir seu imediato em %1$s</string>
+    <string name="commandFirstmateInterruptWords">interromper, parar, cancelar, encerrar, travado, destravar, preso, imediato</string>
     <string name="commandFirstmateReply">Abrir a conversa</string>
     <string name="commandFirstmateReplyWords">conversa, chat, histórico, resposta, mensagem, cartões</string>
     <string name="commandFocusCardActions">Ir para os botões do cartão</string>
@@ -7080,6 +7087,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">Cada cartão novo já foi mostrado</string>
     <string name="refuseEveryProjectIsShown">Todos os projetos estão sendo mostrados</string>
     <string name="refuseFirstMateCannotControl">Este computador não pode controlá-lo</string>
+    <string name="refuseFirstMateNotWorking">Seu imediato não está trabalhando</string>
     <string name="refuseFirstMateShownNow">Ele já está sendo exibido</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">O Infinitary não conseguiu confirmar como esta cópia foi instalada</string>
     <string name="refuseNoCallIsOn">Nenhuma ligação em andamento</string>
@@ -11395,6 +11403,12 @@
     <string name="shellDiagnosticsRetry">Tente Desativar ou OK de novo para salvar sua escolha.</string>
     <string name="shellDiagnosticsSaving">Salvando...</string>
     <string name="shellDiagnosticsTurnOff">Desativar</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="one">Seu imediato está há %1$s minuto sem dizer nada.</item>
+        <item quantity="many">Seu imediato está há %1$s minutos sem dizer nada.</item>
+        <item quantity="other">Seu imediato está há %1$s minutos sem dizer nada.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">Interromper</string>
     <string name="shellGateBack">Onde eu moro</string>
     <string name="shellGateChoiceAnother">Outro computador</string>
     <string name="shellGateChoiceAnotherSub">Deixe-me rodar em outro computador. Você me controla daqui.</string>
@@ -11426,6 +11440,8 @@
     <string name="shellGateStillNeeds">Seu imediato ainda precisa de uma conta que responda: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter com uma chave de API ou Amazon Bedrock com seu login da AWS.</string>
     <string name="shellGateTitle">Conecte uma assinatura para começar</string>
     <string name="shellGateWhere">Onde devo morar? Escolha um computador que fique ligado o máximo possível.</string>
+    <string name="shellInterruptFirstmate">Interromper seu imediato</string>
+    <string name="shellInterrupting">Interrompendo…</string>
     <string name="shellKeyReminderHint">pressione uma vez e isto para</string>
     <string name="shellKeyReminderNotTyping">quando não estiver digitando</string>
     <string name="shellLastTurnFromCommand">De %1$s</string>
@@ -11464,6 +11480,7 @@
     <string name="shellPromptFirstTaskVoice">dê uma tarefa ao seu imediato, ou pressione/segure o %1$s direito para falar</string>
     <string name="shellPromptFirstTaskVoiceShort">dê uma tarefa, ou segure o %1$s direito para falar</string>
     <string name="shellPromptMessageFirstMate">escreva ao seu imediato</string>
+    <string name="shellPromptMessageShortest">mensagem</string>
     <string name="shellPromptOnCall">fale, ou digite</string>
     <string name="shellPromptReturnToMessage">pressione %1$s para escrever uma mensagem</string>
     <string name="shellPromptReturnToMessageShort">pressione %1$s para escrever</string>
@@ -11508,6 +11525,7 @@
     <string name="shellTranscribeFailed">Não foi possível transcrever isso. Você ainda pode digitar.</string>
     <string name="shellTranscribeGraphicsMemory">O ditado precisa de cerca de 2,5 GB de memória da placa de vídeo, mais do que este computador tem livre. Você ainda pode digitar.</string>
     <string name="shellTranscribeGraphicsUnsupported">O ditado não funciona na placa de vídeo deste computador. Você ainda pode digitar.</string>
+    <string name="shellTryAgain">Tentar de novo</string>
     <string name="shellUpdateAlpha">Atualizações alfa</string>
     <string name="shellUpdateAvailable">Atualização disponível: %1$s</string>
     <string name="shellUpdateInstall">Instalar</string>

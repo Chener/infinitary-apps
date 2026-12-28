@@ -1126,6 +1126,10 @@
     <string name="cardFirstmateCrewOnlyChoose">一等航海士の別のモデルを選ぶには、設定 → インテリジェンス を開いてください。</string>
     <string name="cardFirstmateCrewOnlyOpen">設定を開く</string>
     <string name="cardFirstmateCrewOnlyTitle">一等航海士が %1$s に移りました</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="other">一等航海士が作業中のまま、%1$s分間何も反応がありません。止まっている可能性があります。「中断」で現在のターンが終わり、対応中だったメッセージは「もう一度試す」を待ちます。</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">中断</string>
     <string name="cardFirstmateRefusedMove">%1$s に移動すると、一等航海士は同じアカウントの別のモデルに切り替わり、そこでメッセージに答えます。</string>
     <string name="cardFirstmateRefusedNoOther">このアカウントには、いま一等航海士として使えるほかのモデルがありません。設定で別のモデルかアカウントを選ぶか、このモデルが使えるようになってから「再試行」を押してください。</string>
     <string name="cardFirstmateRefusedStopped">%2$s が %1$s での一等航海士のリクエストを毎回同じ理由で拒否したため、一等航海士は再試行を止めました。メッセージは保存されています。</string>
@@ -1784,6 +1788,7 @@
     <string name="commandFirstMatesOpen">一等航海士を切り替える</string>
     <string name="commandFirstMatesOpenWords">一等航海士, コンピュータ, 切り替え, ほか</string>
     <string name="commandFirstMatesShow">%1$s の一等航海士を表示</string>
+    <string name="commandFirstmateInterruptWords">中断, 停止, 止める, キャンセル, 終了, 固まる, 動かない, 一等航海士</string>
     <string name="commandFirstmateReply">会話を開く</string>
     <string name="commandFirstmateReplyWords">会話, チャット, 履歴, 返信, メッセージ, カード</string>
     <string name="commandFocusCardActions">カードのボタンへ移動</string>
@@ -6592,6 +6597,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">新着カードはすべて表示済みです</string>
     <string name="refuseEveryProjectIsShown">すべてのプロジェクトが表示されています</string>
     <string name="refuseFirstMateCannotControl">このコンピュータからは操作できません</string>
+    <string name="refuseFirstMateNotWorking">一等航海士は作業中ではありません</string>
     <string name="refuseFirstMateShownNow">すでに表示中です</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary はこのコピーのインストール方法を確認できませんでした</string>
     <string name="refuseNoCallIsOn">通話中ではありません</string>
@@ -10713,6 +10719,10 @@
     <string name="shellDiagnosticsRetry">選択を保存するには、もう一度「オフにする」か「OK」を押してください。</string>
     <string name="shellDiagnosticsSaving">保存中...</string>
     <string name="shellDiagnosticsTurnOff">オフにする</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="other">一等航海士から%1$s分間、何も反応がありません。</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">中断</string>
     <string name="shellGateBack">私の住む場所</string>
     <string name="shellGateChoiceAnother">別のコンピューター</string>
     <string name="shellGateChoiceAnotherSub">別のコンピューターで私を動かしてください。操作はここから行います。</string>
@@ -10742,6 +10752,8 @@
     <string name="shellGateStillNeeds">一等航海士には、応答するアカウントがまだ必要です。Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、API キーを使う OpenRouter、または AWS でサインインする Amazon Bedrock を接続してください。</string>
     <string name="shellGateTitle">始めるにはサブスクリプションを接続してください</string>
     <string name="shellGateWhere">私はどこに住めばよいですか？できるだけ電源が入ったままのコンピューターを選んでください。</string>
+    <string name="shellInterruptFirstmate">一等航海士を中断</string>
+    <string name="shellInterrupting">中断しています…</string>
     <string name="shellKeyReminderHint">一度押すとこの表示は出なくなります</string>
     <string name="shellKeyReminderNotTyping">入力中以外</string>
     <string name="shellLastTurnFromCommand">%1$s から</string>
@@ -10776,6 +10788,7 @@
     <string name="shellPromptFirstTaskVoice">一等航海士にタスクを依頼するか、右 %1$s を押す/長押しして話す</string>
     <string name="shellPromptFirstTaskVoiceShort">タスクを依頼するか、右 %1$s を長押しして話す</string>
     <string name="shellPromptMessageFirstMate">一等航海士にメッセージ</string>
+    <string name="shellPromptMessageShortest">メッセージ</string>
     <string name="shellPromptOnCall">話すか、入力する</string>
     <string name="shellPromptReturnToMessage">%1$s を押してメッセージを書く</string>
     <string name="shellPromptReturnToMessageShort">%1$s を押して書く</string>
@@ -10820,6 +10833,7 @@
     <string name="shellTranscribeFailed">文字に起こせませんでした。入力はできます。</string>
     <string name="shellTranscribeGraphicsMemory">音声入力にはグラフィックカードのメモリが約 2.5 GB 必要ですが、このコンピューターの空きでは足りません。入力はできます。</string>
     <string name="shellTranscribeGraphicsUnsupported">このコンピューターのグラフィックカードでは音声入力を使えません。入力はできます。</string>
+    <string name="shellTryAgain">もう一度試す</string>
     <string name="shellUpdateAlpha">アルファ版のアップデート</string>
     <string name="shellUpdateAvailable">アップデートがあります：%1$s</string>
     <string name="shellUpdateInstall">インストール</string>

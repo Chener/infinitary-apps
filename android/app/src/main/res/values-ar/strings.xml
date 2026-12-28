@@ -1406,6 +1406,15 @@
     <string name="cardFirstmateCrewOnlyChoose">لاختيار نموذج آخر لنائب القبطان، افتح الإعدادات ← الذكاء.</string>
     <string name="cardFirstmateCrewOnlyOpen">افتح الإعدادات</string>
     <string name="cardFirstmateCrewOnlyTitle">انتقل نائب القبطان إلى %1$s</string>
+    <plurals name="cardFirstmateQuiet">
+        <item quantity="zero">لم يقل نائب القبطان شيئًا منذ %1$s دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</item>
+        <item quantity="one">لم يقل نائب القبطان شيئًا منذ دقيقة واحدة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</item>
+        <item quantity="two">لم يقل نائب القبطان شيئًا منذ دقيقتين أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</item>
+        <item quantity="few">لم يقل نائب القبطان شيئًا منذ %1$s دقائق أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</item>
+        <item quantity="many">لم يقل نائب القبطان شيئًا منذ %1$s دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</item>
+        <item quantity="other">لم يقل نائب القبطان شيئًا منذ %1$s دقيقة أثناء العمل، وقد يكون عالقًا. تنهي المقاطعة دوره، ثم تنتظر الرسالة التي كان يعمل عليها أن تختار إعادة المحاولة.</item>
+    </plurals>
+    <string name="cardFirstmateQuietInterrupt">مقاطعة</string>
     <string name="cardFirstmateRefusedMove">الانتقال إلى %1$s يضع نائب القبطان على نموذج آخر من الحساب نفسه، فيجيب عن رسائلك هناك.</string>
     <string name="cardFirstmateRefusedNoOther">لا يستطيع أي نموذج آخر من هذا الحساب تشغيل نائب القبطان الآن. اختر نموذجًا أو حسابًا آخر في الإعدادات، أو اضغط «إعادة المحاولة» حين يصبح هذا النموذج متاحًا.</string>
     <string name="cardFirstmateRefusedStopped">يرفض %2$s طلبات نائب القبطان على %1$s بالطريقة نفسها كل مرة، فتوقف عن المحاولة. رسائلك محفوظة.</string>
@@ -2214,6 +2223,7 @@
     <string name="commandFirstMatesOpen">تبديل نائب القبطان</string>
     <string name="commandFirstMatesOpenWords">نائب القبطان, كمبيوتر, تبديل, آخر</string>
     <string name="commandFirstMatesShow">عرض نائب القبطان على %1$s</string>
+    <string name="commandFirstmateInterruptWords">مقاطعة, إيقاف, إلغاء, إنهاء, عالق, متوقف, نائب القبطان</string>
     <string name="commandFirstmateReply">فتح المحادثة</string>
     <string name="commandFirstmateReplyWords">محادثة, دردشة, سجل, رد, رسالة, بطاقات</string>
     <string name="commandFocusCardActions">الانتقال إلى أزرار البطاقة</string>
@@ -7812,6 +7822,7 @@
     <string name="refuseEachNewCardWasAlreadyShown">سبق عرض كل بطاقة جديدة</string>
     <string name="refuseEveryProjectIsShown">كل المشاريع معروضة</string>
     <string name="refuseFirstMateCannotControl">لا يمكن لهذا الكمبيوتر التحكم فيه</string>
+    <string name="refuseFirstMateNotWorking">نائب القبطان لا يعمل الآن</string>
     <string name="refuseFirstMateShownNow">إنه معروض الآن</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة</string>
     <string name="refuseNoCallIsOn">لا توجد مكالمة جارية</string>
@@ -12418,6 +12429,15 @@
     <string name="shellDiagnosticsRetry">اضغط «إيقاف» أو «حسنًا» مجددًا لحفظ اختيارك.</string>
     <string name="shellDiagnosticsSaving">جارٍ الحفظ...</string>
     <string name="shellDiagnosticsTurnOff">إيقاف</string>
+    <plurals name="shellFirstmateQuiet">
+        <item quantity="zero">لم يقل نائب القبطان شيئًا منذ %1$s دقيقة.</item>
+        <item quantity="one">لم يقل نائب القبطان شيئًا منذ دقيقة واحدة.</item>
+        <item quantity="two">لم يقل نائب القبطان شيئًا منذ دقيقتين.</item>
+        <item quantity="few">لم يقل نائب القبطان شيئًا منذ %1$s دقائق.</item>
+        <item quantity="many">لم يقل نائب القبطان شيئًا منذ %1$s دقيقة.</item>
+        <item quantity="other">لم يقل نائب القبطان شيئًا منذ %1$s دقيقة.</item>
+    </plurals>
+    <string name="shellFirstmateQuietInterrupt">مقاطعة</string>
     <string name="shellGateBack">أين أسكن</string>
     <string name="shellGateChoiceAnother">حاسوب آخر</string>
     <string name="shellGateChoiceAnotherSub">دعني أعمل على حاسوب آخر. وتتحكم بي من هنا.</string>
@@ -12452,6 +12472,8 @@
     <string name="shellGateStillNeeds">لا يزال نائب القبطان يحتاج إلى حساب يستجيب: Codex أو Grok أو Claude أو Kimi Code أو Copilot أو OpenCode Go أو OpenRouter بمفتاح API أو Amazon Bedrock بتسجيل دخول AWS.</string>
     <string name="shellGateTitle">اربط اشتراكًا للبدء</string>
     <string name="shellGateWhere">أين أسكن؟ اختر حاسوبًا يبقى قيد التشغيل قدر الإمكان.</string>
+    <string name="shellInterruptFirstmate">مقاطعة نائب القبطان</string>
+    <string name="shellInterrupting">جارٍ المقاطعة…</string>
     <string name="shellKeyReminderHint">اضغطه مرة واحدة ولن يظهر هذا بعدها</string>
     <string name="shellKeyReminderNotTyping">في غير أثناء الكتابة</string>
     <string name="shellLastTurnFromCommand">من %1$s</string>
@@ -12496,6 +12518,7 @@
     <string name="shellPromptFirstTaskVoice">كلّف نائب القبطان بمهمة، أو اضغط على %1$s الأيمن أو استمر بالضغط للتحدث</string>
     <string name="shellPromptFirstTaskVoiceShort">كلّف نائب القبطان بمهمة، أو تحدث بالضغط على %1$s الأيمن</string>
     <string name="shellPromptMessageFirstMate">راسل نائب القبطان</string>
+    <string name="shellPromptMessageShortest">رسالة</string>
     <string name="shellPromptOnCall">تحدث، أو اكتب</string>
     <string name="shellPromptReturnToMessage">اضغط %1$s لكتابة رسالة</string>
     <string name="shellPromptReturnToMessageShort">اضغط %1$s للكتابة</string>
@@ -12540,6 +12563,7 @@
     <string name="shellTranscribeFailed">تعذّر تحويل ذلك إلى نص. لا يزال بإمكانك الكتابة.</string>
     <string name="shellTranscribeGraphicsMemory">يحتاج الإملاء إلى نحو 2.5 غ.ب من ذاكرة بطاقة الرسومات، وهذا أكثر مما يتوفر على هذا الحاسوب. لا يزال بإمكانك الكتابة.</string>
     <string name="shellTranscribeGraphicsUnsupported">لا يمكن تشغيل الإملاء على بطاقة الرسومات في هذا الحاسوب. لا يزال بإمكانك الكتابة.</string>
+    <string name="shellTryAgain">إعادة المحاولة</string>
     <string name="shellUpdateAlpha">تحديثات ألفا</string>
     <string name="shellUpdateAvailable">يتوفر تحديث: %1$s</string>
     <string name="shellUpdateInstall">تثبيت</string>
