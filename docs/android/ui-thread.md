@@ -70,7 +70,10 @@ swipes as a card arrives and Undos the choice goes to the card that was swiped.
 On a stack of new and read cards it checks that the page made at rest is the new card that comes up,
 twice in a row and after a card was read elsewhere,
 that the right arrow's page is made before it is pressed,
-and that a phone short of memory makes no page for it.
+that a phone short of memory makes no page for it,
+that the card a turn left keeps its page for the turn back,
+that a turn right after a landing still leaves the next page ready,
+and that a card whose sighting the computer refused does not come up again.
 `PhonePushHoldTest` runs every order of up to six steps through the hold.
 `PhoneGlanceSavesTest` runs every order of up to four changes to the widget's record against the record the same changes made at once would leave.
 The timed run on request is the `cardArrives`,

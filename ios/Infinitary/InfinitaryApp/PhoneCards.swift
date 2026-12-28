@@ -61,7 +61,7 @@ struct PhoneCards<Content: View>: View {
     /// The card updates "N new" left or showed that were still new, which later presses pass over (`showNew`).
     @State private var newShown: [String] = []
     /// The card updates that drew while shown at rest, whether or not their sighting reached the computer.
-    @State private var newRead: Set<String> = []
+    @State var newRead: Set<String> = []
     /// The card updates "N new" came back to after showing every new card once, which it does not come back to again.
     @State private var newReturned: Set<String> = []
     @Environment(\.accessibilityReduceMotion) var reduceMotion
@@ -640,7 +640,7 @@ struct PhoneCards<Content: View>: View {
         return fresh.filter { !newRead.contains(Self.newKey($0)) && !newReturned.contains(Self.newKey($0)) }
     }
     /// A card's place in `newShown` is its update, so an update that comes later is new to "N new" again.
-    private static func newKey(_ card: PhoneCard) -> String { card.id + "\u{1F}" + (card.currentUpdateID ?? card.offerID ?? "") }
+    static func newKey(_ card: PhoneCard) -> String { card.id + "\u{1F}" + (card.currentUpdateID ?? card.offerID ?? "") }
     private var index: Int { stack.firstIndex { $0.id == (selected ?? stack.first?.id) } ?? 0 }
     /// INF-4541: the chevrons go round past either end, so only a lone card stops them.
     private var canPagePrevious: Bool { past == nil && visibleStack.count > 1 }
@@ -657,7 +657,9 @@ struct PhoneCards<Content: View>: View {
         if passed.contains(Self.newKey(next)) { newReturned.insert(Self.newKey(next)) }
         for key in [card.map(Self.newKey), Self.newKey(next)].compactMap({ $0 }) where !passed.contains(key) { passed.append(key) }
         newShown = passed
-        newRead.formIntersection(still); newReturned.formIntersection(still)
+        // A sighting counts its card seen only until the computer answers, so a card that read is kept whatever `hasSeen`
+        // says: a refusal makes it new again under the same key.
+        newRead.formIntersection(stack.map(Self.newKey)); newReturned.formIntersection(still)
         if !deckWaits(toShow: next.id) { selected = next.id; past = nil }
     }
     /// A card a Tasks row brought back shows once its return reaches the stack, whichever arrives first.

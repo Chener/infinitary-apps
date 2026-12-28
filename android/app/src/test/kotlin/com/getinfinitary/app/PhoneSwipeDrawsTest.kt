@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onChildren
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -162,6 +163,60 @@ class PhoneSwipeDrawsTest : PhoneScreenFixture() {
         frames(LANDING_FRAMES) { false }
         assertEquals("c-2", shown)
         assertEquals("the arrow's page was made ahead", emptySet<String>(), made())
+    }
+
+    /**
+     * INF-20538, the person's words: "a card that i've already seen repeatedly". The computer takes none of the sightings,
+     * so every card stays new to it, and one this phone showed still comes up no more while a card it did not show waits.
+     */
+    @Test fun aCardThisPhoneShowedStaysReadWhenTheComputerRefusesItsSighting() {
+        joined(cards = 7, read = setOf(2, 3, 5, 7))
+        var refused = 0
+        fun refuse() {
+            val sightings = computer.invokes.filter { it["channel"].text == PhoneCardRequest.`seenUpdate`.raw }
+            for (sighting in sightings.drop(refused)) computer.frame("t" to "result", "id" to sighting["id"].whole, "ok" to false, "error" to "The harbour log is busy")
+            refused = sightings.size
+            rest()
+        }
+        refuse()
+        assertFalse("the computer's mark stands", session.cards.value.first { it.id == "c-1" }.currentUpdateSeen)
+        compose.onNodeWithTag("card-pager").onChildren().onLast().performClick()
+        rest()
+        assertEquals("c-2", shown)
+        for (up in listOf("c-4", "c-6", "c-7")) {
+            swipe(shown)
+            assertEquals(up, shown)
+            refuse()
+        }
+        assertEquals("the sightings of cards 1, 4 and 6 were refused", 3, refused)
+    }
+
+    /** The bug: with a new card underneath, the card a turn left lost its page, and the turn back drew it again. */
+    @Test fun aTurnBackShowsTheCardJustLeftAsItWas() {
+        joined(cards = 7, read = setOf(2, 3, 5, 7))
+        val arrows = { compose.onNodeWithTag("card-pager").onChildren() }
+        for (stay in listOf(LANDING_FRAMES, REST_FRAMES)) {
+            drawn.clear()
+            arrows().onFirst().performClick()
+            frames(stay) { false }
+            assertEquals("c-7", shown)
+            arrows().onLast().performClick()
+            rest()
+            assertEquals("c-1", shown)
+            assertEquals("made again after $stay frames", emptySet<String>(), made().filterTo(mutableSetOf()) { it.endsWith("c-1") || it.endsWith("c-4") })
+        }
+    }
+
+    /** The bug: the turn ended the preparation, and with the same card underneath nothing started it again. */
+    @Test fun aTurnRightAfterALandingStillLeavesTheNextPageReady() {
+        joined(cards = 7, read = setOf(2, 3, 5, 7), memory = 128)
+        swipe("c-1")
+        assertEquals("c-4", shown)
+        drawn.clear()
+        compose.onNodeWithTag("card-pager").onChildren().onLast().performClick()
+        rest()
+        assertEquals("c-5", shown)
+        assertTrue("the page underneath is ready at rest", "page:c-6" in made())
     }
 
     /** INF-17652's limit on a phone short of memory: only the shown card's body, and no page for the arrow. */

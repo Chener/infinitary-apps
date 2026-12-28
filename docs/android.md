@@ -311,7 +311,9 @@ The kit holds the iPhone's typed parts in Kotlin (`PhoneSwipeToDecide.kt`):
 `PhoneSwipeHold` keeps a thrown choice for 4 seconds,
 `PhoneCardDeckOrder` picks the card that comes up after a throw,
 the card drawn under it,
-a new card first and else the next one in the stack,
+a new card first,
+one this phone has not shown at rest,
+and else the next one in the stack,
 `PhoneSwipeFlights` cancels a throw that lands after Undo or a turn,
 and `PhoneSwipeWait` names why a card cannot take a press yet.
 A sideways throw on the shown card leans it up to 8 degrees about its foot and decides past 40% of the card's width (160 dp at most) or after a flick of 800 dp a second with 10% travel; the bookmark tab behind the card names the choice on the edge the card moves away from.

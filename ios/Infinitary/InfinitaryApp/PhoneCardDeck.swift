@@ -697,8 +697,9 @@ extension PhoneCards {
     }
 
     /// INF-20538: the new cards, the one set every reader of the deck's order takes, so the card the deck prepares is the
-    /// card it draws underneath and the card that comes up.
-    var newCards: Set<String> { Set(stack.filter { !hasSeen($0) }.map(\.id)) }
+    /// card it draws underneath and the card that comes up. One this phone showed is out of it whether or not the computer
+    /// took its sighting, or the same card would come up after every swipe until the phone reconnects.
+    var newCards: Set<String> { Set(stack.filter { !hasSeen($0) && !newRead.contains(Self.newKey($0)) }.map(\.id)) }
 
     /// The card the right arrow brings up, the next one in the stack, when it is none of `slots`: a new card elsewhere can
     /// come up before it. A panel's card has no body to load ahead.
@@ -774,11 +775,12 @@ extension PhoneCards {
             PhoneDraws.drew("prepare")
             let slots = deckSlots
             let arrow = arrowSlot(besides: slots)
-            // Off the screen in the same turn that closes its body, or its next draw would load that body again.
-            if let old = deck.arrow, old != arrow?.id {
-                deck.arrow = nil
-                if !slots.contains(where: { $0.id == old }) { deck.loads.remove(old) }
-            }
+            // Off the deck's lists in the same turn that closes its body, or a later landing that draws its edge or its
+            // pane again would make that body then.
+            if let old = deck.arrow, old != arrow?.id { deck.arrow = nil }
+            if let old = deck.prepared, slots.first(where: { $0.id == old })?.depth ?? 2 > 1 { deck.prepared = nil }
+            let loads = deck.loads.intersection(slots.map(\.id) + [arrow?.id].compactMap { $0 })
+            if deck.loads != loads { deck.loads = loads }
             bodies.keep(only: keptCards)
             guard let next = slots.first(where: { $0.depth == 1 }), await turn(17) else { return }
             if next.card.panelEntryID != nil {
@@ -801,7 +803,7 @@ extension PhoneCards {
             let after = slots.first { $0.depth == 2 }
             if let after, !deck.loads.contains(after.id) {
                 guard await turn(34) else { return }
-                deck.loads = Set([next.id, after.id] + [deck.arrow].compactMap { $0 })
+                deck.loads.insert(after.id)
             }
             if let arrow, deck.arrow != arrow.id {
                 if let after { guard await drew(after) else { return } }
@@ -1450,7 +1452,7 @@ extension PhoneCards {
                       prepared: { deckSlots.first { $0.id == deck.prepared && desks.desk($0.card.id, session).built == .whole }?.card.id },
                       underneath: { deckSlots.dropLast().reversed().map(\.card.id) },
                       arrow: { drawnSlots.first { $0.depth == PhoneCardDeckSlot.hiddenDepth && bodies.drawn([$0.card]) == [true] }?.card.id },
-                      pressArrow: { page(1) })
+                      pressArrow: { page(1) }, pressNew: { showNew() })
     }
     #endif
 }
@@ -1477,6 +1479,7 @@ extension PhoneCards {
     /// The right arrow's card, once its body has drawn behind the cards underneath.
     let arrow: () -> String?
     let pressArrow: () -> Void
+    let pressNew: () -> Void
 
     /// Throws the shown card toward its main choice as a drag and flick do, the finger still for `pause` on the way.
     func throwCard(pause: Duration = .zero, meanwhile: () async -> Void = {}) async {

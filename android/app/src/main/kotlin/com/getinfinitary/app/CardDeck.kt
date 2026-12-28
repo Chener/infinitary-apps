@@ -240,9 +240,11 @@ internal fun CardDeck(
     val ids = stage.map { it.id }
     val previous = remember { arrayOf(ids) }
     val isNew: (PhoneCard) -> Boolean = { card -> card.panelEntryId?.let { panels?.isNew(it) == true } ?: !card.currentUpdateSeen }
+    var walk by remember { mutableStateOf(PhoneNewWalk()) }
     // INF-20538: the new cards, the one set every reader of the deck's order takes, so the card the deck prepares is the
-    // card it draws underneath and the card that comes up.
-    val newCards = stage.filter(isNew).mapTo(mutableSetOf()) { it.id }
+    // card it draws underneath and the card that comes up. One this phone showed is out of it whether or not the computer
+    // took its sighting, or the same card would come up after every swipe until the phone reconnects.
+    val newCards = stage.filter { isNew(it) && PhoneNewWalk.key(it) !in walk.read }.mapTo(mutableSetOf()) { it.id }
     val newNow by rememberUpdatedState<Set<String>>(newCards)
     val shownId = PhoneCardDeckOrder.keeps(selected, previous = previous[0], ids = ids, fresh = newCards, hidden = hidden)
     SideEffect { previous[0] = ids; if (selected != shownId) selected = shownId }
@@ -301,7 +303,8 @@ internal fun CardDeck(
     // next step can still run after one: it would take the page from the card Undo flies back over, which went empty.
     val claims = remember { intArrayOf(0) }
     fun staysWhole(id: String) { claims[0]++; builds(id, DeckBuilt.Whole) }
-    LaunchedEffect(next?.id, arrowCard?.id, moving) {
+    // Keyed by whatever raises the claims too: with a new card waiting, a turn leaves the same card underneath.
+    LaunchedEffect(next?.id, arrowCard?.id, shownId, moving, moves) {
         if (moving || next == null) return@LaunchedEffect
         val claim = claims[0]
         delay(DECK_SETTLES_MS)
@@ -365,8 +368,15 @@ internal fun CardDeck(
     fun flush() { jobs[1]?.cancel(); take(hold.flush()) }
     SideEffect { bridge.flush = ::flush }
 
-    /** The card on screen makes way for another: it keeps the page it has, wherever the deck puts it next. */
-    fun makesWay(to: String) { shownId?.takeIf { it != to }?.let(::staysWhole) }
+    /**
+     * The card on screen makes way for another: it keeps the page it has, wherever the deck puts it next. A new card can
+     * hold the place underneath, so its page then stands where the right arrow's does until the deck rests.
+     */
+    fun makesWay(to: String) {
+        val leaves = shownId?.takeIf { it != to } ?: return
+        staysWhole(leaves)
+        if (neighbours > 0) arrow = leaves
+    }
 
     fun undo(): Boolean {
         val effect = hold.undo() as? PhoneSwipeHold.Effect.Undone ?: return false
@@ -378,9 +388,6 @@ internal fun CardDeck(
         grab = null
         held++
         makesWay(effect.entry.version.cardId)
-        // The card on screen is read by now, so a new one can take its place underneath once the held card is back: its page
-        // then stands with the right arrow's until the deck rests, and the landing lets go of none.
-        if (neighbours > 0) arrow = shownId
         selected = effect.entry.version.cardId
         // The card comes back from the side it went, over the one on screen, which stays drawn until it lands.
         if (motion) {
@@ -559,7 +566,6 @@ internal fun CardDeck(
         onDispose { inView(null) }
     }
     SideEffect { keeper?.keep(only = (listOfNotNull(top?.id, behind?.id) + under.take(neighbours).map { it.id }).toSet()) }
-    var walk by remember { mutableStateOf(PhoneNewWalk()) }
     fun showNew() { walk.press(showable, top, isNew)?.let { press -> walk = press.walk; show(press.card.id) } }
     // A lambda, never `::showNew`, as in Home's row (`CardRow`): that reference kept the cards the deck first drew.
     val pressNew: () -> Unit = { showNew() }

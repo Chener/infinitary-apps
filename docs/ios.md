@@ -342,6 +342,8 @@ twice in a row and after a card was read elsewhere,
 that no touch or landing makes a pane or a web view there,
 and that the right arrow's card is loaded before it is pressed,
 so such a swipe makes a second web view, the arrow's, at rest.
+It checks too that a new card arriving at rest ahead of the loaded ones leaves no web view for the next landing to make,
+and that a card whose sighting the computer refused does not come up again.
 `PhonePushHoldTests` runs every order of up to six steps through the hold.
 `PhoneFrameTests` checks that parts are joined off the main thread,
 that a pushed card's words are worked out once and none on the main thread,
@@ -470,7 +472,9 @@ a menu pick,
 a tapped button,
 putting it aside or closing on the computer,
 the card drawn under it comes up,
-so a decision brings up a new card while any waits (INF-20538);
+so a decision brings up a new card while any waits (INF-20538),
+and a card that drew here at rest is no longer new to this order,
+whether or not the computer took its sighting;
 the count and chevrons keep the stack's order.
 From the touch that starts a drag until the deck rests again, a finger, a throw in flight or the parked menu holds the deck: the cards underneath stay the ones drawn at the touch, nothing changes the shown card, and a card asked for meanwhile, a marked arrival, "N new", a notification's or notice's tap, the first mate pointing at a card or a Tasks row, waits and flies in over the card that came up once the deck rests, that card staying drawn under it until it lands.
 The card drawn underneath is a real pane once the resting deck has built it,
