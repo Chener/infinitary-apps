@@ -130,7 +130,7 @@ export function taskClosedLineOf(
   task: string,
   sentence?: string,
 ): Pick<CardEnded, "line" | "said"> {
-  return withSentence(saidPart("cardEndedWithTask", { task }), sentence);
+  return withSentence(saidPart("cardEndedLineFirstmate"), sentence);
 }
 
 function withSentence(line: SaidPart, sentence?: string): Pick<CardEnded, "line" | "said"> {

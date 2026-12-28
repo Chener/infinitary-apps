@@ -91,7 +91,7 @@ export function cardsEndedWith(
   const name = record.key || record.id;
   return {
     keep: (ended, card, draft, at) => {
-      if (card.author === "host") return undefined;
+      if (card.author === "host" || !lost.has(card.id)) return undefined;
       const left = { shown: last.get(card.id), draft };
       return lost.has(card.id)
         ? ended.endWithTask(left, at, taskEndedLineOf(name, endingOf(record, data), sentence))
@@ -119,7 +119,7 @@ export function putOffsEndedWith(
       host.endedDrafts?.ended(card.id);
       continue;
     }
-    if (putOff.action !== PUT_OFF_BY_REPLY_ACTION_ID) continue;
+    if (putOff.action === "") continue;
     const draft = host.endedDrafts?.putOff(card.id, putOff);
     if (!draft?.unsent) continue;
     // A reviewer's question is its builder's, whose close is what then closes the review.

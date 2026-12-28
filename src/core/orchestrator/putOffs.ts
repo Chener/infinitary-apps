@@ -170,7 +170,7 @@ export class PutOffs {
    */
   sent(cardId: string, answers: readonly CardAnswer[], field: boolean): void {
     const putOff = this.kept(cardId);
-    if (!putOff?.draft) return;
+    if (!putOff?.draft || cardId) return;
     const { words, notes, reviewModel, answers: held } = putOff.draft;
     const newer = new Map(answers.map((answer) => [answer.name, answer]));
     const left = keptDraftOfAnswers(
