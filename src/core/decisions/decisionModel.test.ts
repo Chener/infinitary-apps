@@ -845,11 +845,13 @@ describe("what a pinned offering comes to", () => {
     named: { provider: string; id: string }[],
     // The slotted pool the walk reads: only the cheap model has a level.
     placed: SlottedRef[] = [{ provider: "xai", id: "grok-cheap", slot: "low" }],
+    levelsWait = false,
   ): AdaptedDecisionModel {
     return new AdaptedDecisionModel({
       homeDir: "/synthetic",
       availableModels: () => placed,
       namedModels: () => named,
+      levelsWait: () => levelsWait,
       quotaModels: () => undefined,
       selectAccount: () => "acct_a",
       managed: () => true,
@@ -884,12 +886,13 @@ describe("what a pinned offering comes to", () => {
   });
 
   // The captain: with none of a person's placed models available, decision questions wait and say why.
-  it("is held when no model in the levels can answer, on Automatic or for a pin that is gone", () => {
-    const adapter = adapterServing([{ provider: "xai", id: "grok-unslotted" }], []);
+  it("is held while the person's own levels wait, on Automatic or for a pin that is gone", () => {
+    const adapter = adapterServing([{ provider: "xai", id: "grok-unslotted" }], [], true);
     expect(adapter.pinState("auto")).toBe("held");
     expect(adapter.pinState("xai/retired-model")).toBe("held");
     expect(adapter.pinState("xai/grok-unslotted")).toBe("ready");
-    expect(adapterServing([]).pinState("auto")).toBe("fallback");
+    // Nothing signed in is not that wait: nobody set the levels, so none is named.
+    expect(adapterServing([], []).pinState("auto")).toBe("fallback");
   });
 
   it("reaches the view while a specific model is pinned, and on Automatic only while held", async () => {

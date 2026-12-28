@@ -217,7 +217,7 @@ On Auto,
 while the levels hold no available model and nothing stands in for them (`docs/routing.md`,
 "The fallback"),
 `pinned` is `held` and the line reads `no model in your levels is available · decisions go unanswered until one is`;
-a pick with nothing left to walk to reads held too.
+a pick that is gone reads held too then, and with nothing signed in neither does.
 No work waits on an unanswered question:
 each use takes its own way for no answer,
 such as asking the captain about a merge,
