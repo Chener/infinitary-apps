@@ -3,23 +3,31 @@ import {
   LISTED_WORDS_MAX,
   type ListedAsk,
   type ListedFound,
+  type ListedOrder,
   type ListedRow,
 } from "@shared/listings";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 
-/** What Find is asked: the words typed, and one kind when the person chose it. */
-export type Question = { words: string; kind?: ListedRow["kind"] };
+/** What Find is asked: the words typed, and one kind and an order when the person chose them. */
+export type Question = {
+  words: string;
+  kind?: ListedRow["kind"];
+  /** Absent, the newest first, or the best match while words are typed. */
+  order?: Exclude<ListedOrder, "newest">;
+};
 export type Answered = { question: Question; found: ListedFound };
 
 const OPENING: Question = { words: "" };
-const isOpening = ({ words, kind }: Question) => words.trim() === "" && kind === undefined;
+const isOpening = ({ words, kind, order }: Question) =>
+  words.trim() === "" && kind === undefined && order === undefined;
 
 /** Find's opening answer as last read, drawn at once when Find opens or a landing lands on a list. */
 let lastOpening: Answered | null = null;
 
-const asks = ({ words, kind }: Question): ListedAsk => ({
+const asks = ({ words, kind, order }: Question): ListedAsk => ({
   words: words.slice(0, LISTED_WORDS_MAX),
+  ...(order ? { order } : {}),
   ...(kind ? { kind } : { each: true }),
 });
 

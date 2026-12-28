@@ -29,14 +29,17 @@ const FOCUS_ROOM: React.CSSProperties = {
 
 const itemKey = ({ kind, id }: MineItem) => `${kind}-${id}`;
 
-function standsLine({ open, stands, version = "" }: MineItem): string {
+function standsLine({ open, stands, version = "", adds }: MineItem): string {
   if (open === "share") return m.communityMineSharing();
   if (open === "take-back") return m.communityMineTakingBack();
   switch (stands) {
     case "unshared":
       return m.communityMineNotShared();
     case "shared":
-      return m.communityMineShared({ version });
+      if (!adds) return m.communityMineShared({ version });
+      return adds.total === 0
+        ? m.communityMineSharedFew({ version })
+        : m.communityMineSharedAdds({ version, count: adds.total });
     case "taken-back":
       return m.communityMineTakenBack();
     case "harmful":
