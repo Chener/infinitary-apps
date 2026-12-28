@@ -149,9 +149,10 @@ private struct PhoneCommunitySection: View {
         .accessibilityElement(children: .contain).accessibilityIdentifier("community-section-\(section.id)")
     }
 
-    /// One button stands beside the row's words; two would squeeze them, so they go under.
+    /// One short button stands beside the row's words. Two, or Mine's long Share new version, would squeeze them, so
+    /// they go under, and Mine's Share with them to keep its rows alike.
     private func row(_ row: PhoneCommunityPage.Row) -> some View {
-        let beside = row.presses.count == 1
+        let beside = row.presses.count == 1 && row.presses[0].kind != .share
         return PhoneCommunityRow(title: row.name, lines: row.lines, id: "community-item-\(row.id)") {
             if let error = row.error {
                 Text(error).font(PhoneFont.caption).foregroundStyle(PhoneTheme.warning)

@@ -118,8 +118,9 @@ private fun CommunitySection(
                     one.label, danger = one.kind == "remove", enabled = enabled(row.id), tag = "community-${one.kind}-${row.id}", spoken = one.name,
                 ) { press(one, row.id) }
             }
-            // One button stands beside the row's words; two would squeeze them, so they go under.
-            val beside = row.presses.size == 1
+            // One short button stands beside the row's words. Two, or Mine's long Share new version, would squeeze them, so
+            // they go under, and Mine's Share with them to keep its rows alike.
+            val beside = row.presses.size == 1 && row.presses[0].kind != "share"
             CommunityRow(
                 row.name, row.lines, "community-item-${row.id}",
                 below = {
