@@ -1,11 +1,12 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { ListedRefusal, ListedRow } from "@shared/listings";
+import type { ListedAdds, ListedRefusal, ListedRow } from "@shared/listings";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { readCardsAgain } from "../app/cardsReadAgain";
 import { useShellStore } from "../app/store";
 import { Button } from "../design/core/Button";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
 import { updateAdded } from "./AddedItemRow";
+import { addsWords } from "./listedAddsWords";
 import { PolicyLockedValue } from "./policyLock";
 import { SettingError } from "./settingRows";
 import { useFocusThroughSave } from "./useFocusThroughSave";
@@ -97,6 +98,20 @@ export function useListedStands(
     button(listing)
   );
   return { control, error: error ? <SettingError error={error} /> : null, box };
+}
+
+/** How often an item was added, beside how it stands. */
+export function ListedSide({ adds, children }: { adds?: ListedAdds; children: ReactNode }) {
+  return (
+    <div className="fm-shared-side">
+      {adds && (
+        <span className="fm-shared-adds" data-shared-adds="">
+          {addsWords(adds)}
+        </span>
+      )}
+      <span className="fm-shared-stands">{children}</span>
+    </div>
+  );
 }
 
 /** Settings covers the stage, so the card this press put up comes forward, read again when its push is still on its way. */

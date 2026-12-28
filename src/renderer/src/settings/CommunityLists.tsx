@@ -8,14 +8,13 @@ import {
 } from "@shared/listings";
 import { agoShown } from "@shared/recordBar";
 import type React from "react";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { Button } from "../design/core/Button";
 import { GroupedPills } from "../design/core/GroupedPills";
 import { Input } from "../design/core/Input";
 import { focusWithRing } from "../design/focus";
 import { Chevron } from "./Chevron";
-import { useListedStands } from "./ListedStands";
-import { addsWords } from "./listedAddsWords";
+import { ListedSide, useListedStands } from "./ListedStands";
 import { ROW_GAP, SECTION_GAP, SETTINGS_QUIET_TEXT, SectionLabel } from "./settingRows";
 import type { Community } from "./useCommunity";
 import "./communityLists.css";
@@ -352,13 +351,12 @@ function headingOf({
   return order === "best" ? undefined : HEADINGS[order][kind]();
 }
 
-/** What a runbook holds, a kind it has none of left out, and how often an item was added. */
-function factsOf({ holds, adds }: ListedRow): string[] {
+/** What a runbook holds, a kind it has none of left out. */
+function factsOf({ holds }: ListedRow): string[] {
   return [
     ...(holds?.skills ? [m.communitySkillCount({ count: holds.skills })] : []),
     ...(holds?.cardParts ? [m.communityPartCount({ count: holds.cardParts })] : []),
     ...(holds?.panels ? [m.communityPanelCount({ count: holds.panels })] : []),
-    ...(adds ? [addsWords(adds)] : []),
   ];
 }
 
@@ -389,13 +387,17 @@ function SharedRow({
             <>
               {" "}
               <span className="fm-shared-facts" data-shared-facts="">
-                {facts.join(" · ")}
+                {facts.map((fact) => (
+                  <Fragment key={fact}>
+                    <span>{fact}</span>{" "}
+                  </Fragment>
+                ))}
               </span>
             </>
           )}
         </span>
       </button>
-      {control}
+      <ListedSide adds={listing.adds}>{control}</ListedSide>
       {error && (
         <div style={{ flex: "0 0 100%", paddingInlineStart: 18, paddingBlockEnd: 14 }}>{error}</div>
       )}
