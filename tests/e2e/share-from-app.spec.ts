@@ -112,6 +112,9 @@ const panelRow = (page: Page) => page.locator('[data-panels-row="tokyo-clock"]')
 const panelSaid = (page: Page) =>
   page.locator('[data-panels-share="tokyo-clock"] [data-share-said]');
 
+const cardsPutUp = (page: Page) =>
+  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+
 /** From the click on the card to the live notice, and what GitHub holds at the end. */
 async function publish(
   page: Page,
@@ -326,6 +329,9 @@ test("Community's Mine shows how each item stands, shares one and takes a shared
       await expect(stands("panel-tokyo-clock")).toHaveText(m.communityMineTakingBack());
       await page.keyboard.press("Escape");
       const title = cardTitles.takeBack("Tokyo");
+      // INF-21072: its crewmate starts and runs two commands before the card is up, so that work
+      // has its own wait here, and showCard's shorter one still holds the window to drawing it.
+      await expect.poll(() => cardsPutUp(page), { timeout: 60_000 }).toContain(title);
       await showCard(page, title);
       expect(hub.asked).toBe(0);
       if (evidence)
@@ -396,10 +402,7 @@ for (const [what, clock, reason] of [
         shownCard(page, title),
         join(evidence, `share-stopped-${reason.replace(/\W/g, "-")}.png`),
       );
-    const titles = await page.evaluate(async () =>
-      (await window.infinitary.cards.list()).map((card) => card.title),
-    );
-    expect(titles).not.toContain(cardTitles.ask("Tokyo"));
+    expect(await cardsPutUp(page)).not.toContain(cardTitles.ask("Tokyo"));
     expect(hub.asked).toBe(0);
   });
 
