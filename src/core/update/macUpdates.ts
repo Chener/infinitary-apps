@@ -1,6 +1,6 @@
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { AppFollowResult } from "@shared/appFollow";
+import type { AppFollowResult, FollowedInstallResult } from "@shared/appFollow";
 import * as m from "@shared/i18n/messages.generated";
 import { PolicyLocked } from "@shared/managedPolicy";
 import { isAlphaVersion, isNewerVersion, isStableVersion } from "@shared/semver";
@@ -25,11 +25,7 @@ import {
   resolveUpdateChannel,
   UPDATE_CHANNEL_MARKER,
 } from "./updateChannels";
-import type {
-  FollowedInstallResult,
-  InstalledUpdateChecker,
-  KnownUpdate,
-} from "./updateChecker";
+import type { InstalledUpdateChecker, KnownUpdate } from "./updateChecker";
 import { createUpdateSaving, type UpdateSaving } from "./updateWork";
 
 /** Native effects live in main; channel, version and consent policy live here (INF-640). */

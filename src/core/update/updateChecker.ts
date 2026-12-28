@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { join } from "node:path";
-import type { AppFollowReason, AppFollowResult } from "@shared/appFollow";
+import type { AppFollowReason, AppFollowResult, FollowedInstallResult } from "@shared/appFollow";
 import type { DeviceChip } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import * as m from "@shared/i18n/messages.generated";
@@ -103,14 +103,6 @@ const REQUEST_HEADERS = { "User-Agent": "infinitary" };
 
 /** What a copy already holds about its updates: the channel it follows and a newer version offered on it. */
 export type KnownUpdate = { channel: UpdateChannel; offered: string | null };
-
-/**
- * How installing the followed version ended. `reopen`: only opening the app
- * again gets past it, so no try by itself in this run is worth making.
- */
-export type FollowedInstallResult =
-  | UpdateInstallResult
-  | { ok: false; problem: string; later?: undefined; reopen: true };
 
 export type UpdateChecker = {
   /** Returns the cached status for the installed channel, refreshing once it goes stale. */

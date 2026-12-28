@@ -1,12 +1,11 @@
 import type { EventEmitter } from "node:events";
 import { access } from "node:fs/promises";
 import { app, autoUpdater } from "electron";
-import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
-import { MacUpdateNoAnswer } from "../../core/update/macUpdateFailures";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { releaseSource } from "../../core/update/releaseSource";
 import { INFINITARY_TAP } from "../../core/update/updateChannels";
 import { readMacInstallation } from "./macInstallation";
-import { createMacUpdateDriver, STAGING_ANSWER_MS } from "./macUpdates";
+import { createMacUpdateDriver } from "./macUpdates";
 
 const state = vi.hoisted(() => ({
   engine: null as unknown as EventEmitter & {
@@ -454,67 +453,5 @@ describe("a Mac update's two places", () => {
       expect(answered.mock.calls).toEqual(answers ? [[{ statusCode: 200 }]] : []);
       expect(requests[0]?.abort).toHaveBeenCalledTimes(answers ? 0 : 1);
     }
-  });
-});
-
-// A MacBook's row said Restarting with no end: Squirrel gave no answer in an app whose bundle
-// had been moved away, and the install waited on it forever.
-describe("a staging macOS never answers", () => {
-  beforeEach(() => {
-    vi.mocked(autoUpdater.checkForUpdates).mockImplementation(() => {});
-  });
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  /** An install whose staging got no answer in the whole wait. */
-  async function unanswered() {
-    const shutdown = vi.fn(async () => {});
-    const driver = createMacUpdateDriver(shutdown);
-    const version = await downloadedOffer(driver);
-    vi.useFakeTimers();
-    const installing = driver.install(version, () => true);
-    const ended = vi.fn();
-    installing.then(ended, ended);
-    await vi.advanceTimersByTimeAsync(STAGING_ANSWER_MS - 1);
-    expect(autoUpdater.checkForUpdates).toHaveBeenCalledTimes(1);
-    expect(ended).not.toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(1);
-    expect(ended).toHaveBeenCalledWith(expect.any(MacUpdateNoAnswer));
-    vi.useRealTimers();
-    return { driver, version, shutdown };
-  }
-
-  it("ends the install after the wait, with the app running and nothing listening", async () => {
-    const { shutdown } = await unanswered();
-    expect(shutdown).not.toHaveBeenCalled();
-    expect(state.quit).not.toHaveBeenCalled();
-    expect(autoUpdater.listenerCount("error")).toBe(0);
-    expect(autoUpdater.listenerCount("update-downloaded")).toBe(0);
-  });
-
-  it("stages the same version again when asked, and quits once that is answered", async () => {
-    const { driver, version } = await unanswered();
-    vi.mocked(autoUpdater.checkForUpdates).mockImplementation(() => {
-      autoUpdater.emit("update-downloaded");
-    });
-    expect(await downloadedOffer(driver)).toBe(version);
-    await driver.install(version, () => true);
-    expect(autoUpdater.checkForUpdates).toHaveBeenCalledTimes(2);
-    expect(state.quit).toHaveBeenCalledOnce();
-  });
-
-  it("stages no other version, whose answer the late one could be taken for", async () => {
-    const { driver } = await unanswered();
-    const newer = "0.5.0-alpha.11";
-    const offered = await state.checked();
-    state.checked.mockResolvedValue({
-      ...offered,
-      updateInfo: { ...offered.updateInfo, version: newer },
-    });
-    expect(await downloadedOffer(driver)).toBe(newer);
-    await expect(driver.install(newer, () => true)).rejects.toBeInstanceOf(MacUpdateNoAnswer);
-    expect(autoUpdater.checkForUpdates).toHaveBeenCalledTimes(1);
-    expect(state.quit).not.toHaveBeenCalled();
   });
 });

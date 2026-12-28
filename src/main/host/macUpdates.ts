@@ -3,11 +3,7 @@ import { access, rm } from "node:fs/promises";
 import { release } from "node:os";
 import { dirname, join } from "node:path";
 import { ACTIVE_MARK_HEADER } from "@core/update/activeMark";
-import {
-  MacUpdateNoAnswer,
-  MacUpdateNotStaged,
-  macUpdateFailure,
-} from "@core/update/macUpdateFailures";
+import { MacUpdateNotStaged, macUpdateFailure } from "@core/update/macUpdateFailures";
 import {
   type MacUpdateDriver,
   type MacUpdateOffer,
@@ -30,6 +26,7 @@ import type {
 import type { ElectronHttpExecutor } from "electron-updater/out/electronHttpExecutor";
 import type { ProviderRuntimeOptions } from "electron-updater/out/providers/Provider";
 import { readMacInstallation } from "./macInstallation";
+import { StagingLimit } from "./macStagingLimit";
 
 /**
  * Where electron-updater keeps a random per-install ID, in the data folder, to place a copy in a
@@ -80,13 +77,6 @@ function downloadFailure(error: unknown): DownloadFailure {
   return (error as NodeJS.ErrnoException).syscall ? "computer" : "source";
 }
 
-/**
- * The longest an install waits for Squirrel to stage the archive: copying, unpacking and checking
- * it takes well under this on a slow Mac. Squirrel can answer nothing at all, as in an app whose
- * bundle was moved away under it, and it has no way to be cancelled.
- */
-export const STAGING_ANSWER_MS = 5 * 60_000;
-
 /** Electron/Squirrel owns signed app replacement; core owns subscription and consent (INF-640). */
 export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacUpdateDriver {
   // The library's own place for it this run; nothing reads it any more.
@@ -98,8 +88,7 @@ export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacU
   let nativeReady: string | undefined;
   /** The version whose archive the last download finished and checked, the only one Squirrel can stage. */
   let archive: string | undefined;
-  /** The version whose staging got no answer in time. Squirrel may still finish it, naming no version. */
-  let unanswered: string | undefined;
+  const stagingLimit = new StagingLimit();
   let queue: Promise<unknown> = Promise.resolve();
   // The library shares the checked offer with downloadUpdate. Serialize checks so an older
   // channel request can never replace a newer request's provider or download target.
@@ -294,14 +283,11 @@ export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacU
       // and only when it is the version asked for; a version staged already quits as it is.
       if (nativeReady !== version && archive !== version)
         throw new Error("The update offer changed.");
-      // A late answer for that version would read as this one's; opening the app again ends it.
-      if (nativeReady !== version && unanswered !== undefined && unanswered !== version)
-        // i18n-exempt: kept in the local record; the person reads updateMacNoAnswer.
-        throw new MacUpdateNoAnswer(`Staging ${unanswered} never got an answer.`);
+      if (nativeReady !== version) stagingLimit.refuseAnother(version);
       if (nativeReady !== version)
         await new Promise<void>((resolve, reject) => {
           const cleanup = () => {
-            clearTimeout(limit);
+            stopLimit();
             autoUpdater.removeListener("error", failed);
             autoUpdater.removeListener("update-downloaded", ready);
           };
@@ -312,16 +298,14 @@ export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacU
           };
           const ready = () => {
             nativeReady = version;
-            unanswered = undefined;
+            stagingLimit.answered();
             cleanup();
             resolve();
           };
-          const limit = setTimeout(() => {
-            unanswered = version;
+          const stopLimit = stagingLimit.start(version, (error) => {
             cleanup();
-            // i18n-exempt: kept in the local record; the person reads updateMacNoAnswer.
-            reject(new MacUpdateNoAnswer(`No answer in ${STAGING_ANSWER_MS / 60_000} minutes.`));
-          }, STAGING_ANSWER_MS);
+            reject(error);
+          });
           autoUpdater.once("error", failed);
           autoUpdater.once("update-downloaded", ready);
           try {
