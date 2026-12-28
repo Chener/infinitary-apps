@@ -219,10 +219,10 @@ export function openedField<T>(schema: z.ZodType<T>, raw: unknown, name: string)
  * followed by the tool's own words for each refused parameter that has them.
  */
 export function validateToolArgs(
-  tool: Pick<BoundTool, "name" | "parameters" | "refusalHints">,
+  tool: Pick<BoundTool, "name" | "parameters" | "refusalHints" | "validationParameters">,
   rawArgs: unknown,
 ): { ok: true; data: Record<string, unknown> } | { ok: false; message: string } {
-  const schema = compiledSchemaOf(tool.parameters);
+  const schema = compiledSchemaOf(tool.validationParameters ?? tool.parameters);
   const parsed = schema.safeParse(rawArgs);
   if (parsed.success) return { ok: true, data: parsed.data };
   // i18n-exempt: tool schema refusal served only to the agent

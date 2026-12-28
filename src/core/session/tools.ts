@@ -788,6 +788,8 @@ export type BoundTool<N extends string = string, T extends TObject = TObject> = 
   label: string;
   description: string;
   parameters: T;
+  /** A host constraint omitted from command help, such as choices an existing read lists. */
+  validationParameters?: TObject;
   run: ToolRun;
   /**
    * Words a schema refusal adds, by top-level parameter, when the check
@@ -811,6 +813,7 @@ export function boundTool<const N extends string, T extends TObject>(spec: {
   label: string;
   description: string;
   parameters: T;
+  validationParameters?: TObject;
   run: (params: Static<T>, signal?: AbortSignal) => ToolOutput | Promise<ToolOutput>;
   refusalHints?: Readonly<Record<string, string>>;
 }): BoundTool<N, T> {
@@ -819,6 +822,7 @@ export function boundTool<const N extends string, T extends TObject>(spec: {
     label: spec.label,
     description: spec.description,
     parameters: spec.parameters,
+    ...(spec.validationParameters ? { validationParameters: spec.validationParameters } : {}),
     ...(spec.refusalHints ? { refusalHints: spec.refusalHints } : {}),
     run: async (params, signal) => {
       try {

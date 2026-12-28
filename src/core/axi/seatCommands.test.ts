@@ -235,7 +235,8 @@ describe("the first mate's commands", () => {
           template,
         ).toContain(field);
       for (let i = 0; i < 6; i++) {
-        const call = filledCall(tool, schema, named, rng);
+        const input = (tool.validationParameters ?? tool.parameters) as typeof schema;
+        const call = filledCall(tool, input, named, rng);
         ran.length = 0;
         const written = writeFromTemplate(words, named, call);
         await run(written);
@@ -414,10 +415,11 @@ describe("the first mate's commands", () => {
     for (const { words, tool: name } of VERBS) {
       const tool = held.find((candidate) => candidate.name === name) as BoundTool;
       const spec = { ...tool, parameters: tool.parameters as unknown as JsonSchema };
+      const input = (tool.validationParameters ?? tool.parameters) as unknown as JsonSchema;
       for (let i = 0; i < CASES_PER_TOOL; i++) {
         let call: Record<string, unknown>;
         // A call the tool's own schema refuses is refused either way.
-        do call = generateForSchema(spec.parameters, rng) as Record<string, unknown>;
+        do call = generateForSchema(input, rng) as Record<string, unknown>;
         while (!validateToolArgs(tool, structuredClone(call)).ok);
         const keys = Object.keys(call);
         const split = Math.floor(rng() * (keys.length + 1));
