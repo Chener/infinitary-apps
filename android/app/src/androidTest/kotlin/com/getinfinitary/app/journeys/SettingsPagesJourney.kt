@@ -535,8 +535,11 @@ class SettingsPagesJourney : TalkJourney() {
                 requireWordsIn(recap, words, whole = false)
             }
             settingsToTop()
-            val top = settingsReveal(recap, "the shared runbook").visibleBounds.top
-            requireThat(top < settingsReveal(clock, "the shared panel").visibleBounds.top, "A panel stands over the runbooks")
+            // Both read before the page scrolls, since a scroll moves the first one read; the panels may start under the foot.
+            val books = requireVisible(By.res("community-section-runbook"), "the runbooks at the page's top").visibleBounds.top
+            val panels = device.findObject(By.res("community-section-panel"))?.visibleBounds?.top
+            requireThat(panels == null || books < panels, "The panels stand over the runbooks")
+            settingsReveal(clock, "the shared panel")
         }
         settingsToTop()
         appearances("settings-community", recap, "the shared runbook")
