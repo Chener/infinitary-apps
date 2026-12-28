@@ -169,8 +169,8 @@ A sign-in there that lapsed raises the same sign-in-again card as this Mac's, fr
 ### Moving work between Claude accounts
 
 New tasks join the existing account pick by themselves (`docs/quota.md`):
-the Prefer for crew work pin unless it has 10% or less left and another crew account has more,
-the first mate's account last,
+the Prefer for crew work pin unless it has 10% or less left and another account may take over,
+the first mate's account last unless it has more than 15% left and every other one has 10% or less,
 the allowance band,
 spend priority,
 then the least recently used.

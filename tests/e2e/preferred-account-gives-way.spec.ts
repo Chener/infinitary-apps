@@ -22,6 +22,9 @@ import { claudeStarter } from "./starters";
  * fuller account, rather than going to another provider; Activity names both
  * accounts once as the switch starts, not per task nor after a restart
  * (docs/quota.md, "Which account serves").
+ *
+ * The same with the first mate on the fuller account: crew work shares it
+ * above 15% and leaves Claude at 15%.
  */
 
 const FULLER: OtherClaude = { id: "acct_claude_second", label: "Personal B", percentRemaining: 94 };
@@ -137,3 +140,33 @@ test("crew work leaves a nearly spent preferred Claude account for the fuller on
   const accounts = await launched.page.evaluate(() => window.infinitary.accounts.list());
   expect(accounts.find((account) => account.id === CLAUDE_CREW_ACCOUNT)?.pinned).toBe(true);
 });
+
+for (const { left, stays } of [
+  { left: 94, stays: true },
+  { left: 15, stays: false },
+])
+  test(`with the other Claude account nearly spent, crew work ${stays ? "shares" : "leaves"} the first mate's account at ${left}%`, async () => {
+    test.setTimeout(2 * 60_000);
+    mockProvider = await startMockProvider();
+    launched = await launchClaudeCrew({
+      reuseMockProvider: mockProvider,
+      allowance: { percentRemaining: 5 },
+      otherClaude: { ...FULLER, percentRemaining: left },
+      firstmateOnOther: true,
+      catalog: CATALOG,
+    });
+    await launched.page.evaluate(
+      (key) => window.infinitary.models.setSlotMembership(key, "high", true),
+      FIRSTMATE_MODEL_KEY,
+    );
+    expect(
+      await launched.page.evaluate(() => window.infinitary.settings.getFirstmateAccount()),
+    ).toBe(FULLER.id);
+    const start = await startTask(launched, "Oil the capstan");
+    if (stays)
+      expect(start).toEqual({
+        accountId: FULLER.id,
+        model: expect.stringMatching(/^anthropic-claude\//),
+      });
+    else expect(start?.model).toBe(FIRSTMATE_MODEL_KEY);
+  });
