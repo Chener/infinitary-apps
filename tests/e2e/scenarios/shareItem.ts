@@ -106,12 +106,15 @@ export const shareItem: Scenario =
       );
     }
     if (results.length > 2) return { text: "The card waits for the captain." };
-    if (results.length === 2) return report("A card waits for the captain.");
+    if (results.length === 2)
+      return { ...(report("A card waits for the captain.") as object), afterMs: back ? 10_000 : 0 } as ScenarioAnswer;
     const ask = /ask: (wa[0-9a-f]+)/.exec(last)?.[1];
     const why = (/- ([^\n]+)/.exec(last)?.[1] ?? last).replace(/["”]+$/, "");
     const notNow = { id: "not-now", label: "Not now", declines: true };
     if (ask)
-      return call({
+      return {
+        afterMs: back ? 10_000 : 0,
+        calls: [{
         name: "emit_card",
         args: {
           id: "share-review",
@@ -121,7 +124,8 @@ export const shareItem: Scenario =
             : `<p>Others get ${name} as it works here. I added a version and the MIT license.</p>`,
           actions: [{ id: "publish", effect: { kind: "request_write", ask } }, notNow],
         },
-      });
+      }],
+      };
     if (last.includes("No GitHub account is signed in"))
       return call({
         name: "emit_card",
