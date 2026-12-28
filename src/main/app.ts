@@ -111,6 +111,7 @@ import { openWindowStandIn } from "./host/openWindowStandIn";
 import { followWindowHiding } from "./host/outsideWords";
 import { chooseSecretRecoveryPaths } from "./host/secretRecoveryDialogs";
 import { sessionScreen } from "./host/sessionScreen";
+import { followInstall, startInstalledCopy } from "./installedCopy";
 import { broadcast, registerIpc } from "./ipc";
 import { KeyReminderStore } from "./keyReminders";
 import { launchMarks } from "./launchMarks";
@@ -650,6 +651,11 @@ export async function startApp(
       app.quit();
     }
   } else {
+    if (!windowless)
+      followInstall(() => {
+        startInstalledCopy(process.argv.slice(1));
+        app.quit();
+      });
     watchThroughShippedProgram();
     keepThroughShippedProgram();
     // A folder move's profile is thrown away, its crash files with it.

@@ -62,6 +62,21 @@ Those words leave out the loopback server's address, any address's sign-in and q
 A cancelled try, and one whose words Infinitary wrote itself, such as a copy outside Applications, leave no line, since their words already say all there is.
 A person or crewmate on that computer reads the file to learn why a try failed, and a crewmate on another of the person's computers copies it from a computer that runs work with the files command (`docs/files.md`).
 
+## Opened during an install
+
+macOS's installer checks the new app for several seconds, moves the old one into a temporary folder, puts the new one in its place and deletes the old one.
+A window opened in that time, such as by a click in the Dock, would go on from the old program, whose own path already names the new app; macOS's updater never answers a program whose files are deleted, so its next update would never begin.
+So the window asks macOS which file it really runs and compares it with the one installed (`runsReplacedCopy`, `src/main/installedCopy.ts`), and starts the installed copy in its place:
+
+- as it opens, before it takes a lock or opens the data folder (`leftForInstalledCopy`), waiting up to 10 seconds while no app is in place;
+- once a second for its first 2 minutes, for an install that moves the app away only once the window is up (`followInstall`);
+- when it installs an update, in place of asking macOS's updater, once the crew's work is saved (`src/main/host/macUpdates.ts`). The copy it starts offers the update again.
+
+An app replaced by hand while it is open keeps running until its next update.
+A copy started this way carries `--from-installed-copy` and never does it again, so a Mac that misreads its files cannot start the app in a loop.
+A command with no window compares the same file on its own clock (`docs/run.md`, "After an update").
+The work a computer does for another runs from a kept copy or is started again by its home, and has no such check.
+
 ## Move from a Homebrew installation
 
 No final Homebrew upgrade is required.

@@ -25,6 +25,7 @@ import type {
 } from "electron-updater";
 import type { ElectronHttpExecutor } from "electron-updater/out/electronHttpExecutor";
 import type { ProviderRuntimeOptions } from "electron-updater/out/providers/Provider";
+import { runsReplacedCopy, startInstalledCopy } from "../installedCopy";
 import { readMacInstallation } from "./macInstallation";
 
 /**
@@ -281,7 +282,10 @@ export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacU
       // and only when it is the version asked for; a version staged already quits as it is.
       if (nativeReady !== version && archive !== version)
         throw new Error("The update offer changed.");
-      if (nativeReady !== version)
+      // Squirrel reads this program's own signature first and never answers one whose file is
+      // deleted, so a copy replaced under this process starts the installed one, which updates.
+      const replaced = runsReplacedCopy();
+      if (!replaced && nativeReady !== version)
         await new Promise<void>((resolve, reject) => {
           const cleanup = () => {
             autoUpdater.removeListener("error", failed);
@@ -312,7 +316,10 @@ export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacU
       // Squirrel's quitAndInstall must not outrun the app's asynchronous task/session shutdown.
       try {
         await prepareRestart();
-        current.quitAndInstall();
+        if (replaced) {
+          startInstalledCopy([]);
+          app.quit();
+        } else current.quitAndInstall();
       } catch {
         throw new MacUpdateReadyProblem(UPDATE_PROBLEMS.staged);
       }
