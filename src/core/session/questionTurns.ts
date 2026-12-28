@@ -313,12 +313,12 @@ export class QuestionTurns {
    * before it picks an account: a signed-in account serves it and its
    * backend has a session factory. A dead account store still only shows
    * at the call, which then falls back the same way. No named model is the
-   * walk, as it is at the call.
+   * walk, as it is at the call; a walk over no model at all answers nothing.
    */
   pinState(named: { provider: string; id: string } | undefined): QuestionPinState {
-    if (!named) return "fallback";
-    if (this.canBind(named)) return "ready";
-    return fallsBack(named) ? "fallback" : "held";
+    if (named && this.canBind(named)) return "ready";
+    if (named && !fallsBack(named)) return "held";
+    return this.candidateModels().some((model) => this.answers(model)) ? "fallback" : "held";
   }
 
   private canBind(model: { provider: string; id: string }): boolean {

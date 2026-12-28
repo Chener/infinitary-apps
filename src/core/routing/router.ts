@@ -74,6 +74,13 @@ export type RouteResult = {
    * model no account serves leaves it unset.
    */
   useOnOnly?: true;
+  /**
+   * Set when nothing could serve because the person's own levels hold no
+   * model available where the task runs (`RoutingRung` "waiting"): the task
+   * waits for one (`levelsHold.ts`), and no model Not in use stands in, the
+   * runtime's own default included. Never beside a model the task names.
+   */
+  levelsWait?: true;
   /** The policy row that asked for this tier (S2), for the record. */
   rule: RuleId;
   /** Why a review's preferred model did not take the turn (`RoutingDecision.preferPassed`). */
@@ -594,6 +601,7 @@ export class Router {
       without,
       useOnOnly,
       levelsLeftOut,
+      levelsWait: !modelId && levels?.rung === "waiting",
       preferMissing: Boolean(shape.review_model && !prefer),
       pooled,
     };
@@ -612,6 +620,7 @@ export class Router {
       without,
       useOnOnly,
       levelsLeftOut,
+      levelsWait,
       preferMissing,
       pooled,
     } = this.inputFor(prompt, shape, options);
@@ -695,8 +704,12 @@ export class Router {
       ...(picturesUnread ? { picturesUnread: true as const } : {}),
       ...(decision.choice ? { choice: decision.choice } : {}),
       ...(decision.preferPassed ? { preferPassed: decision.preferPassed } : {}),
-      // A Settings pin outside the levels may still serve it.
-      ...(useOnOnly || (levelsLeftOut && !decision.choice) ? { useOnOnly: true as const } : {}),
+      // A Settings pin outside the levels may still serve it. With the person's levels holding
+      // nothing at all, allowing the account here would not bring back a placed model.
+      ...((useOnOnly && !levelsWait) || (levelsLeftOut && !decision.choice)
+        ? { useOnOnly: true as const }
+        : {}),
+      ...(levelsWait && !decision.choice ? { levelsWait: true as const } : {}),
       ...(spent ? { spent } : {}),
     };
     // A named model first, then saved pins in their order, then the existing

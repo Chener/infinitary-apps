@@ -272,7 +272,7 @@ export function evaluatePlacement(input: {
     else if (
       candidate.model.result.choice
         ? !Number.isFinite(candidate.model.preferenceRank)
-        : !candidate.runtimeDefault
+        : !candidate.runtimeDefault || candidate.model.result.levelsWait
     )
       rejections.push("model-unavailable");
     else if (candidate.model.requiresReasoningWait) rejections.push("model-floor");
