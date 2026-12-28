@@ -198,7 +198,7 @@ class CardsSwipeJourney : CardBodyJourney() {
 
         // 10. The fourth card, next in the stack, is read, and the diagram card, earlier in it, is still new: throwing the
         //     third brings up the diagram card, and the hold's end changes nothing.
-        for (title in listOf(first, fourth, third)) { showCard(title); waitForShownBodyRevealed() }
+        for (title in listOf(first, fourth, third)) { pickCard(title); waitForShownBodyRevealed() }
         throwCard(main = true, title = third)
         requireVisible(By.res("card-title").text(diagram), "the new card, before the read card next in the stack")
         requireAbsent(By.res("card-title").text(fourth), "A read card never comes up while a new one waits")
@@ -374,6 +374,14 @@ class CardsSwipeJourney : CardBodyJourney() {
     }
 
     private class SwipeState(val open: List<String>, val minimized: List<String>, val past: Map<String, String>)
+
+    /** The card picked by name in the count's menu, which passes no other card: paging to it would read the ones between. */
+    private fun pickCard(title: String) {
+        if (device.hasObject(By.res("card-title").text(title))) return
+        tap(By.res("card-pager-count"))
+        tap(By.text(title))
+        requireVisible(By.res("card-title").text(title), "the card picked in the count's menu")
+    }
 
     private fun swipeState(): SwipeState {
         val raw = home("swipe-decide-state", method = "GET")
