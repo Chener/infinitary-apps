@@ -815,12 +815,12 @@ jobs:
   # An alpha's first tries end with their failure tolerated, so they read as
   # passed to every job after them. This job reads how each really ended and
   # hands the failed ones to the second try; when it cannot tell, it fails, and
-  # the cut with it (scripts/cut-second-try.mjs). None runs after a stop
-  # cancelled a first try.
+  # the cut with it (scripts/cut-second-try.mjs). A cancelled first try fails
+  # it too, so it runs whatever result GitHub gives that try.
   read-first-tries:
     name: ${{ format('{0} · Read which Linux package checks failed', (inputs.trigger || 'Manual request')) }}
     needs: [build, check, build-arm64, check-arm64]
-    if: ${{ !cancelled() && inputs.second_try == true && needs.build.result == 'success' && needs.build-arm64.result == 'success' && !contains(needs.*.result, 'cancelled') }}
+    if: ${{ !cancelled() && inputs.second_try == true && needs.build.result == 'success' && needs.build-arm64.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # The cut's stop's group, as the build's.

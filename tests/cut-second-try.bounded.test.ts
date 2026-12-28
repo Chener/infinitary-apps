@@ -290,6 +290,8 @@ it("publishes a cut only when the last try of every check passed, and runs no ch
             ? ends.every((end) => end === "P")
             : good;
         expect(result === "success", label).toBe(passes);
+        // An alpha's cancelled first try fails the call, whatever GitHub calls that try's result.
+        if (world.channel === "alpha" && ends.includes("C")) expect(result, label).toBe("failure");
         // The watch stops the cut exactly when a failure is left standing.
         expect(cutFailures(listed, world.channel === "alpha").length > 0, label).toBe(
           result === "failure",

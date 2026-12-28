@@ -1946,7 +1946,9 @@ jobs:
       zip_name: ${{ needs.resolve.outputs.zip_name }}
       # Asks for release_publish first, as the final copy check does: a Mac that
       # stops its running job when its disk runs low serves release_light too,
-      # and a stopped update check fails the whole release
+      # and a stopped update check says nothing of the release: a stopped first
+      # try costs an alpha its only second one, which asks for the same queue,
+      # and a stopped second try fails the alpha
       # (docs/testing/release-publish-queue.md).
       runner: ${{ needs.resolve.outputs.dry_run == 'false' && (fromJSON(vars.MAC_QUEUES || '{}').release_publish || fromJSON(vars.MAC_QUEUES || '{}').release_light) || '' }}
       # As the Linux packages' call.

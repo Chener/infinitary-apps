@@ -475,9 +475,20 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   the uploads,
   the Windows installer and Linux package builds and the installed Windows app get no second try,
   and neither does a stable.
-  `tests/cut-second-try.bounded.test.ts` runs every mix of their endings through the workflows' own conditions:
-  a cut publishes only when the last try of every check passed,
+  A cut publishes only when the last try of every check passed,
   and no check runs more than twice in one attempt.
+  `tests/cut-second-try.bounded.test.ts` checks that rule through the workflows' own conditions for five of the 20 checks,
+  two Linux ones,
+  one ARM Linux one and both Mac ones,
+  in every mix of six endings;
+  how GitHub reports a job to the ones behind it is the test's own model there.
+  GitHub lists a failed first try as a failed job while the cut goes on,
+  and tells "A workflow run fails" once for a run,
+  at its first failed job (`docs/integrations.md`,
+  "GitHub's events").
+  So a rule that repairs a failed alpha listens for "A workflow run finishes" on `release` and acts only on one that did not pass:
+  on the other event it would start before the second try ended,
+  and would never hear a later stop of the same run.
   Each pass on a second look leaves a warning and a summary,
   `Passed on its confirm`,
   on the run,
@@ -514,7 +525,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   The cut does not request reused installer copies, so their separate check has no stop in the cut.
   Each cancelled job shows as cancelled, each stop passes, and the watch then fails itself, `Stopped the cut after <job> failed`, so the cut's red lines are the failed job and the watch, and the Mac and Windows machines are free about two minutes after the failure.
   Its line says the cut's other jobs show as cancelled only when the reading that found the failure listed a job the stops cancel still queued or running (the watch's `running` output); when the failed job was the last one running, it says no other job was left running to stop.
-  GitHub may end the stopped run cancelled rather than failed; GitHub's "A workflow run fails" event still tells a run that ended cancelled with a failed job in its latest attempt (`docs/integrations.md`, "GitHub's events"), so a stopped cut still reaches its repair.
+  GitHub may end the stopped run cancelled rather than failed; "A workflow run finishes" tells a run whatever its conclusion, with its failed jobs, so a stopped cut still reaches its repair.
   The signing job's always-run steps still run after a cancel, so its throwaway keychain is removed by the same path the restore step creates it at.
   A watch that cannot read the run passes and leaves the cut to run on; the upload and the publication are never stopped, since neither starts after a failure.
   Automatic journey retries stay zero, and a job whose second look is still running has not ended, so the watch stops the cut only once a file failed again.
@@ -838,7 +849,12 @@ A release crewmate sends `"return_run_details": true` with its GitHub dispatch; 
 It confirms the run's version through `github_read` and ends its turn when the answer says the watch stands.
 If the accepted answer supplies no run number, it finds the run through `github_read`, confirms its version, and calls `read_workflow` with `runId` alone.
 That short read saves the app's minute watch while the run goes on: end the turn, never sleep or loop on run reads.
-The app wakes the crewmate on the first failed job and when the run ends, up to three hours not counting time held in its CI's queue, and never past 24 hours (`docs/forge.md`, "The run watch").
+The app wakes the crewmate on the first failed job,
+which in an alpha can be a first try whose second is still to run ("Failed alpha checks" above),
+and when the run ends,
+up to three hours not counting time held in its CI's queue,
+and never past 24 hours (`docs/forge.md`,
+"The run watch").
 Read the named job's log on a failure wake; a release run outcome is not a pull request green reading or permission to merge.
 
 1. **Pick the highlights.**
