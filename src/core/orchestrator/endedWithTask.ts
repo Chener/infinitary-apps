@@ -126,7 +126,7 @@ export function putOffsEndedWith(
     const builder = reviewedTaskOf(card, host.tasks);
     const by = builder && host.tasks.get(builder)?.closedReason ? builder : taskId;
     const aside = [{ ...card, minimized: true as const }];
-    const lost = putOffsLost(host.tasks, by, [entry]);
+    const lost = new Set<string>();
     const stays = cardsEndedWith(host.tasks, by, () => aside, lost);
     if (!stays || card.author === "host") continue;
     const kept = host.cardStore.transaction(() => {

@@ -414,7 +414,7 @@ export class CardDrafts {
       const byPart = new Map(held.map((row) => [row.part, row]));
       // Past what the window heard too: a put-off saved by an older version gave its ended card's
       // draft back at a lower revision than the window's, and a window drops an older answer.
-      const revision = held.reduce((most, row) => Math.max(most, row.revision), change.since) + 1;
+      const revision = held.reduce((most, row) => Math.max(most, row.revision), 0) + 1;
       let moved = false;
       const passed: CardDraftPassed = {};
       for (const [part, value] of partsOf(change)) {
