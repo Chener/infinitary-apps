@@ -1375,8 +1375,7 @@ export class CardService {
    */
   private saveAside(cardId: string, minimized: boolean): void {
     const card = this.cards.get(cardId);
-    // An ended card's corner closes it, so it only ever comes back.
-    if (!card && !minimized) this.ended.bringBack(cardId);
+    if (!card) this.ended.move(cardId, minimized);
     if (!card || Boolean(card.minimized || this.stage.of(card).aside) === minimized) return;
     this.stage.release(card, "aside");
     if (Boolean(card.minimized) !== minimized) {
@@ -1679,7 +1678,7 @@ export class CardService {
         this.stage.release(card, "shown", "aside");
         continue;
       }
-      const { draft } = this.ended.leaving(cardId);
+      const draft = this.ended.draftOf(cardId);
       const kept = this.host.cardStore.transaction(() => {
         this.host.cardStore.resolve(cardId, reason, undefined, { how: "task-retired", by: "host" });
         this.evidence.noteExit(card, "host", "host", { reason: "task-retired", note: reason });
