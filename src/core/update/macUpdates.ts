@@ -4,11 +4,7 @@ import type { AppFollowResult } from "@shared/appFollow";
 import * as m from "@shared/i18n/messages.generated";
 import { PolicyLocked } from "@shared/managedPolicy";
 import { isAlphaVersion, isNewerVersion, isStableVersion } from "@shared/semver";
-import {
-  nothingNewerNotice,
-  type UpdateChannel,
-  type UpdateStatus,
-} from "@shared/update";
+import { nothingNewerNotice, type UpdateChannel, type UpdateStatus } from "@shared/update";
 import { UPDATE_LATER, UPDATE_PROBLEMS } from "@shared/updateWords";
 import { appPathsFor } from "../paths";
 import type { ActiveMark, ActiveMarks } from "./activeMark";
