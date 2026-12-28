@@ -1,3 +1,4 @@
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { fencedSpans } from "@shared/outsideData";
@@ -57,6 +58,8 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * - Shared resources: none.
  */
 
+const PICTURES = join(process.cwd(), "playwright-report", "alone");
+mkdirSync(PICTURES, { recursive: true });
 const PANEL = "meals";
 const FIXTURE = join(process.cwd(), "tests", "fixtures", "personal-offers", PANEL);
 const ADD_TITLE = integrationApprovalTitle("Add meal", "Meals");
@@ -80,7 +83,7 @@ async function withMeals() {
     env: SHORT_TICK,
   });
   const { app, page } = launched;
-  if (process.env.INFINITARY_TASK_EVIDENCE_DIR)
+  if (PICTURES)
     await resizeWindow(app, page, { width: 1280, height: 800 });
   const day = panelBody(page, PANEL).locator(`[data-fixture-day="${MEAL.day}"]`);
   await expect(day).toContainText("–", { timeout: 60_000 });
@@ -140,7 +143,7 @@ test("the first mate finds a panel's offered actions, and an approved change red
   const panel = page.locator(`[data-side-panel="${PANEL}"]`);
   await shot(page, "panel-after-approval.png", panel);
   if (process.env.INFINITARY_TASK_EVIDENCE_DIR)
-    await heroShot(app, page, { region: panel, name: "crew-uses-panel-actions" });
+    await heroShot(app, page, { region: panel, name: "crew-uses-panel-actions", dir: PICTURES });
 });
 
 test("an offered read set to Always allowed runs with no card, while the change still asks", async () => {
