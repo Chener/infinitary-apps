@@ -182,6 +182,8 @@ class CardsDraftsJourney : Journey() {
         }
         if (exists(By.res("thread-return"))) tap(By.res("thread-return"))
         picture("card-drafts-withdrawn-sent")
+        // A failed journey is the one whose pictures the run keeps.
+        fail("pictures taken")
         facts.check("Close takes the withdrawn card and its draft away") {
             CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "note-done") }
             tap(By.res("note-done").enabled(true))
