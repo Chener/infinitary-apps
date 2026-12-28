@@ -216,6 +216,59 @@ test("a card's sign-in for another computer lands on its row in that computer's 
   }
 });
 
+// The card for an organization that has not approved the app opens this row on
+// a computer already signed in, where the code it starts carries Use GitHub
+// CLI (docs/forge.md, "An organization that blocks the app").
+test("a card's button starts a code on a computer already signed in, unless GitHub CLI signs it in", async () => {
+  const signedIn = (deviceId: string, way?: "cli"): DeviceSignIns => ({
+    ...DEVICE,
+    deviceId,
+    signIns: {
+      providers: [],
+      accounts: [],
+      quota: null,
+      forges: {
+        hosts: [{ host: "github.com", name: "GitHub" }],
+        signIns: [
+          {
+            host: "github.com",
+            name: "GitHub",
+            login: "octocat",
+            state: "ok",
+            since: 1_790_000_000_000,
+            ...(way ? { way } : {}),
+          },
+        ],
+      },
+    },
+  });
+  const bridge = fakeBridge({
+    "inf:devices:shown": { shown: true },
+    "inf:devices:sign-ins": [signedIn("through-cli", "cli"), signedIn("work")],
+    "inf:forges:sign-in": () => ({ signInId: "forge-sign-in" }),
+  });
+  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  const mount = document.createElement("div");
+  document.body.append(mount);
+  const root = createRoot(mount);
+  root.render(<DeviceForgeRows />);
+  try {
+    await shown('[data-forge-group="work"]');
+    for (const deviceId of ["through-cli", "work"]) {
+      useShellStore.setState({ pendingDeviceForgeSignIn: { deviceId, host: "github.com" } });
+      await expect.poll(() => useShellStore.getState().pendingDeviceForgeSignIn).toBeNull();
+    }
+    await expect
+      .poll(() => bridge.requests("inf:forges:sign-in"))
+      .toEqual([["github.com", "work"]]);
+    expect(bridge.unanswered).toEqual([]);
+  } finally {
+    root.unmount();
+    mount.remove();
+    useShellStore.setState({ pendingDeviceForgeSignIn: null });
+  }
+});
+
 test("an older home keeps accounts, allowance, custom connections and forge management while only sign-in starts are off", async () => {
   const now = Date.now();
   const account = {

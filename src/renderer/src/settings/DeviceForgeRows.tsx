@@ -169,13 +169,16 @@ export function DeviceForgeRows() {
       return;
     }
     if (!device?.flows) return;
-    const row = rows.find(
+    const onHost = rows.filter(
       (entry) => entry.deviceId === pending.deviceId && entry.host === pending.host,
     );
+    // As on the first mate's computer, only a sign-in through GitHub CLI starts no code.
+    const coded = onHost.find((entry) => entry.server || entry.signIn?.way !== "cli");
+    const row = coded ?? onHost[0];
     if (row) {
       useShellStore.getState().clearPendingDeviceForgeSignIn();
       landOnForge(pending);
-      if ((!row.signIn || row.server) && row.inReach) signIn(row);
+      if (coded?.inReach) signIn(coded);
       return;
     }
     const servers = deviceForgeServers(device);
