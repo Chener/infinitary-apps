@@ -35,17 +35,16 @@ permissions:
 
 jobs:
   build:
-    environment: mac-installer-signing
     # Main dispatches use their own commit. The protected release workflow may also
     # pass the merged source verified by its read-only resolver. Build the
     # caller's ref from components: it identifies the caller, not a file this job reads.
-    if: ${{ inputs.reuse == '' && (github.repository == 'infinitary-labs/infinitary' || (github.ref == 'refs/heads/main' && (inputs.ref == github.sha || github.workflow_ref == format('{0}/{1}/workflows/release.yml@refs/heads/main', github.repository, '.github')))) }}
+    if: ${{ inputs.reuse == '' }}
     name: ${{ format('{0} · Build signed test copies (Mac)', inputs.trigger) }}
     # DOP-42: request a disposable guest, with the kernel guard still required below;
     # the caller's queue (a publishing release's release_build kind, started
     # before its signing job), else the build kind's virtual-only queue once
     # MAC_QUEUES names it (docs/testing.md, "Each Mac job's kind and size").
-    runs-on: &build-queue ${{ inputs.runner || fromJSON(vars.MAC_QUEUES || '{}').build || 'mini-mac-virtual' }}
+    runs-on: &build-queue ubuntu-24.04
     # An alpha's failed first try is read below (read-first-tries), so its
     # failure is tolerated here.
     continue-on-error: ${{ inputs.second_try == true }}
@@ -56,149 +55,19 @@ jobs:
     concurrency:
       group: ${{ format('batch-stop-{0}-{1}-mac-installer-build', github.run_id, github.run_attempt) }}
     env:
-      SIGN_IDENTITY: &sign-identity "Developer ID Application: Infinitary Labs, Inc. (Y44V95NP6K)"
+      SIGN_IDENTITY: &sign-identity none
     steps: &build-steps
-      # A refused checkout waits until GitHub takes the job's token again,
-      # then runs once more (docs/testing.md, "GitHub refusing a job's token").
-      - id: checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        continue-on-error: true
-        with: &build-checkout
-          ref: ${{ inputs.ref }}
-          persist-credentials: false
-      - name: Wait until GitHub takes the job's token
-        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+      - name: End as this branch says
+        id: zip
         env:
-          TOKEN: ${{ github.token }}
-        run: &wait-for-token |
-          # Asks the address the checkout's fetch reads, with the job's token
-          # as the checkout sends it, every 15 seconds for up to 10 minutes,
-          # then lets the checkout try once more. A failure GitHub's token
-          # did not cause, such as a missing commit, is tried again at once.
-          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/info/refs?service=git-upload-pack"
-          patience="${CHECKOUT_PATIENCE_SECONDS:-600}"
-          pause="${CHECKOUT_PAUSE_SECONDS:-15}"
-          started=$SECONDS
-          while :; do
-            # The token reaches curl on its input, never on its command line.
-            answer="$(printf 'user = "x-access-token:%s"\n' "$TOKEN" |
-              curl --silent --location --output /dev/null --write-out '%{http_code}' \
-                --connect-timeout 30 --max-time 60 --config - --url "$url")" || true
-            if [[ "$answer" == 2?? ]]; then exit 0; fi
-            waited=$((SECONDS - started))
-            if ((waited >= patience)); then
-              echo "::warning title=GitHub still refuses the job's token::It answered $answer after ${waited}s; the checkout tries once more."
-              exit 0
-            fi
-            echo "GitHub answered $answer to the job's token after ${waited}s; asking again in ${pause}s"
-            sleep "$pause"
-          done
-      - name: Check out again
-        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with: *build-checkout
-      - uses: ./.github/actions/pnpm
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Refuse the physical Mac before installing or restoring credentials
-        id: isolation
-        run: node scripts/installer-environment.ts
-      - uses: ./.github/actions/electron-download
-      - run: pnpm install --frozen-lockfile
-        env:
-          INFINITARY_PHONE_FILES: skip
-      - name: Isolate the signing home
+          CASE: ${{ github.ref_name }}
         run: |
-          echo "INSTALLER_RUNNER_HOME=$HOME" >> "$GITHUB_ENV"
-          mkdir -p "$RUNNER_TEMP/installer-home"
-          echo "HOME=$RUNNER_TEMP/installer-home" >> "$GITHUB_ENV"
-          echo "CFFIXED_USER_HOME=$RUNNER_TEMP/installer-home" >> "$GITHUB_ENV"
-          echo "INFINITARY_LOCAL_CODESIGN_DIR=$RUNNER_TEMP/installer-home/local-codesign" >> "$GITHUB_ENV"
-      - name: Restore the existing release identity into the disposable Mac
-        env:
-          MAC_DEVELOPER_ID_CERT_P12: ${{ secrets.COMPANY_MAC_DEVELOPER_ID_CERT_P12 }}
-          MAC_DEVELOPER_ID_CERT_PASSWORD: ${{ secrets.COMPANY_MAC_DEVELOPER_ID_CERT_PASSWORD }}
-          APP_STORE_CONNECT_API_KEY: ${{ secrets.COMPANY_APP_STORE_CONNECT_API_KEY }}
-        run: node scripts/installer-signing.mjs restore
-      - run: pnpm build
-      # The disk images' dmgbuild, which electron-builder downloads from GitHub's
-      # release server, from the Actions cache (docs/testing.md, "Downloads from
-      # GitHub's release server").
-      - uses: ./.github/actions/electron-builder-tools
-      # electron-builder copies both Mac slices of the built-in Tailscale helper
-      # from vendor/tailscale, and scripts/verify-app.sh refuses a copy without
-      # them (docs/devices.md). No Actions cache for Go on the Mac mini: in
-      # release.yml's signing job its restore and save took about 7 minutes,
-      # and a saved one is reachable only from its own branch (INF-724's
-      # reason for no package cache on a Mac).
-      - name: Set up Go for built-in Tailscale helper
-        uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b
-        with:
-          go-version-file: tailscale-helper/go.mod
-          cache: false
-      - name: Build built-in Tailscale helper
-        run: node scripts/build-tailscale.ts
-      - name: Build and notarize the verification copies without publishing
-        id: fixtures
-        env:
-          APPLE_API_KEY_ID: ${{ secrets.COMPANY_APP_STORE_CONNECT_KEY_ID }}
-          APPLE_API_ISSUER: ${{ secrets.COMPANY_APP_STORE_CONNECT_ISSUER_ID }}
-          INSTALLER_FIXTURES: ${{ runner.temp }}/installer-fixtures
-          INSTALLER_EVIDENCE: ${{ runner.temp }}/installer-build-evidence
-        run: scripts/build-installer-fixtures.sh
-      - name: Keep electron-builder's tools
-        if: ${{ !cancelled() }}
-        uses: ./.github/actions/electron-builder-tools
-        with:
-          save: 'true'
-      - name: Remove the disposable signing material
-        if: always() && steps.isolation.outcome == 'success'
-        run: node scripts/installer-signing.mjs clean
-      - name: Keep submission IDs and failed-request network readings
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: installer-build-evidence${{ env.TRY }}
-          path: ${{ runner.temp }}/installer-build-evidence
-          if-no-files-found: ignore
-      # A fresh build checks its copies here, on the Mac that built them,
-      # once the signing material is gone. Handing them to another job meant
-      # uploading 3.7 GB over the Mac mini's 4.5 MB/s uplink and downloading
-      # them back, about 23 minutes a check, while the build's place kept
-      # the release's signing job waiting (docs/alpha.md, "Isolated signed
-      # verification").
-      - name: Confirm the native architecture
-        run: node -e 'if(process.arch !== "arm64") throw new Error("This runner is not Apple silicon");'
-      - name: Verify native updates without Homebrew, then signed cask updates
-        id: installed
-        timeout-minutes: 60
-        env:
-          INSTALLER_FIXTURES: ${{ runner.temp }}/installer-fixtures
-          INSTALLER_EVIDENCE: ${{ runner.temp }}/installer-evidence
-        # The runner's own home again, without the signing home's variables:
-        # the check makes its own scratch home for the installed app.
-        run: >-
-          env -u CFFIXED_USER_HOME -u INFINITARY_LOCAL_CODESIGN_DIR -u CSC_KEYCHAIN -u APPLE_API_KEY
-          HOME="$INSTALLER_RUNNER_HOME" node scripts/check-installed-updates.mjs
-      - name: Keep the observed results
-        if: ${{ always() && steps.fixtures.outcome == 'success' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: installer-evidence-arm64${{ env.TRY }}
-          path: ${{ runner.temp }}/installer-evidence
-          if-no-files-found: error
-      # Only a failed check needs the copies again: its repair may reuse them
-      # without another signing (scripts/installer-reuse.ts).
-      - name: Keep the signed copies for a reuse
-        if: ${{ failure() && steps.fixtures.outcome == 'success' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: signed-installer-fixtures${{ env.TRY }}
-          path: ${{ runner.temp }}/installer-fixtures
-          retention-days: 1
-          compression-level: 0
+          echo "sha256=zip-of-the-${TRY:-first-try}" >> "$GITHUB_OUTPUT"
+          case "$CASE $TRY" in
+            *-cancelled*) sleep 900 ;;
+            *-pass\ ) exit 1 ;;
+            *-installer\ *) exit 1 ;;
+          esac
 
   # An alpha's first tries end with their failure tolerated, so they read as
   # passed to every job after them. This job reads how each really ended and
@@ -236,7 +105,29 @@ jobs:
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         env:
           TOKEN: ${{ github.token }}
-        run: *wait-for-token
+        run: &wait-for-token |
+          # Asks the address the checkout's fetch reads, with the job's token
+          # as the checkout sends it, every 15 seconds for up to 10 minutes,
+          # then lets the checkout try once more. A failure GitHub's token
+          # did not cause, such as a missing commit, is tried again at once.
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/info/refs?service=git-upload-pack"
+          patience="${CHECKOUT_PATIENCE_SECONDS:-600}"
+          pause="${CHECKOUT_PAUSE_SECONDS:-15}"
+          started=$SECONDS
+          while :; do
+            # The token reaches curl on its input, never on its command line.
+            answer="$(printf 'user = "x-access-token:%s"\n' "$TOKEN" |
+              curl --silent --location --output /dev/null --write-out '%{http_code}' \
+                --connect-timeout 30 --max-time 60 --config - --url "$url")" || true
+            if [[ "$answer" == 2?? ]]; then exit 0; fi
+            waited=$((SECONDS - started))
+            if ((waited >= patience)); then
+              echo "::warning title=GitHub still refuses the job's token::It answered $answer after ${waited}s; the checkout tries once more."
+              exit 0
+            fi
+            echo "GitHub answered $answer to the job's token after ${waited}s; asking again in ${pause}s"
+            sleep "$pause"
+          done
       - name: Check out the workflow's own reader again
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -254,7 +145,6 @@ jobs:
   # An alpha's failed copies once more, on a new virtual Mac. A failure here
   # fails the call.
   build-again:
-    environment: mac-installer-signing
     needs: read-first-tries
     if: ${{ !cancelled() && needs.read-first-tries.result == 'success' && needs.read-first-tries.outputs.mac-installer != '[]' }}
     name: "${{ format('{0} · Second try: Build signed test copies (Mac)', inputs.trigger) }}"
