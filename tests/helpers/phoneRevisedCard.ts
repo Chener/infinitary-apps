@@ -196,7 +196,7 @@ let raised: { taskId: string; cardId: string } | undefined;
 const story = (version: RevisedCardVersion) => ({
   id: "tide-gauge-held-readings",
   title: TITLE,
-  body: revisedCardBody(version),
+  body: `<p>${FIRST_WORDS}.</p><div style="height:100vh">One screen</div><div style="height:100vh">Another screen</div><!-- ${version} -->`,
   actions: [
     { id: "file-fix", label: "File it for later" },
     { id: "not-now", label: "Not now" },

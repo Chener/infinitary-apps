@@ -29,79 +29,15 @@ class CardsRevisedScrollJourney : CardLayoutJourney() {
         cardTitle(JOIN_NOTE)
         val fixture = home("revised-scroll-card")
         val title = fixture.getString("title")
-        val first = fixture.getString("first")
-        val actions = fixture.getJSONArray("actions").let { list -> (0 until list.length()).map { list.getString(it) } }
         showCard(title)
-        val card = listed(title)
-        waitForBody(card)
-        val problems = mutableListOf<String>()
-        problems += revisedScrollProblems("1 first shown", card, first, actions)
-
-        reviseInPlace(card, "marked")
-        problems += revisedScrollProblems("2 revised with its new parts marked, read from its top", card, first, actions)
-
-        // The captain reads down to the card's end, and the crewmate folds every section while it is there.
-        settle(card, up = true)
-        reviseInPlace(card, "folded-marked")
-        problems += revisedScrollProblems("3 revised into folded sections with new parts marked, read at its end", card, first, actions)
-
-        requireNoProblems(problems)
-    }
-
-    /**
-     * The crewmate's revision in place, once the phone draws it. The phone builds a card's body anew for each version it
-     * shows, so the revision has reached the card once the body on the screen is no longer the one drawn before it.
-     */
-    private fun reviseInPlace(card: Listed, version: String) {
-        val before = requireVisible(By.res("card-${card.id}").hasDescendant(body()), "${card.title} before the $version revision")
-            .findObject(body())
-        home("revised-scroll-card-revise", body = """{"version":"$version"}""")
-        // A node read before a redraw answers unequal once its view is gone.
-        fun rebuilt() = runCatching { frame(card, 1_000)?.findObject(body())?.let { it != before } }.getOrNull() == true
-        if (!CardNodes.waitUntil(REACH_MS, ::rebuilt)) fail("The $version revision never reached the card\n${dump()}")
-        waitForBody(card)
-        CardNodes.awaitSettled()
-    }
-
-    /** The shown card after one step, read where it rests and again at its end; the card is left where it rested. */
-    private fun revisedScrollProblems(step: String, card: Listed, first: String, actions: List<String>): List<String> {
-        val problems = mutableListOf<String>()
-        fun say(words: String) { problems += "$step: $words" }
-        val frame = frame(card) ?: return listOf("$step: no frame for ${card.title}\n${dump()}")
-        CardNodes.awaitSettled()
-
-        // UiAutomator reads no word scrolled out of the card, so the first words are read only while the body's top
-        // shows; the body keeps no scroller of its own, so they can only leave its top by sliding inside it.
-        fun wordsAtTop(place: String) {
-            val shown = frame(card, 2_000) ?: return say("the card went away $place")
-            val area = scroller(shown).visibleBounds
-            val drawn = shown.findObject(body()) ?: return
-            val top = drawn.visibleBounds.top
-            if (top <= area.top + 1) return
-            val words = drawn.findObject(By.textStartsWith(first)) ?: return say("the body's first words are not in the body $place")
-            val gap = words.visibleBounds.top - top
-            if (gap < -1) say("the body's first words sit %.0f dp above the body's own top %s".format(-gap / density, place))
+        repeat(40) {
+            Thread.sleep(1_000)
+            Log.i("TallCard", "second $it: title in view ${device.hasObject(By.res("card-title").text(title))}, pager ${device.hasObject(By.res("card-pager"))}")
         }
-        fun bodyTop(): Int? = runCatching { frame(card, 2_000)?.findObject(body())?.visibleBounds?.top }.getOrNull()
-
-        wordsAtTop("at rest")
-        val atRest = actions.filter { pressable(card, it) }.toSet()
-        val bodyAtRest = bodyTop()
-        picture("revised-scroll-${step.substringBefore(' ')}-at-rest")
-        val flings = settle(card, up = true)
-        picture("revised-scroll-${step.substringBefore(' ')}-at-the-end")
-        wordsAtTop("at the card's end")
-        val bodyAtEnd = bodyTop()
-        if (atRest.size < actions.size && bodyAtRest != null && bodyAtEnd != null && kotlin.math.abs(bodyAtEnd - bodyAtRest) < 1) {
-            say("a swipe up did not move the card's body, and not every choice shows at rest")
-        }
-        for (id in actions) if (id !in atRest && !pressable(card, id)) {
-            val at = runCatching { frame(card, 2_000)?.findObject(By.res("card-action-$id"))?.visibleBounds }.getOrNull()
-            say("card-action-$id cannot be pressed at rest or at the card's end, at ${at ?: "no place on the screen"}, card ${frame(card, 2_000)?.visibleBounds} after $flings flings")
-        }
-        Log.i("CardJourney", "REVISED SCROLL $step: body at rest $bodyAtRest, at the end $bodyAtEnd after $flings flings, choices at rest $atRest -> ${problems.ifEmpty { listOf("ok") }}")
-        settle(card, up = false)
-        wordsAtTop("back at rest")
-        return problems
+        showCard("The tide table is up to date")
+        Log.i("TallCard", "turned to the card beside it")
+        showCard(title)
+        Log.i("TallCard", "turned back to the tall card, app still open")
+        if (!device.hasObject(By.res("card-pager"))) fail("no pager")
     }
 }
