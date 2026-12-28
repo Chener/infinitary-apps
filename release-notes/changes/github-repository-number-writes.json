@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "github-repository-number-writes",
+      "reason": "The gateway applies the merge card and default-branch limits to a crewmate's GitHub write that names its repository by number; no view, wording or merge from a card changes."
+    }
+  ]
+}

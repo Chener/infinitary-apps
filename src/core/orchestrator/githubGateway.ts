@@ -456,7 +456,8 @@ export class GithubGatewayService {
   ): Promise<string> {
     return this.answerWith(
       () => this.accountTarget(host),
-      async ({ api, forge }) => {
+      async (target) => {
+        const { api, forge } = target;
         if (input.file !== undefined)
           throw new ForgeError("refused", "A release file goes only through a task's own write.");
         if (input.validationEffect !== undefined)
@@ -480,15 +481,7 @@ export class GithubGatewayService {
         );
         if (!route.write)
           throw new ForgeError("refused", "A change sends POST, PATCH, PUT or DELETE only.");
-        const kind = apiDialectAt(forge.kind, forge.host);
-        if (kind)
-          await guardApiWrite(
-            kind,
-            route,
-            parsed,
-            () => forge.defaultBranch(),
-            routeWorkingBranches(this.options.repos, route.path, this.options.tasks),
-          );
+        await this.guardProtected(target, route, parsed);
         const response = await this.send(calls, api, route.method, route.path, {
           body,
           integrationCall: true,
@@ -706,16 +699,7 @@ export class GithubGatewayService {
     }
     const located = this.locateFile(taskId, input.file ?? "");
     const route = this.releaseRoute(api, input.path, located.filename, forge);
-    const kind = apiDialectAt(forge.kind, forge.host);
-    if ((route.own || target.via === "account") && kind) {
-      await guardApiWrite(
-        kind,
-        route,
-        undefined,
-        () => forge.defaultBranch(),
-        routeWorkingBranches(this.options.repos, route.path, this.options.tasks),
-      );
-    }
+    await this.guardProtected(target, route, undefined);
     // The connection's write action carries no file, so a release file keeps today's ask.
     const covered = await this.cover(taskId, route, target, input, false);
     if (!isOwnProject(covered))
@@ -890,23 +874,9 @@ export class GithubGatewayService {
       }
       if (!route.write) throw new ForgeError("refused", "only a write is asked for.");
       const { forge } = target;
-      const kind = apiDialectAt(forge.kind, forge.host);
-      if ((route.own || target.via === "account") && kind) {
-        const body = ask.body === undefined ? undefined : JSON.parse(ask.body);
-        await guardApiWrite(
-          kind,
-          route,
-          body,
-          () => forge.defaultBranch(),
-          routeWorkingBranches(this.options.repos, route.path, this.options.tasks),
-        );
-      }
-      this.guardPresentationWrite(
-        taskId,
-        forge,
-        route,
-        ask.body === undefined ? undefined : JSON.parse(ask.body),
-      );
+      const body = ask.body === undefined ? undefined : JSON.parse(ask.body);
+      await this.guardProtected(target, route, body);
+      this.guardPresentationWrite(taskId, forge, route, body);
       answered = this.admit(taskId, target.api, route, clicked || startsAnyRun(forge, route));
       await this.beforeValidationWrite(
         taskId,
@@ -998,20 +968,51 @@ export class GithubGatewayService {
   /** Merges and default-branch moves keep the merge card, asked or not (piece 1), and a story its own publication. */
   private async guardWrite(
     taskId: string,
-    { forge, via }: Target,
+    target: Target,
+    route: ApiRoute,
+    body: unknown,
+  ): Promise<void> {
+    await this.guardProtected(target, route, body);
+    this.guardPresentationWrite(taskId, target.forge, route, body);
+  }
+
+  /**
+   * The merge and protected-branch limits, for every path that sends a write.
+   * A repository named by number is guarded whichever project it is, since its
+   * number does not say; its default and working branches are read from the
+   * repository itself, only when the write names a branch, and an unreadable
+   * one refuses.
+   */
+  private async guardProtected(
+    { forge, api, via }: Target,
     route: ApiRoute,
     body: unknown,
   ): Promise<void> {
     const kind = apiDialectAt(forge.kind, forge.host);
-    if ((route.own || via === "account") && kind)
-      await guardApiWrite(
-        kind,
-        route,
-        body,
-        () => forge.defaultBranch(),
-        routeWorkingBranches(this.options.repos, route.path, this.options.tasks),
-      );
-    this.guardPresentationWrite(taskId, forge, route, body);
+    const { repositoryNumber } = route;
+    if (!kind || !(route.own || via === "account" || repositoryNumber !== undefined)) return;
+    const { repos, tasks } = this.options;
+    if (repositoryNumber === undefined) {
+      const working = routeWorkingBranches(repos, route.path, tasks);
+      return guardApiWrite(kind, route, body, () => forge.defaultBranch(), working);
+    }
+    let read: ReturnType<NonNullable<ForgeApi["repositoryNumbered"]>> | undefined;
+    const named = () => {
+      if (!api.repositoryNumbered)
+        throw new ForgeError("unsupported", "This host names no repository by number.");
+      read ??= api.repositoryNumbered(repositoryNumber);
+      return read;
+    };
+    await guardApiWrite(
+      kind,
+      route,
+      body,
+      async () => (await named()).defaultBranch,
+      async () => {
+        const { owner, name } = await named();
+        return routeWorkingBranches(repos, `/repos/${owner}/${name}`, tasks)();
+      },
+    );
   }
 
   /** Raw JSON writes cannot bypass this task's all-attachments-first publication barrier. */

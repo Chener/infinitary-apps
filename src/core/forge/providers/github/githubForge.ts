@@ -230,6 +230,7 @@ export class GitHubForge implements Forge {
       call: (method, path, body) => this.apiCall(method, path, body),
       releaseUpload: (raw, filename) => this.uploads.releaseUploadRoute(raw, filename),
       upload: (route, file) => this.uploads.uploadRelease(route, file),
+      repositoryNumbered: (number) => this.repositoryNumbered(number),
     };
     this.base = (options.apiBaseUrl ?? GITHUB_API_URL).replace(/\/+$/, "");
     this.fetcher = options.fetch ?? fetch;
@@ -408,6 +409,17 @@ export class GitHubForge implements Forge {
     const repo = (await this.request("GET", this.repoPath())) as { default_branch?: string };
     if (!repo.default_branch) throw new ForgeError("not-found", "GitHub named no default branch");
     return repo.default_branch;
+  }
+
+  private async repositoryNumbered(number: string) {
+    const repo = (await this.request("GET", `/repositories/${encodeURIComponent(number)}`)) as {
+      full_name?: string;
+      default_branch?: string;
+    };
+    const [owner, name] = repo.full_name?.split("/") ?? [];
+    if (!owner || !name || !repo.default_branch)
+      throw new ForgeError("not-found", "GitHub named no repository or no default branch");
+    return { owner, name, defaultBranch: repo.default_branch };
   }
 
   async openChange(input: {
