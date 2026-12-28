@@ -39,8 +39,10 @@ const accounts: AccountModels[] = OFFERINGS.map((model) => ({
   models: [model],
 }));
 
+const key = (index: number) => offeringKey(OFFERINGS[index] as (typeof OFFERINGS)[number]);
+
 /** Every list of one pick per offering. */
-function* picks<T>(options: readonly T[], length = OFFERINGS.length): Generator<T[]> {
+function* picks<T>(options: readonly T[], length: number = OFFERINGS.length): Generator<T[]> {
   if (length === 0) yield [];
   else for (const rest of picks(options, length - 1)) for (const o of options) yield [...rest, o];
 }
@@ -80,7 +82,7 @@ function home() {
             kind: "implement",
             kind_source: "ask",
             intelligence,
-            ...(named === undefined ? {} : { override_model_id: offeringKey(OFFERINGS[named]) }),
+            ...(named === undefined ? {} : { override_model_id: key(named) }),
           };
           const result = router.preview("Tidy the header", shape, {
             placed: { work: [], samples: [], charges: {} },
@@ -96,8 +98,6 @@ function home() {
   };
   return { slots, each };
 }
-
-const key = (index: number) => offeringKey(OFFERINGS[index] as (typeof OFFERINGS)[number]);
 
 describe("a person's own levels, across every bounded case", () => {
   it("never picks a model in no level, waits while none of theirs is available, and runs a named one", () => {

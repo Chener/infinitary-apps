@@ -24,7 +24,8 @@ function migrated(
   const seen = state.seen ?? Object.keys(state.assignments);
   save.run("model-slots", JSON.stringify({ version: 1, ...state, seen }));
   for (const [key, value] of Object.entries(beside)) save.run(key, JSON.stringify(value));
-  ownLevels(db);
+  if (typeof ownLevels === "string") throw new Error("The step maps rows, so it is a function");
+  ownLevels(db, false);
   return new SettingsStore(db);
 }
 
