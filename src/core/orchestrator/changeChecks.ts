@@ -37,6 +37,7 @@ import {
   isSignInForgeFailure,
   isTransientForgeFailure,
 } from "../forge";
+import { failureWithBlock } from "../forge/projectBlocks";
 import { unstepped } from "../freeze/passSteps";
 import { noteStep } from "../session/requestLimit";
 import { appMergedAt, currentChange } from "../storage/changeProjection";
@@ -868,7 +869,7 @@ export class ChangeChecks {
           : {}),
       };
     } catch (caught) {
-      const message = caught instanceof Error ? caught.message : String(caught);
+      const message = await failureWithBlock(forge, caught);
       return {
         text: `Could not check CI for task ${record.id}: ${message}`,
         recorded: false,
