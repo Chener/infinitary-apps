@@ -406,8 +406,7 @@ Only the home picks, on this Mac and for every computer, so a computer that runs
   the saved `preferred-switches` setting keeps it standing across a restart until a crew pick reads the account above 10% for the model that started it,
   or finds another account preferred.
 - The first mate's account goes last: a pick skips it while another account of the provider serves, with one exception for crew work (`sharesFlagship` in the same file).
-  Crew work takes it while it has more than 15% left (`FLAGSHIP_RESERVE_PERCENT`) in the room or conserve band
-  and every other account that serves has 10% or less left, one on credits included.
+  Crew work takes it while it has more than 15% left (`FLAGSHIP_RESERVE_PERCENT`) in the room or conserve band and every other account that serves has 10% or less left, one on credits included.
   At 15% or less it is last again.
   An account whose allowance is unknown is not known to be low, so beside one the first mate's stays last.
   As the provider's only account that serves, it is used down to nothing.
