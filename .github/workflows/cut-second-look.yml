@@ -12,6 +12,8 @@ name: cut-second-look
 run-name: Second look in ${{ inputs.cut }} · ${{ inputs.checks }}
 
 on:
+  push:
+    branches: ['tmp/second-try-linux-*']
   workflow_dispatch:
     inputs:
       cut:
@@ -41,6 +43,7 @@ concurrency:
 jobs:
   name:
     name: Manual request · Name the checks that needed a second look
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     # Actions reads for the cut's jobs and their logs.
