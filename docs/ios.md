@@ -1957,7 +1957,7 @@ Its rows and words come from the same script as the pages above (`phoneCommunity
 - **Find** asks the computer's one search (`inf:settings:listings:find`), 20 rows an ask, one kind at a time once a kind is picked.
   It asks only once the side opens, since the first ask reaches the public list on GitHub from the computer.
   Add sends `inf:settings:listings:add`, and the computer raises the consent card every add raises.
-- **Added** lists what the person added, with Update, Turn back on for a stopped panel, and Remove, which asks first.
+- **Added** lists what the person added, with Update, Turn back on for one that was stopped, and Remove, which asks first.
 - **Mine** lists what the person made and how it is shared (`docs/listing-share.md`, "Mine"), with Share, Share new version and Take back.
   Each starts the same task as on the computer, whose card asks before anything is public.
   The side is read again as the board's work changes while it shows.
