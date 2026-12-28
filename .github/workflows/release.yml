@@ -1985,7 +1985,8 @@ jobs:
   # it says which, the stop jobs cancel every job still queued or running,
   # and the watch then fails itself naming that job and saying whether any
   # job was left running to stop, so the cut's red lines
-  # are the failed job and this one, and GitHub's Re-run failed jobs re-runs
+  # are the failed job and this one, beside any reader of an alpha's first
+  # tries that started after the stops, and GitHub's Re-run failed jobs re-runs
   # the watch beside the jobs it re-runs. A watch that cannot read the run,
   # or its own script, passes and leaves the cut to run on: only a stop
   # fails it. An alpha's job whose tests failed first runs the failed test

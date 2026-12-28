@@ -525,6 +525,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   The cut does not request reused installer copies, so their separate check has no stop in the cut.
   Each cancelled job shows as cancelled, each stop passes, and the watch then fails itself, `Stopped the cut after <job> failed`, so the cut's red lines are the failed job and the watch, and the Mac and Windows machines are free about two minutes after the failure.
   Its line says the cut's other jobs show as cancelled only when the reading that found the failure listed a job the stops cancel still queued or running (the watch's `running` output); when the failed job was the last one running, it says no other job was left running to stop.
+  An alpha can show up to three more red lines: a job that reads the first tries can start after the stop passed its group, and it fails, since a stopped cut gets no second try.
   GitHub may end the stopped run cancelled rather than failed; "A workflow run finishes" tells a run whatever its conclusion, with its failed jobs, so a stopped cut still reaches its repair.
   The signing job's always-run steps still run after a cancel, so its throwaway keychain is removed by the same path the restore step creates it at.
   A watch that cannot read the run passes and leaves the cut to run on; the upload and the publication are never stopped, since neither starts after a failure.
