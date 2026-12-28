@@ -486,7 +486,7 @@ async function seedMadeRunbooks(userData: string) {
         description: `Keeps the ${name.toLowerCase()} up to date.`,
         author: "You",
         version: "1.1.0",
-        crew: "guide.md",
+        crew: { file: "guide.md" },
       }),
     );
     writeFileSync(join(folder, "guide.md"), `Keep the ${name.toLowerCase()} up to date.\n`);
