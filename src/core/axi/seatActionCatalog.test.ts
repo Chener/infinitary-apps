@@ -23,7 +23,7 @@ function fixture() {
 }
 
 // Prompt trim: discover the full catalog through state; do not change what change accepts
-// or when a malformed line is refused (docs/axi-commands.md, "The first mate's commands").
+// or when a malformed line is refused (docs/axi-commands/app-action-catalog.md).
 describe("the catalog behind the first mate's change command", () => {
   it("recognizes every action name listed by state", async () => {
     const { change, run } = fixture();

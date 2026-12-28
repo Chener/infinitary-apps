@@ -487,9 +487,6 @@ The tools behind the commands never reach its model as tools of their own.
 A tool a crewmate holds too keeps the crew's command and verb, so one name means one thing to both, and every other tool joins the command whose noun it acts on.
 `read_more` stays a tool because it pages `app_command`'s own answer.
 A new first mate tool adds its verb there.
-`infinitary-app-axi state` lists the app action names, and `state --action <name>` reads one action's value format and who may act.
-`infinitary-app-axi change` points to that catalog instead of listing its action names in the command schema.
-Command preflight still checks the name against the catalog before any command on the line runs.
 Its Automatic summary point comes sooner by what serving commands saves,
 read from what its own conversation is served beside what the same tools served by name would take:
 their schemas and descriptions,
