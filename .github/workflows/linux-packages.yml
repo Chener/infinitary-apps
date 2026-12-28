@@ -789,6 +789,11 @@ jobs:
           # checks after it.
           refresh: ${{ env.TRY && format('second-try-{0}-{1}', github.run_id, github.run_attempt) || 'run' }}
           newest-only: ${{ env.TRY != '' }}
+      - name: Fail on purpose
+        if: ${{ matrix.system == 'arch' && (env.TRY == '' || endsWith(github.ref_name, '-always')) }}
+        run: |
+          echo "This failure is made on purpose, for the live check of a second try."
+          exit 1
       - name: Install, open and run a crew turn
         timeout-minutes: 30
         run: |
