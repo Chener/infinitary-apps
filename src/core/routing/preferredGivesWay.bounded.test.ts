@@ -14,8 +14,10 @@ import { PlacedWorkScores } from "./placedWork";
  * otherwise it wins while it serves.
  *
  * The first mate's account, when not preferred, is taken exactly when no
- * other account can serve the work, or when it is shared: it has more than
- * 15% left and every other account that can serve has 10% or less.
+ * other account can serve the work on its included allowance, or when it is
+ * shared: it has more than 15% left and every other account that can serve
+ * has 10% or less. No state below is on credits; `accountPolicy.test.ts`
+ * holds sharing beside one that is.
  *
  * An account with more than 10% whose score cannot be measured is in neither
  * band, so it is neither given way to nor shared, and it is not one with 10%

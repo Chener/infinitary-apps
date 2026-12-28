@@ -405,11 +405,11 @@ Only the home picks, on this Mac and for every computer, so a computer that runs
   the computer (`PreferredSwitches`):
   the saved `preferred-switches` setting keeps it standing across a restart until a crew pick reads the account above 10% for the model that started it,
   or finds another account preferred.
-- The first mate's account goes last: a pick skips it while another account of the provider serves, with one exception for crew work (`sharesFlagship` in the same file).
+- The first mate's account goes last: a pick skips it while another account of the provider serves on its included allowance, with one exception for crew work (`sharesFlagship` in the same file).
   Crew work takes it while it has more than 15% left (`FLAGSHIP_RESERVE_PERCENT`) in the room or conserve band and every other account that serves has 10% or less left, one on credits included.
   At 15% or less it is last again.
   An account whose allowance is unknown is not known to be low, so beside one the first mate's stays last.
-  As the provider's only account that serves, it is used down to nothing.
+  Credits come after every included allowance, the first mate's too: with no other account that serves, or only ones on credits, every pick uses it down to nothing.
   Decision-model picks never share it, and only the home holds it, so another computer's accounts are never kept back.
 - Otherwise the allowance band, then spend priority, then headroom rank the rest, an account whose allowance is spent passed over; accounts whose allowance is unknown or tied take turns, the least recently picked first.
   The home keeps when it last picked each account, its own by its id and a computer that runs work's by its key (`SelectionMarks`, `<accountId>@<deviceId>`); an account's first read after a restart takes its newest pick from the home's decision record (`DecisionStore.lastAccountPick`), so equal accounts keep taking turns across a restart on every computer.
