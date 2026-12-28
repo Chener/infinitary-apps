@@ -26,11 +26,13 @@ import java.util.regex.Pattern
  * the computer's Projects, Intelligence, Runbooks, Usage and Automation in the computer's own words (docs/android.md,
  * "Settings pages in the computer's words"), with the changes the phone may make, and signing in, making, changing and
  * deleting stay on the computer. Community (docs/android/community.md) lists the runbooks and panels people share,
- * whose Add raises the computer's consent card here, and the project's own pages, which need no computer.
+ * whose Add raises the computer's consent card here, and the project's own pages, which need no computer; the approved plan
+ * for its tabs adds what was added, with Remove, and what the person made, with Share.
  *
  * Data: the test home starts on the Settings data (`tests/helpers/phoneSettings.ts`): four accounts, the allowance
  * readings of three, two projects, a few weeks of recorded usage and four automations, each written by the app's own
- * writers, and reads a public list of two runbooks, one of them added, and two panels from its own loopback address.
+ * writers, and reads a public list of 41 runbooks and panels, one of them added, from its own loopback address; the person
+ * made five runbooks, one in each standing the list gives a made item.
  * Completion: each page shows what the computer holds; each change made here is the computer's own afterwards
  * (`settings-state`); a new allowance reading reaches the open page, after the sandbox the script runs in has died; the
  * arrows, Tab and Enter reach and press every row; a phone that may only read, or that lost its computer, keeps the last
@@ -539,6 +541,15 @@ class SettingsPagesJourney : TalkJourney() {
         settingsToTop()
         appearances("settings-community", recap, "the shared runbook")
 
+        fact("One kind shows alone and All brings the rest back") {
+            choose(By.res("community-kinds"), "Panels")
+            requireSoon("The runbook still shows under Panels") { !exists(recap) }
+            settingsReveal(clock, "the shared panel")
+            settingsToTop()
+            choose(By.res("community-kinds"), "All")
+            settingsReveal(recap, "the shared runbook under All")
+        }
+        settingsToTop()
         val field = By.res("community-find")
         fact("The search keeps the rows that hold every word, and says when none does") {
             type(field, "tokyo clock")
@@ -582,6 +593,51 @@ class SettingsPagesJourney : TalkJourney() {
         tap(By.res("card-action-add").enabled(true))
         requireThat(waitForGone(card, REACH_MS), "The consent card stayed after Add it")
         keeps("shared.added.evening-recap", "true")
+        communityOwn()
+    }
+
+    /**
+     * The approved plan for Community's tabs, "Yes, Find, Added and Mine on both apps": Added shows the runbook just added
+     * and asks once before Remove, then says nothing is added; Mine says how each made item stands, and Share starts the
+     * computer's own task, whose card asks before anything is public.
+     */
+    private fun communityOwn() {
+        val sides = By.res("community-sides")
+        tap(By.res("settings-button"))
+        pressRow("community")
+        requireThat(segment(sides, "Find").chosen, "Community opens on Find")
+        choose(sides, "Added")
+        val recap = By.res("community-item-added-runbook-evening-recap")
+        val remove = By.res("community-remove-added-runbook-evening-recap")
+        requireWordsIn(recap, "version 1.0.0", whole = false)
+        fact("The project's pages stay under Find") { requireThat(!exists(By.res("community-links")), "The links show under Added") }
+        appearances("settings-community-added", recap, "the added runbook")
+        pressWhenOn(remove)
+        requireVisible(By.res("community-remove-keep"), "the question's Keep", 20_000).tapWhenStill()
+        keeps("shared.added.evening-recap", "true")
+        pressWhenOn(remove)
+        requireVisible(By.res("community-remove-confirm"), "the question's Remove", 20_000).tapWhenStill()
+        requireThat(waitForGone(recap, 20_000), "The added runbook never left the page")
+        requireWordsIn(By.res("community-empty-runbook"), "You added no runbooks yet.")
+        keeps("shared.added.evening-recap", "false")
+        still("settings-community-added-none")
+
+        settingsToTop()
+        choose(sides, "Mine")
+        fact("Mine says how each item the person made stands") {
+            for ((id, words) in listOf(
+                "release-checklist" to "Shared as version 1.1.0.", "weekly-budget" to "Not shared.", "trip-planner" to "You took it back.",
+                "garden-log" to "Its files are gone from your repository", "inbox-sweeper" to "Withdrawn from Community as harmful.",
+            )) requireWordsIn(By.res("community-item-mine-runbook-$id"), words, whole = false)
+        }
+        settingsToTop()
+        appearances("settings-community-mine", By.res("community-sides"), "Mine")
+        val share = By.res("community-share-mine-runbook-weekly-budget")
+        pressWhenOn(share)
+        requireWordsIn(By.res("community-item-mine-runbook-weekly-budget"), "Being shared. A card asks you before anything is public.", whole = false)
+        requireThat(waitForGone(share, 10_000), "Share stayed once its task was started")
+        keeps("shared.sharing.weekly-budget", "share")
+        still("settings-community-mine-sharing")
     }
 
     /**
