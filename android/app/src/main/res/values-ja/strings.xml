@@ -1020,6 +1020,7 @@
     <string name="cardConsentChanges">変更</string>
     <string name="cardConsentChangesDetail">これらの設定は、パネル内でクリックかキーを押したときだけ変更します。何かを削除することはありません。</string>
     <string name="cardConsentChangesLine">クリックしたときに設定を変更できます: %1$s</string>
+    <string name="cardConsentCounted">追加すると、この項目の合計に1回として数えられます。あなたが誰かは伝わりません。</string>
     <string name="cardConsentFrom">提供元</string>
     <string name="cardConsentFullDetails">詳細</string>
     <string name="cardConsentGuidanceOnly">ガイダンス、HTML パーツ、画像を提供し、何も実行しません。</string>
@@ -1977,10 +1978,16 @@
     <string name="commandWhatsNewShowWords">リリース, ノート, 変更, バージョン</string>
     <string name="communityAbout">詳細</string>
     <string name="communityAdd">追加</string>
+    <plurals name="communityAddCount">
+        <item quantity="other">追加%1$s回</item>
+    </plurals>
     <string name="communityAddNamed">%1$s を追加</string>
     <string name="communityAdded">追加済み</string>
     <string name="communityAddedNoPanels">追加したパネルはまだありません。</string>
     <string name="communityAddedNoRunbooks">追加したランブックはまだありません。</string>
+    <string name="communityAdds">追加回数</string>
+    <string name="communityAddsFew">追加10回未満</string>
+    <string name="communityAddsMonth">%2$s回（うち過去30日間に%1$s回）</string>
     <string name="communityAllFiles">すべてのファイル</string>
     <string name="communityAllKinds">すべて</string>
     <string name="communityBackTo">%1$sに戻る</string>
@@ -2019,11 +2026,17 @@
     <string name="communityMineNoRunbooks">作ったランブックはまだありません。一等航海士に頼んで作ってもらいましょう。</string>
     <string name="communityMineNotShared">共有していません。</string>
     <string name="communityMineShared">バージョン %1$s として共有中です。</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="other">バージョン %2$s として共有中です。追加は%1$s回です。</item>
+    </plurals>
+    <string name="communityMineSharedFew">バージョン %1$s として共有中です。追加は10回未満です。</string>
     <string name="communityMineSharing">共有の準備中です。公開する前にカードで確認します。</string>
     <string name="communityMineSignedOut">共有されているかどうかを見るには、設定で GitHub にサインインしてください。</string>
     <string name="communityMineTakenBack">あなたが取り下げました。追加した人の手元のコピーは残ります。</string>
     <string name="communityMineTakingBack">取り下げの準備中です。変更する前にカードで確認します。</string>
     <string name="communityMoreBy">%1$s のほかの作品</string>
+    <string name="communityMostAddedPanels">追加が多いパネル</string>
+    <string name="communityMostAddedRunbooks">追加が多いランブック</string>
     <string name="communityNewestPanels">新しいパネル</string>
     <string name="communityNewestRunbooks">新しいランブック</string>
     <string name="communityNoMatch">「%1$s」に一致する共有項目はありません。</string>
@@ -2033,6 +2046,11 @@
     <string name="communityNoRunbooks">共有されているランブックはまだありません。</string>
     <string name="communityNotRead">まだ読み取っていません。</string>
     <string name="communityNothing">なし</string>
+    <string name="communityOrder">並び順</string>
+    <string name="communityOrderAdded">追加が多い順</string>
+    <string name="communityOrderBest">一致度順</string>
+    <string name="communityOrderNewest">新しい順</string>
+    <string name="communityOrderUpdated">更新が新しい順</string>
     <string name="communityOtherFiles">テキストとして表示できないもの：%1$s。</string>
     <string name="communityOutOfReach">一覧に接続できませんでした。前回の読み取り：%1$s。</string>
     <string name="communityOutOfReachNever">一覧に接続できませんでした。インターネット接続を確認して、もう一度お試しください。</string>
@@ -2040,6 +2058,9 @@
         <item quantity="other">%1$s件のパネル</item>
     </plurals>
     <string name="communityPanels">パネル</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="other">パネル%1$s件（追加が多い順）</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="other">パネル%1$s件（一致度順）</item>
     </plurals>
@@ -2047,6 +2068,9 @@
         <item quantity="other">パネル%1$s件（新しい順）</item>
     </plurals>
     <string name="communityPanelsPlace">共有パネル</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="other">パネル%1$s件（更新が新しい順）</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="other">%1$s件のカードパーツ</item>
     </plurals>
@@ -2057,6 +2081,9 @@
     <string name="communityReportNamed">%1$s を報告する</string>
     <string name="communityRepository">リポジトリ</string>
     <string name="communityRunbooks">ランブック</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="other">ランブック%1$s件（追加が多い順）</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="other">ランブック%1$s件（一致度順）</item>
     </plurals>
@@ -2064,6 +2091,9 @@
         <item quantity="other">ランブック%1$s件（新しい順）</item>
     </plurals>
     <string name="communityRunbooksPlace">共有ランブック</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="other">ランブック%1$s件（更新が新しい順）</item>
+    </plurals>
     <string name="communityShareNewVersion">新しいバージョンを共有</string>
     <string name="communityShareNewVersionNamed">%1$s の新しいバージョンを共有</string>
     <plurals name="communityShowAllCount">
@@ -2093,6 +2123,8 @@
     <string name="communityTryAgain">再試行</string>
     <string name="communityUnreadable">このバージョンの Infinitary では最新の一覧を読み取れません。表示するには Infinitary をアップデートしてください。</string>
     <string name="communityUpdateThere">みんなが共有しているものを見るには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="communityUpdatedPanels">最近更新されたパネル</string>
+    <string name="communityUpdatedRunbooks">最近更新されたランブック</string>
     <string name="communityVersionShared">%2$s、%1$sに共有</string>
     <plurals name="communityVersions">
         <item quantity="other">バージョン</item>
@@ -9724,6 +9756,7 @@
     <string name="settingsSecretsUnlockToUse">シークレットを使うには、ストレージのロックを解除するか確認してください。承認リクエストは待機したままです。</string>
     <string name="settingsSecretsWaitForChange">現在の変更が終わるまでお待ちください。</string>
     <string name="settingsSecretsWaitForSaving">保存が終わるまでお待ちください。</string>
+    <string name="settingsSharingAddCount">診断がオンの間は、コミュニティから項目を追加すると、どの項目が追加されたかが Infinitary Labs に伝わります。その合計を全員に表示するためです。ほかには何も送信されず、診断がオフの間は何も数えられません。</string>
     <string name="settingsSharingAskBody">ローカルモデルは、共有を選んだ人々の判断記録で学習しています。一等航海士は自身の記録を、個人情報を伏せたうえで送信でき、外に出る前にすべて表示されます。どちらを選んでもモデルの動作は変わらず、アプリがこれを尋ねるのは今回だけです。</string>
     <string name="settingsSharingAskContribute">提供する</string>
     <string name="settingsSharingAskNotNow">今はしない</string>

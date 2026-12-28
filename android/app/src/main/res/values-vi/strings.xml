@@ -1020,6 +1020,7 @@
     <string name="cardConsentChanges">Thay đổi</string>
     <string name="cardConsentChangesDetail">Các cài đặt này, chỉ khi bạn nhấn chuột hoặc nhấn phím trong bảng. Bảng không bao giờ xóa bất cứ thứ gì.</string>
     <string name="cardConsentChangesLine">Có thể thay đổi một cài đặt khi bạn nhấn: %1$s</string>
+    <string name="cardConsentCounted">Việc thêm được tính một lần vào tổng số của mục này, không cho biết bạn là ai.</string>
     <string name="cardConsentFrom">Từ</string>
     <string name="cardConsentFullDetails">Chi tiết đầy đủ</string>
     <string name="cardConsentGuidanceOnly">Mục này chỉ cung cấp hướng dẫn, thành phần HTML và ảnh, không chạy mã nào.</string>
@@ -1977,10 +1978,16 @@
     <string name="commandWhatsNewShowWords">phát hành, ghi chú, thay đổi, phiên bản</string>
     <string name="communityAbout">Giới thiệu</string>
     <string name="communityAdd">Thêm</string>
+    <plurals name="communityAddCount">
+        <item quantity="other">%1$s lượt thêm</item>
+    </plurals>
     <string name="communityAddNamed">Thêm %1$s</string>
     <string name="communityAdded">Đã thêm</string>
     <string name="communityAddedNoPanels">Bạn chưa thêm bảng nào.</string>
     <string name="communityAddedNoRunbooks">Bạn chưa thêm quy trình nào.</string>
+    <string name="communityAdds">Lượt thêm</string>
+    <string name="communityAddsFew">Dưới 10 lượt thêm</string>
+    <string name="communityAddsMonth">%2$s, trong đó %1$s trong 30 ngày qua</string>
     <string name="communityAllFiles">Tất cả tệp</string>
     <string name="communityAllKinds">Tất cả</string>
     <string name="communityBackTo">Quay lại %1$s</string>
@@ -2019,11 +2026,17 @@
     <string name="communityMineNoRunbooks">Bạn chưa tạo quy trình nào. Hãy nhờ thuyền phó tạo một quy trình.</string>
     <string name="communityMineNotShared">Chưa chia sẻ.</string>
     <string name="communityMineShared">Đã chia sẻ phiên bản %1$s.</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="other">Đã chia sẻ phiên bản %2$s, %1$s lượt thêm.</item>
+    </plurals>
+    <string name="communityMineSharedFew">Đã chia sẻ phiên bản %1$s, dưới 10 lượt thêm.</string>
     <string name="communityMineSharing">Đang chia sẻ. Một thẻ sẽ hỏi bạn trước khi có gì được công khai.</string>
     <string name="communityMineSignedOut">Đăng nhập GitHub trong Cài đặt để xem mục này đã được chia sẻ chưa.</string>
     <string name="communityMineTakenBack">Bạn đã rút lại. Những người đã thêm vẫn giữ bản của họ.</string>
     <string name="communityMineTakingBack">Đang rút lại. Một thẻ sẽ hỏi bạn trước khi có gì thay đổi.</string>
     <string name="communityMoreBy">Mục khác của %1$s</string>
+    <string name="communityMostAddedPanels">Bảng được thêm nhiều nhất</string>
+    <string name="communityMostAddedRunbooks">Quy trình được thêm nhiều nhất</string>
     <string name="communityNewestPanels">Bảng mới nhất</string>
     <string name="communityNewestRunbooks">Quy trình mới nhất</string>
     <string name="communityNoMatch">Không có mục nào được chia sẻ khớp với \"%1$s\".</string>
@@ -2033,6 +2046,11 @@
     <string name="communityNoRunbooks">Chưa có quy trình nào được chia sẻ.</string>
     <string name="communityNotRead">Chưa đọc.</string>
     <string name="communityNothing">Không có gì</string>
+    <string name="communityOrder">Thứ tự</string>
+    <string name="communityOrderAdded">Được thêm nhiều nhất</string>
+    <string name="communityOrderBest">Khớp nhất</string>
+    <string name="communityOrderNewest">Mới nhất</string>
+    <string name="communityOrderUpdated">Mới cập nhật</string>
     <string name="communityOtherFiles">Không hiển thị dạng văn bản: %1$s.</string>
     <string name="communityOutOfReach">Không truy cập được danh sách. Lần đọc gần nhất: %1$s.</string>
     <string name="communityOutOfReachNever">Không truy cập được danh sách. Hãy kiểm tra kết nối internet rồi thử lại.</string>
@@ -2040,6 +2058,9 @@
         <item quantity="other">%1$s bảng</item>
     </plurals>
     <string name="communityPanels">Bảng</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="other">%1$s bảng, được thêm nhiều nhất trước</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="other">%1$s bảng, khớp nhất trước</item>
     </plurals>
@@ -2047,6 +2068,9 @@
         <item quantity="other">%1$s bảng, mới nhất trước</item>
     </plurals>
     <string name="communityPanelsPlace">Bảng được chia sẻ</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="other">%1$s bảng, mới cập nhật trước</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="other">%1$s thành phần thẻ</item>
     </plurals>
@@ -2057,6 +2081,9 @@
     <string name="communityReportNamed">Báo cáo %1$s</string>
     <string name="communityRepository">Kho lưu trữ</string>
     <string name="communityRunbooks">Quy trình</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="other">%1$s quy trình, được thêm nhiều nhất trước</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="other">%1$s quy trình, khớp nhất trước</item>
     </plurals>
@@ -2064,6 +2091,9 @@
         <item quantity="other">%1$s quy trình, mới nhất trước</item>
     </plurals>
     <string name="communityRunbooksPlace">Quy trình được chia sẻ</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="other">%1$s quy trình, mới cập nhật trước</item>
+    </plurals>
     <string name="communityShareNewVersion">Chia sẻ phiên bản mới</string>
     <string name="communityShareNewVersionNamed">Chia sẻ phiên bản mới của %1$s</string>
     <plurals name="communityShowAllCount">
@@ -2093,6 +2123,8 @@
     <string name="communityTryAgain">Thử lại</string>
     <string name="communityUnreadable">Phiên bản Infinitary này không đọc được danh sách mới nhất. Hãy cập nhật Infinitary để xem.</string>
     <string name="communityUpdateThere">Cập nhật Infinitary trên %1$s để xem những gì mọi người chia sẻ.</string>
+    <string name="communityUpdatedPanels">Bảng mới cập nhật</string>
+    <string name="communityUpdatedRunbooks">Quy trình mới cập nhật</string>
     <string name="communityVersionShared">%2$s, chia sẻ ngày %1$s</string>
     <plurals name="communityVersions">
         <item quantity="other">Phiên bản</item>
@@ -9724,6 +9756,7 @@
     <string name="settingsSecretsUnlockToUse">Mở khóa hoặc kiểm tra kho lưu trữ để dùng các bí mật của bạn. Các yêu cầu duyệt vẫn tiếp tục chờ.</string>
     <string name="settingsSecretsWaitForChange">Chờ thay đổi hiện tại hoàn tất.</string>
     <string name="settingsSecretsWaitForSaving">Chờ quá trình lưu hoàn tất.</string>
+    <string name="settingsSharingAddCount">Khi Chẩn đoán đang bật, việc thêm một mục từ Cộng đồng cho Infinitary Labs biết mục nào đã được thêm, để hiển thị tổng số của mục đó cho mọi người. Không có gì khác được gửi kèm, và không có gì được tính khi Chẩn đoán đang tắt.</string>
     <string name="settingsSharingAskBody">Mô hình cục bộ được huấn luyện từ các bản ghi quyết định mà người dùng chọn chia sẻ. Thuyền phó của bạn có thể gửi các bản ghi đã ẩn thông tin riêng của chính nó, hiển thị đầy đủ trước khi có gì rời khỏi máy. Mô hình hoạt động như nhau dù bạn chọn cách nào, và đây là lần duy nhất ứng dụng hỏi.</string>
     <string name="settingsSharingAskContribute">Đóng góp</string>
     <string name="settingsSharingAskNotNow">Để sau</string>

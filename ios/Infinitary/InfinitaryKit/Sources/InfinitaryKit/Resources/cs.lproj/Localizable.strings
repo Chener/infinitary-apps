@@ -873,6 +873,7 @@
 "cardConsentChanges" = "Mění";
 "cardConsentChangesDetail" = "Tato nastavení, každé jen po vašem kliknutí nebo stisku klávesy v panelu. Nikdy nic nemaže.";
 "cardConsentChangesLine" = "Po kliknutí může změnit nastavení: %1$@";
+"cardConsentCounted" = "Přidání se jednou započítá do celkového počtu této položky, aniž by bylo řečeno, kdo jste.";
 "cardConsentFrom" = "Od";
 "cardConsentFullDetails" = "Všechny podrobnosti";
 "cardConsentGuidanceOnly" = "Dodává návody, části HTML a obrázky a nic nespouští.";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "Přidáno";
 "communityAddedNoPanels" = "Zatím jste nepřidali žádné panely.";
 "communityAddedNoRunbooks" = "Zatím jste nepřidali žádné postupy.";
+"communityAdds" = "Přidáno";
+"communityAddsFew" = "Přidáno méně než 10×";
+"communityAddsMonth" = "%2$@×, z toho %1$@× za posledních 30 dní";
 "communityAllFiles" = "Všechny soubory";
 "communityAllKinds" = "Vše";
 "communityBackTo" = "Zpět na %1$@";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "Zatím jste nevytvořili žádné postupy. Požádejte prvního důstojníka, ať nějaký vytvoří.";
 "communityMineNotShared" = "Nesdíleno.";
 "communityMineShared" = "Sdíleno jako verze %1$@.";
+"communityMineSharedFew" = "Sdíleno jako verze %1$@, přidáno méně než 10×.";
 "communityMineSharing" = "Sdílí se. Než se cokoli zveřejní, zeptá se vás karta.";
 "communityMineSignedOut" = "Přihlaste se v Nastavení ke GitHubu, abyste viděli, zda se položka sdílí.";
 "communityMineTakenBack" = "Stáhli jste to. Kdo si to přidal, má svou kopii dál.";
 "communityMineTakingBack" = "Stahuje se. Než se cokoli změní, zeptá se vás karta.";
 "communityMoreBy" = "Další od %1$@";
+"communityMostAddedPanels" = "Nejčastěji přidávané panely";
+"communityMostAddedRunbooks" = "Nejčastěji přidávané postupy";
 "communityNewestPanels" = "Nejnovější panely";
 "communityNewestRunbooks" = "Nejnovější postupy";
 "communityNoMatch" = "Nic sdíleného neodpovídá hledání „%1$@“.";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "Zatím nejsou sdíleny žádné postupy.";
 "communityNotRead" = "Zatím nenačteno.";
 "communityNothing" = "Nic";
+"communityOrder" = "Pořadí";
+"communityOrderAdded" = "Nejčastěji přidávané";
+"communityOrderBest" = "Nejlepší shoda";
+"communityOrderNewest" = "Nejnovější";
+"communityOrderUpdated" = "Nedávno aktualizované";
 "communityOtherFiles" = "Nezobrazeno jako text: %1$@.";
 "communityOutOfReach" = "Seznam není dostupný. Naposledy načteno: %1$@.";
 "communityOutOfReachNever" = "Seznam není dostupný. Zkontrolujte připojení k internetu a zkuste to znovu.";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "Zkusit znovu";
 "communityUnreadable" = "Tato verze Infinitary neumí načíst nejnovější seznam. Aktualizujte Infinitary, abyste ho viděli.";
 "communityUpdateThere" = "Aktualizujte Infinitary na počítači %1$@, abyste viděli, co lidé sdílejí.";
+"communityUpdatedPanels" = "Nedávno aktualizované panely";
+"communityUpdatedRunbooks" = "Nedávno aktualizované postupy";
 "communityVersionShared" = "%2$@, sdíleno %1$@";
 "communityWhichKind" = "Druh";
 "communityWhyGone" = "Už se nesdílí.";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "Chcete-li používat své tajné údaje, odemkněte nebo zkontrolujte úložiště. Žádosti o schválení dál čekají.";
 "settingsSecretsWaitForChange" = "Počkejte, až se dokončí probíhající změna.";
 "settingsSecretsWaitForSaving" = "Počkejte na dokončení ukládání.";
+"settingsSharingAddCount" = "Když je Diagnostika zapnutá, přidání položky z Komunity sdělí společnosti Infinitary Labs, která položka byla přidána, aby se její celkový počet mohl ukázat všem. Nic dalšího se neodesílá, a když je Diagnostika vypnutá, nic se nepočítá.";
 "settingsSharingAskBody" = "Místní model se učil na záznamech rozhodnutí, které se lidé rozhodli sdílet. Váš první důstojník může posílat začerněné záznamy svých vlastních rozhodnutí a před odesláním čehokoli vám je ukáže celé. Model funguje stejně v obou případech a aplikace se ptá jen tentokrát.";
 "settingsSharingAskContribute" = "Přispět";
 "settingsSharingAskNotNow" = "Teď ne";

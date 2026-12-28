@@ -1020,6 +1020,7 @@
     <string name="cardConsentChanges">更改</string>
     <string name="cardConsentChangesDetail">這些設定，每次僅在你於面板中點按或按鍵時更改。它從不刪除任何內容。</string>
     <string name="cardConsentChangesLine">在你點按時可更改設定：%1$s</string>
+    <string name="cardConsentCounted">新增會為此項目的總數計一次，不會透露你是誰。</string>
     <string name="cardConsentFrom">來自</string>
     <string name="cardConsentFullDetails">完整詳情</string>
     <string name="cardConsentGuidanceOnly">它提供指引、HTML 元件和圖片，不執行任何東西。</string>
@@ -1977,10 +1978,16 @@
     <string name="commandWhatsNewShowWords">發布, 說明, 變更, 版本</string>
     <string name="communityAbout">關於</string>
     <string name="communityAdd">新增</string>
+    <plurals name="communityAddCount">
+        <item quantity="other">新增 %1$s 次</item>
+    </plurals>
     <string name="communityAddNamed">新增 %1$s</string>
     <string name="communityAdded">已新增</string>
     <string name="communityAddedNoPanels">你還沒有加入面板。</string>
     <string name="communityAddedNoRunbooks">你還沒有加入作業手冊。</string>
+    <string name="communityAdds">新增次數</string>
+    <string name="communityAddsFew">新增不到 10 次</string>
+    <string name="communityAddsMonth">%2$s 次，其中最近 30 天 %1$s 次</string>
     <string name="communityAllFiles">所有檔案</string>
     <string name="communityAllKinds">全部</string>
     <string name="communityBackTo">返回%1$s</string>
@@ -2019,11 +2026,17 @@
     <string name="communityMineNoRunbooks">你還沒有製作作業手冊。可以請大副做一個。</string>
     <string name="communityMineNotShared">未分享。</string>
     <string name="communityMineShared">已分享，版本 %1$s。</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="other">已分享，版本 %2$s，新增 %1$s 次。</item>
+    </plurals>
+    <string name="communityMineSharedFew">已分享，版本 %1$s，新增不到 10 次。</string>
     <string name="communityMineSharing">正在分享。公開任何內容之前，會有卡片先問你。</string>
     <string name="communityMineSignedOut">請在設定中登入 GitHub，以查看它是否已分享。</string>
     <string name="communityMineTakenBack">你已撤回。加入過它的人會保留自己的副本。</string>
     <string name="communityMineTakingBack">正在撤回。變更任何內容之前，會有卡片先問你。</string>
     <string name="communityMoreBy">%1$s 的更多分享</string>
+    <string name="communityMostAddedPanels">新增最多的面板</string>
+    <string name="communityMostAddedRunbooks">新增最多的作業手冊</string>
     <string name="communityNewestPanels">最新面板</string>
     <string name="communityNewestRunbooks">最新作業手冊</string>
     <string name="communityNoMatch">沒有符合「%1$s」的分享內容。</string>
@@ -2033,6 +2046,11 @@
     <string name="communityNoRunbooks">還沒有人分享作業手冊。</string>
     <string name="communityNotRead">尚未讀取。</string>
     <string name="communityNothing">無</string>
+    <string name="communityOrder">排序</string>
+    <string name="communityOrderAdded">新增最多</string>
+    <string name="communityOrderBest">最符合</string>
+    <string name="communityOrderNewest">最新</string>
+    <string name="communityOrderUpdated">最近更新</string>
     <string name="communityOtherFiles">未以文字顯示：%1$s。</string>
     <string name="communityOutOfReach">無法存取清單。上次讀取：%1$s。</string>
     <string name="communityOutOfReachNever">無法存取清單。請檢查網路連線，然後再試一次。</string>
@@ -2040,6 +2058,9 @@
         <item quantity="other">%1$s 個面板</item>
     </plurals>
     <string name="communityPanels">面板</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="other">%1$s 個面板，新增最多在前</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="other">%1$s 個面板，最符合在前</item>
     </plurals>
@@ -2047,6 +2068,9 @@
         <item quantity="other">%1$s 個面板，最新在前</item>
     </plurals>
     <string name="communityPanelsPlace">分享的面板</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="other">%1$s 個面板，最近更新在前</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="other">%1$s 個卡片元件</item>
     </plurals>
@@ -2057,6 +2081,9 @@
     <string name="communityReportNamed">檢舉 %1$s</string>
     <string name="communityRepository">存放庫</string>
     <string name="communityRunbooks">作業手冊</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="other">%1$s 個作業手冊，新增最多在前</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="other">%1$s 個作業手冊，最符合在前</item>
     </plurals>
@@ -2064,6 +2091,9 @@
         <item quantity="other">%1$s 個作業手冊，最新在前</item>
     </plurals>
     <string name="communityRunbooksPlace">分享的作業手冊</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="other">%1$s 個作業手冊，最近更新在前</item>
+    </plurals>
     <string name="communityShareNewVersion">分享新版本</string>
     <string name="communityShareNewVersionNamed">分享 %1$s 的新版本</string>
     <plurals name="communityShowAllCount">
@@ -2093,6 +2123,8 @@
     <string name="communityTryAgain">再試一次</string>
     <string name="communityUnreadable">此版本的 Infinitary 無法讀取最新清單。請更新 Infinitary 後檢視。</string>
     <string name="communityUpdateThere">請更新 %1$s 上的 Infinitary，以檢視大家分享的內容。</string>
+    <string name="communityUpdatedPanels">最近更新的面板</string>
+    <string name="communityUpdatedRunbooks">最近更新的作業手冊</string>
     <string name="communityVersionShared">%2$s，%1$s分享</string>
     <plurals name="communityVersions">
         <item quantity="other">版本</item>
@@ -9724,6 +9756,7 @@
     <string name="settingsSecretsUnlockToUse">請解鎖或檢查儲存空間，才能使用你的機密。核准請求會繼續等待。</string>
     <string name="settingsSecretsWaitForChange">請等目前的變更完成。</string>
     <string name="settingsSecretsWaitForSaving">請等儲存完成。</string>
+    <string name="settingsSharingAddCount">診斷開啟時，從社群新增項目會告訴 Infinitary Labs 新增了哪個項目，以便向所有人顯示它的總數。不會一併傳送其他任何內容；診斷關閉時，什麼都不計。</string>
     <string name="settingsSharingAskBody">本機模型是用大家選擇分享的決定紀錄訓練出來的。你的大副可以傳送自己去識別化的紀錄，在任何內容離開前都會完整顯示。不論怎麼選，模型的運作都一樣，而且程式只會問這一次。</string>
     <string name="settingsSharingAskContribute">貢獻</string>
     <string name="settingsSharingAskNotNow">暫時不要</string>

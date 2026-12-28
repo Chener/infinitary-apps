@@ -1068,6 +1068,7 @@
     <string name="cardConsentChanges">Changes</string>
     <string name="cardConsentChangesDetail">These settings, each only when you click or press a key in the panel. It never deletes anything.</string>
     <string name="cardConsentChangesLine">Can change a setting when you click: %1$s</string>
+    <string name="cardConsentCounted">Adding counts once toward this item\'s total, without saying who you are.</string>
     <string name="cardConsentFrom">From</string>
     <string name="cardConsentFullDetails">Full details</string>
     <string name="cardConsentGuidanceOnly">It supplies guidance, HTML parts and pictures, and runs nothing.</string>
@@ -2063,10 +2064,17 @@
     <string name="commandWhatsNewShowWords">release, notes, changes, version</string>
     <string name="communityAbout">About</string>
     <string name="communityAdd">Add</string>
+    <plurals name="communityAddCount">
+        <item quantity="one">%1$s add</item>
+        <item quantity="other">%1$s adds</item>
+    </plurals>
     <string name="communityAddNamed">Add %1$s</string>
     <string name="communityAdded">Added</string>
     <string name="communityAddedNoPanels">You added no panels yet.</string>
     <string name="communityAddedNoRunbooks">You added no runbooks yet.</string>
+    <string name="communityAdds">Adds</string>
+    <string name="communityAddsFew">Fewer than 10 adds</string>
+    <string name="communityAddsMonth">%2$s, %1$s of them in the last 30 days</string>
     <string name="communityAllFiles">All files</string>
     <string name="communityAllKinds">All</string>
     <string name="communityBackTo">Back to %1$s</string>
@@ -2106,11 +2114,18 @@
     <string name="communityMineNoRunbooks">You made no runbooks yet. Ask the first mate to make one.</string>
     <string name="communityMineNotShared">Not shared.</string>
     <string name="communityMineShared">Shared as version %1$s.</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="one">Shared as version %2$s, added %1$s time.</item>
+        <item quantity="other">Shared as version %2$s, added %1$s times.</item>
+    </plurals>
+    <string name="communityMineSharedFew">Shared as version %1$s, added fewer than 10 times.</string>
     <string name="communityMineSharing">Being shared. A card asks you before anything is public.</string>
     <string name="communityMineSignedOut">Sign in to GitHub in Settings to see whether it is shared.</string>
     <string name="communityMineTakenBack">You took it back. People who added it keep their copy.</string>
     <string name="communityMineTakingBack">Being taken back. A card asks you before anything changes.</string>
     <string name="communityMoreBy">More by %1$s</string>
+    <string name="communityMostAddedPanels">Most added panels</string>
+    <string name="communityMostAddedRunbooks">Most added runbooks</string>
     <string name="communityNewestPanels">Newest panels</string>
     <string name="communityNewestRunbooks">Newest runbooks</string>
     <string name="communityNoMatch">Nothing shared matches “%1$s”.</string>
@@ -2120,6 +2135,11 @@
     <string name="communityNoRunbooks">No runbooks are shared yet.</string>
     <string name="communityNotRead">Not read yet.</string>
     <string name="communityNothing">Nothing</string>
+    <string name="communityOrder">Order</string>
+    <string name="communityOrderAdded">Most added</string>
+    <string name="communityOrderBest">Best match</string>
+    <string name="communityOrderNewest">Newest</string>
+    <string name="communityOrderUpdated">Recently updated</string>
     <string name="communityOtherFiles">Not shown as text: %1$s.</string>
     <string name="communityOutOfReach">Could not reach the list. Last read: %1$s.</string>
     <string name="communityOutOfReachNever">Could not reach the list. Check the internet connection, then try again.</string>
@@ -2128,6 +2148,10 @@
         <item quantity="other">%1$s panels</item>
     </plurals>
     <string name="communityPanels">Panels</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="one">%1$s panel, most added first</item>
+        <item quantity="other">%1$s panels, most added first</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s panel, best match first</item>
         <item quantity="other">%1$s panels, best match first</item>
@@ -2137,6 +2161,10 @@
         <item quantity="other">%1$s panels, newest first</item>
     </plurals>
     <string name="communityPanelsPlace">Shared panels</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="one">%1$s panel, recently updated first</item>
+        <item quantity="other">%1$s panels, recently updated first</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="one">%1$s card part</item>
         <item quantity="other">%1$s card parts</item>
@@ -2148,6 +2176,10 @@
     <string name="communityReportNamed">Report %1$s</string>
     <string name="communityRepository">Repository</string>
     <string name="communityRunbooks">Runbooks</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="one">%1$s runbook, most added first</item>
+        <item quantity="other">%1$s runbooks, most added first</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="one">%1$s runbook, best match first</item>
         <item quantity="other">%1$s runbooks, best match first</item>
@@ -2157,6 +2189,10 @@
         <item quantity="other">%1$s runbooks, newest first</item>
     </plurals>
     <string name="communityRunbooksPlace">Shared runbooks</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="one">%1$s runbook, recently updated first</item>
+        <item quantity="other">%1$s runbooks, recently updated first</item>
+    </plurals>
     <string name="communityShareNewVersion">Share new version</string>
     <string name="communityShareNewVersionNamed">Share a new version of %1$s</string>
     <plurals name="communityShowAllCount">
@@ -2192,6 +2228,8 @@
     <string name="communityTryAgain">Try again</string>
     <string name="communityUnreadable">This version of Infinitary cannot read the newest list. Update Infinitary to see it.</string>
     <string name="communityUpdateThere">Update Infinitary on %1$s to see what people share.</string>
+    <string name="communityUpdatedPanels">Recently updated panels</string>
+    <string name="communityUpdatedRunbooks">Recently updated runbooks</string>
     <string name="communityVersionShared">%2$s, shared %1$s</string>
     <plurals name="communityVersions">
         <item quantity="one">Version</item>
@@ -10041,6 +10079,7 @@
     <string name="settingsSecretsUnlockToUse">Unlock or check storage to use your secrets. Approval requests keep waiting.</string>
     <string name="settingsSecretsWaitForChange">Wait for the current change to finish.</string>
     <string name="settingsSecretsWaitForSaving">Wait for saving to finish.</string>
+    <string name="settingsSharingAddCount">While Diagnostics is on, adding an item from Community tells Infinitary Labs which item was added, so its total can be shown to everyone. Nothing else goes with it, and nothing is counted while Diagnostics is off.</string>
     <string name="settingsSharingAskBody">The local model was trained on decision records people chose to share. Your first mate can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.</string>
     <string name="settingsSharingAskContribute">Contribute</string>
     <string name="settingsSharingAskNotNow">Not now</string>

@@ -873,6 +873,7 @@
 "cardConsentChanges" = "Modifie";
 "cardConsentChangesDetail" = "Ces réglages, chacun seulement quand vous cliquez ou appuyez sur une touche dans le panneau. Il ne supprime jamais rien.";
 "cardConsentChangesLine" = "Peut modifier un réglage quand vous cliquez : %1$@";
+"cardConsentCounted" = "L’ajout compte une fois dans le total de cet élément, sans dire qui vous êtes.";
 "cardConsentFrom" = "De";
 "cardConsentFullDetails" = "Tous les détails";
 "cardConsentGuidanceOnly" = "Elle fournit des consignes, des parties HTML et des images, et n’exécute rien.";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "Ajouté";
 "communityAddedNoPanels" = "Vous n’avez encore ajouté aucun panneau.";
 "communityAddedNoRunbooks" = "Vous n’avez encore ajouté aucune procédure.";
+"communityAdds" = "Ajouts";
+"communityAddsFew" = "Moins de 10 ajouts";
+"communityAddsMonth" = "%2$@, dont %1$@ ces 30 derniers jours";
 "communityAllFiles" = "Tous les fichiers";
 "communityAllKinds" = "Tout";
 "communityBackTo" = "Retour à %1$@";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "Vous n’avez encore créé aucune procédure. Demandez au second d’en créer une.";
 "communityMineNotShared" = "Non partagé.";
 "communityMineShared" = "Partagé en version %1$@.";
+"communityMineSharedFew" = "Partagé en version %1$@, ajouté moins de 10 fois.";
 "communityMineSharing" = "Partage en cours. Une carte vous demande avant toute publication.";
 "communityMineSignedOut" = "Connectez-vous à GitHub dans les réglages pour voir si cet élément est partagé.";
 "communityMineTakenBack" = "Vous l’avez retiré. Ceux qui l’ont ajouté gardent leur copie.";
 "communityMineTakingBack" = "Retrait en cours. Une carte vous demande avant tout changement.";
 "communityMoreBy" = "Plus de %1$@";
+"communityMostAddedPanels" = "Panneaux les plus ajoutés";
+"communityMostAddedRunbooks" = "Procédures les plus ajoutées";
 "communityNewestPanels" = "Panneaux les plus récents";
 "communityNewestRunbooks" = "Procédures les plus récentes";
 "communityNoMatch" = "Aucun élément partagé ne correspond à « %1$@ ».";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "Aucune procédure n’est encore partagée.";
 "communityNotRead" = "Pas encore lu.";
 "communityNothing" = "Rien";
+"communityOrder" = "Ordre";
+"communityOrderAdded" = "Les plus ajoutés";
+"communityOrderBest" = "Les plus pertinents";
+"communityOrderNewest" = "Les plus récents";
+"communityOrderUpdated" = "Mis à jour récemment";
 "communityOtherFiles" = "Non affichés sous forme de texte : %1$@.";
 "communityOutOfReach" = "Impossible d’accéder à la liste. Dernière lecture : %1$@.";
 "communityOutOfReachNever" = "Impossible d’accéder à la liste. Vérifiez la connexion internet, puis réessayez.";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "Réessayer";
 "communityUnreadable" = "Cette version d’Infinitary ne peut pas lire la liste la plus récente. Mettez Infinitary à jour pour la voir.";
 "communityUpdateThere" = "Mettez à jour Infinitary sur %1$@ pour voir ce que les autres partagent.";
+"communityUpdatedPanels" = "Panneaux mis à jour récemment";
+"communityUpdatedRunbooks" = "Procédures mises à jour récemment";
 "communityVersionShared" = "%2$@, partagée le %1$@";
 "communityWhichKind" = "Type";
 "communityWhyGone" = "Cet élément n’est plus partagé.";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "Déverrouillez ou vérifiez le stockage pour utiliser vos secrets. Les demandes d’approbation restent en attente.";
 "settingsSecretsWaitForChange" = "Attendez la fin de la modification en cours.";
 "settingsSecretsWaitForSaving" = "Attendez la fin de l’enregistrement.";
+"settingsSharingAddCount" = "Tant que Diagnostics est activé, l’ajout d’un élément depuis Communauté indique à Infinitary Labs quel élément a été ajouté, afin d’en afficher le total à tout le monde. Rien d’autre n’est envoyé, et rien n’est compté quand Diagnostics est désactivé.";
 "settingsSharingAskBody" = "Le modèle local a été entraîné sur des fiches de décision que des personnes ont choisi de partager. Votre second peut envoyer des fiches anonymisées des siennes, affichées en entier avant tout envoi. Le modèle fonctionne de la même façon dans les deux cas, et c’est la seule fois où l’app pose la question.";
 "settingsSharingAskContribute" = "Contribuer";
 "settingsSharingAskNotNow" = "Pas maintenant";

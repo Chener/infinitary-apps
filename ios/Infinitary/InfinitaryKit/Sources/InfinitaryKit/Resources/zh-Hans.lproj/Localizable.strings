@@ -873,6 +873,7 @@
 "cardConsentChanges" = "更改";
 "cardConsentChangesDetail" = "这些设置，每次仅在你于面板中点击或按键时更改。它从不删除任何内容。";
 "cardConsentChangesLine" = "在你点击时可更改设置：%1$@";
+"cardConsentCounted" = "添加会为此项目的总数计一次，不会透露你是谁。";
 "cardConsentFrom" = "来自";
 "cardConsentFullDetails" = "完整详情";
 "cardConsentGuidanceOnly" = "它提供指导、HTML 部件和图片，不运行任何东西。";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "已添加";
 "communityAddedNoPanels" = "你还没有添加面板。";
 "communityAddedNoRunbooks" = "你还没有添加操作手册。";
+"communityAdds" = "添加次数";
+"communityAddsFew" = "添加不到 10 次";
+"communityAddsMonth" = "%2$@ 次，其中最近 30 天 %1$@ 次";
 "communityAllFiles" = "所有文件";
 "communityAllKinds" = "全部";
 "communityBackTo" = "返回%1$@";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "你还没有制作操作手册。可以请大副做一个。";
 "communityMineNotShared" = "未分享。";
 "communityMineShared" = "已分享，版本 %1$@。";
+"communityMineSharedFew" = "已分享，版本 %1$@，添加不到 10 次。";
 "communityMineSharing" = "正在分享。公开任何内容之前，会有卡片先问你。";
 "communityMineSignedOut" = "请在设置中登录 GitHub，以查看它是否已分享。";
 "communityMineTakenBack" = "你已撤回。添加过它的人会保留自己的副本。";
 "communityMineTakingBack" = "正在撤回。更改任何内容之前，会有卡片先问你。";
 "communityMoreBy" = "%1$@ 的更多分享";
+"communityMostAddedPanels" = "添加最多的面板";
+"communityMostAddedRunbooks" = "添加最多的操作手册";
 "communityNewestPanels" = "最新面板";
 "communityNewestRunbooks" = "最新操作手册";
 "communityNoMatch" = "没有与“%1$@”匹配的分享内容。";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "还没有人分享操作手册。";
 "communityNotRead" = "尚未读取。";
 "communityNothing" = "无";
+"communityOrder" = "排序";
+"communityOrderAdded" = "添加最多";
+"communityOrderBest" = "最匹配";
+"communityOrderNewest" = "最新";
+"communityOrderUpdated" = "最近更新";
 "communityOtherFiles" = "未以文本显示：%1$@。";
 "communityOutOfReach" = "无法访问列表。上次读取：%1$@。";
 "communityOutOfReachNever" = "无法访问列表。请检查网络连接，然后重试。";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "重试";
 "communityUnreadable" = "此版本的 Infinitary 无法读取最新列表。请更新 Infinitary 后查看。";
 "communityUpdateThere" = "请更新 %1$@ 上的 Infinitary，以查看大家分享的内容。";
+"communityUpdatedPanels" = "最近更新的面板";
+"communityUpdatedRunbooks" = "最近更新的操作手册";
 "communityVersionShared" = "%2$@，%1$@分享";
 "communityWhichKind" = "类型";
 "communityWhyGone" = "它已不再分享。";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "请解锁或检查存储后再使用你的机密。批准请求会继续等待。";
 "settingsSecretsWaitForChange" = "请等待当前更改完成。";
 "settingsSecretsWaitForSaving" = "请等待保存完成。";
+"settingsSharingAddCount" = "诊断开启时，从社区添加项目会告诉 Infinitary Labs 添加了哪个项目，以便向所有人显示它的总数。不会一并发送其他任何内容；诊断关闭时，什么都不计。";
 "settingsSharingAskBody" = "本地模型是用人们选择共享的决定记录训练的。你的大副可以发送它自己的脱敏记录，在任何内容离开前都会完整展示。无论选择哪种，模型的工作方式都一样，而且应用只会询问这一次。";
 "settingsSharingAskContribute" = "贡献";
 "settingsSharingAskNotNow" = "暂不";

@@ -28411,6 +28411,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Can change a setting when you click: ${setting}`;
   }
+  function cardConsentCounted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُحسب الإضافة مرة واحدة ضمن مجموع هذا العنصر، من دون ذكر من أنت.`;
+      case "cs":
+        return `Přidání se jednou započítá do celkového počtu této položky, aniž by bylo řečeno, kdo jste.`;
+      case "de":
+        return `Das Hinzufügen zählt einmal zur Gesamtzahl dieses Eintrags, ohne zu sagen, wer du bist.`;
+      case "es":
+        return `Al agregarlo, suma una vez al total de este elemento, sin decir quién eres.`;
+      case "fr":
+        return `L’ajout compte une fois dans le total de cet élément, sans dire qui vous êtes.`;
+      case "ja":
+        return `追加すると、この項目の合計に1回として数えられます。あなたが誰かは伝わりません。`;
+      case "ko":
+        return `추가하면 이 항목의 합계에 한 번 더해져요. 누구인지는 알리지 않아요.`;
+      case "pl":
+        return `Dodanie liczy się raz do sumy tego elementu, bez podawania, kim jesteś.`;
+      case "pt-BR":
+        return `Adicionar conta uma vez no total deste item, sem dizer quem você é.`;
+      case "ru":
+        return `Добавление один раз учитывается в общем числе для этого элемента; кто вы, не сообщается.`;
+      case "vi":
+        return `Việc thêm được tính một lần vào tổng số của mục này, không cho biết bạn là ai.`;
+      case "zh-Hans":
+        return `添加会为此项目的总数计一次，不会透露你是谁。`;
+      case "zh-Hant":
+        return `新增會為此項目的總數計一次，不會透露你是誰。`;
+      case "en-XA":
+        return `[Åððîñĝ çöûñţš öñçé ţöŵáŕð ţĥîš îţéɱ'š ţöţáļ, ŵîţĥöûţ šáýîñĝ ŵĥö ýöû áŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Adding counts once toward this item's total, without saying who you are.‬`;
+    }
+    return `Adding counts once toward this item's total, without saying who you are.`;
+  }
   function cardConsentFrom() {
     switch (currentLanguage()) {
       case "ar":
@@ -63205,6 +63240,138 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Add`;
   }
+  function communityAddCount(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `الإضافات: ${count}`;
+          case "one":
+            return `الإضافات: ${count}`;
+          case "two":
+            return `الإضافات: ${count}`;
+          case "few":
+            return `الإضافات: ${count}`;
+          case "many":
+            return `الإضافات: ${count}`;
+          default:
+            return `الإضافات: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Přidáno ${count}×`;
+          case "few":
+            return `Přidáno ${count}×`;
+          case "many":
+            return `Přidáno ${count}×`;
+          default:
+            return `Přidáno ${count}×`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count}-mal hinzugefügt`;
+          default:
+            return `${count}-mal hinzugefügt`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Agregado ${count} vez`;
+          case "many":
+            return `Agregado ${count} de veces`;
+          default:
+            return `Agregado ${count} veces`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} ajout`;
+          case "many":
+            return `${count} d’ajouts`;
+          default:
+            return `${count} ajouts`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `追加${count}回`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `추가 ${count}회`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Dodano ${count} raz`;
+          case "few":
+            return `Dodano ${count} razy`;
+          case "many":
+            return `Dodano ${count} razy`;
+          default:
+            return `Dodano ${count} raza`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Adicionado ${count} vez`;
+          case "many":
+            return `Adicionado ${count} de vezes`;
+          default:
+            return `Adicionado ${count} vezes`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Добавлено ${count} раз`;
+          case "few":
+            return `Добавлено ${count} раза`;
+          case "many":
+            return `Добавлено ${count} раз`;
+          default:
+            return `Добавлено ${count} раза`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} lượt thêm`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `添加 ${count} 次`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `新增 ${count} 次`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} áðð ~~]`;
+          default:
+            return `[${count} áððš ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ add‬`;
+          default:
+            return `${count}‮ adds‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} add`;
+      default:
+        return `${count} adds`;
+    }
+  }
   function communityAddNamed(input) {
     const name = input.name;
     switch (currentLanguage()) {
@@ -63345,6 +63512,113 @@ var PhoneCardCatalog = (function(exports) {
         return `‮You added no runbooks yet.‬`;
     }
     return `You added no runbooks yet.`;
+  }
+  function communityAdds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإضافات`;
+      case "cs":
+        return `Přidáno`;
+      case "de":
+        return `Hinzugefügt`;
+      case "es":
+        return `Agregado`;
+      case "fr":
+        return `Ajouts`;
+      case "ja":
+        return `追加回数`;
+      case "ko":
+        return `추가 횟수`;
+      case "pl":
+        return `Dodano`;
+      case "pt-BR":
+        return `Adicionado`;
+      case "ru":
+        return `Добавлений`;
+      case "vi":
+        return `Lượt thêm`;
+      case "zh-Hans":
+        return `添加次数`;
+      case "zh-Hant":
+        return `新增次數`;
+      case "en-XA":
+        return `[Åððš ~~]`;
+      case "ar-XB":
+        return `‮Adds‬`;
+    }
+    return `Adds`;
+  }
+  function communityAddsFew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقل من 10 إضافات`;
+      case "cs":
+        return `Přidáno méně než 10×`;
+      case "de":
+        return `Weniger als 10-mal hinzugefügt`;
+      case "es":
+        return `Agregado menos de 10 veces`;
+      case "fr":
+        return `Moins de 10 ajouts`;
+      case "ja":
+        return `追加10回未満`;
+      case "ko":
+        return `추가 10회 미만`;
+      case "pl":
+        return `Dodano mniej niż 10 razy`;
+      case "pt-BR":
+        return `Adicionado menos de 10 vezes`;
+      case "ru":
+        return `Добавлено менее 10 раз`;
+      case "vi":
+        return `Dưới 10 lượt thêm`;
+      case "zh-Hans":
+        return `添加不到 10 次`;
+      case "zh-Hant":
+        return `新增不到 10 次`;
+      case "en-XA":
+        return `[Ƒéŵéŕ ţĥáñ 10 áððš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Fewer than 10 adds‬`;
+    }
+    return `Fewer than 10 adds`;
+  }
+  function communityAddsMonth(input) {
+    const month = input.month;
+    const total = input.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${total}، منها ${month} في آخر 30 يومًا`;
+      case "cs":
+        return `${total}×, z toho ${month}× za posledních 30 dní`;
+      case "de":
+        return `${total}-mal, davon ${month}-mal in den letzten 30 Tagen`;
+      case "es":
+        return `${total} veces, ${month} de ellas en los últimos 30 días`;
+      case "fr":
+        return `${total}, dont ${month} ces 30 derniers jours`;
+      case "ja":
+        return `${total}回（うち過去30日間に${month}回）`;
+      case "ko":
+        return `${total}회, 그중 최근 30일 동안 ${month}회`;
+      case "pl":
+        return `${total}, w tym ${month} w ciągu ostatnich 30 dni`;
+      case "pt-BR":
+        return `${total} vezes, ${month} delas nos últimos 30 dias`;
+      case "ru":
+        return `${total}, из них ${month} за последние 30 дней`;
+      case "vi":
+        return `${total}, trong đó ${month} trong 30 ngày qua`;
+      case "zh-Hans":
+        return `${total} 次，其中最近 30 天 ${month} 次`;
+      case "zh-Hant":
+        return `${total} 次，其中最近 30 天 ${month} 次`;
+      case "en-XA":
+        return `[${total}, ${month} öƒ ţĥéɱ îñ ţĥé ļášţ 30 ðáýš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${total}‮, ‬${month}‮ of them in the last 30 days‬`;
+    }
+    return `${total}, ${month} of them in the last 30 days`;
   }
   function communityAllFiles() {
     switch (currentLanguage()) {
@@ -64713,6 +64987,175 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Shared as version ${version}.`;
   }
+  function communityMineSharedAdds(input) {
+    const count = formatNumber(input.count);
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `مُشارَك بالنسخة ${version}. الإضافات: ${count}.`;
+          case "one":
+            return `مُشارَك بالنسخة ${version}. الإضافات: ${count}.`;
+          case "two":
+            return `مُشارَك بالنسخة ${version}. الإضافات: ${count}.`;
+          case "few":
+            return `مُشارَك بالنسخة ${version}. الإضافات: ${count}.`;
+          case "many":
+            return `مُشارَك بالنسخة ${version}. الإضافات: ${count}.`;
+          default:
+            return `مُشارَك بالنسخة ${version}. الإضافات: ${count}.`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Sdíleno jako verze ${version}, přidáno ${count}×.`;
+          case "few":
+            return `Sdíleno jako verze ${version}, přidáno ${count}×.`;
+          case "many":
+            return `Sdíleno jako verze ${version}, přidáno ${count}×.`;
+          default:
+            return `Sdíleno jako verze ${version}, přidáno ${count}×.`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Als Version ${version} geteilt, ${count}-mal hinzugefügt.`;
+          default:
+            return `Als Version ${version} geteilt, ${count}-mal hinzugefügt.`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Compartido como versión ${version}, agregado ${count} vez.`;
+          case "many":
+            return `Compartido como versión ${version}, agregado ${count} de veces.`;
+          default:
+            return `Compartido como versión ${version}, agregado ${count} veces.`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Partagé en version ${version}, ajouté ${count} fois.`;
+          case "many":
+            return `Partagé en version ${version}, ajouté ${count} de fois.`;
+          default:
+            return `Partagé en version ${version}, ajouté ${count} fois.`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `バージョン ${version} として共有中です。追加は${count}回です。`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `버전 ${version}으로 공유했어요. 추가는 ${count}회예요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Udostępniono jako wersję ${version}, dodano ${count} raz.`;
+          case "few":
+            return `Udostępniono jako wersję ${version}, dodano ${count} razy.`;
+          case "many":
+            return `Udostępniono jako wersję ${version}, dodano ${count} razy.`;
+          default:
+            return `Udostępniono jako wersję ${version}, dodano ${count} raza.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Compartilhado como versão ${version}, adicionado ${count} vez.`;
+          case "many":
+            return `Compartilhado como versão ${version}, adicionado ${count} de vezes.`;
+          default:
+            return `Compartilhado como versão ${version}, adicionado ${count} vezes.`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Опубликована версия ${version}, добавлено ${count} раз.`;
+          case "few":
+            return `Опубликована версия ${version}, добавлено ${count} раза.`;
+          case "many":
+            return `Опубликована версия ${version}, добавлено ${count} раз.`;
+          default:
+            return `Опубликована версия ${version}, добавлено ${count} раза.`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Đã chia sẻ phiên bản ${version}, ${count} lượt thêm.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `已分享，版本 ${version}，添加 ${count} 次。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `已分享，版本 ${version}，新增 ${count} 次。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Šĥáŕéð áš ṽéŕšîöñ ${version}, áððéð ${count} ţîɱé. ~~~~~~~~~~~]`;
+          default:
+            return `[Šĥáŕéð áš ṽéŕšîöñ ${version}, áððéð ${count} ţîɱéš. ~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Shared as version ‬${version}‮, added ‬${count}‮ time.‬`;
+          default:
+            return `‮Shared as version ‬${version}‮, added ‬${count}‮ times.‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Shared as version ${version}, added ${count} time.`;
+      default:
+        return `Shared as version ${version}, added ${count} times.`;
+    }
+  }
+  function communityMineSharedFew(input) {
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مُشارَك بالنسخة ${version}، وأُضيف أقل من 10 مرات.`;
+      case "cs":
+        return `Sdíleno jako verze ${version}, přidáno méně než 10×.`;
+      case "de":
+        return `Als Version ${version} geteilt, weniger als 10-mal hinzugefügt.`;
+      case "es":
+        return `Compartido como versión ${version}, agregado menos de 10 veces.`;
+      case "fr":
+        return `Partagé en version ${version}, ajouté moins de 10 fois.`;
+      case "ja":
+        return `バージョン ${version} として共有中です。追加は10回未満です。`;
+      case "ko":
+        return `버전 ${version}으로 공유했어요. 추가는 10회 미만이에요.`;
+      case "pl":
+        return `Udostępniono jako wersję ${version}, dodano mniej niż 10 razy.`;
+      case "pt-BR":
+        return `Compartilhado como versão ${version}, adicionado menos de 10 vezes.`;
+      case "ru":
+        return `Опубликована версия ${version}, добавлено менее 10 раз.`;
+      case "vi":
+        return `Đã chia sẻ phiên bản ${version}, dưới 10 lượt thêm.`;
+      case "zh-Hans":
+        return `已分享，版本 ${version}，添加不到 10 次。`;
+      case "zh-Hant":
+        return `已分享，版本 ${version}，新增不到 10 次。`;
+      case "en-XA":
+        return `[Šĥáŕéð áš ṽéŕšîöñ ${version}, áððéð ƒéŵéŕ ţĥáñ 10 ţîɱéš. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Shared as version ‬${version}‮, added fewer than 10 times.‬`;
+    }
+    return `Shared as version ${version}, added fewer than 10 times.`;
+  }
   function communityMineSharing() {
     switch (currentLanguage()) {
       case "ar":
@@ -64888,6 +65331,76 @@ var PhoneCardCatalog = (function(exports) {
         return `‮More by ‬${author}`;
     }
     return `More by ${author}`;
+  }
+  function communityMostAddedPanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوحات الأكثر إضافة`;
+      case "cs":
+        return `Nejčastěji přidávané panely`;
+      case "de":
+        return `Am häufigsten hinzugefügte Panels`;
+      case "es":
+        return `Paneles más agregados`;
+      case "fr":
+        return `Panneaux les plus ajoutés`;
+      case "ja":
+        return `追加が多いパネル`;
+      case "ko":
+        return `많이 추가된 패널`;
+      case "pl":
+        return `Najczęściej dodawane panele`;
+      case "pt-BR":
+        return `Painéis mais adicionados`;
+      case "ru":
+        return `Панели, которые добавляют чаще всего`;
+      case "vi":
+        return `Bảng được thêm nhiều nhất`;
+      case "zh-Hans":
+        return `添加最多的面板`;
+      case "zh-Hant":
+        return `新增最多的面板`;
+      case "en-XA":
+        return `[Ṁöšţ áððéð þáñéļš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Most added panels‬`;
+    }
+    return `Most added panels`;
+  }
+  function communityMostAddedRunbooks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدلة التشغيل الأكثر إضافة`;
+      case "cs":
+        return `Nejčastěji přidávané postupy`;
+      case "de":
+        return `Am häufigsten hinzugefügte Leitfäden`;
+      case "es":
+        return `Manuales más agregados`;
+      case "fr":
+        return `Procédures les plus ajoutées`;
+      case "ja":
+        return `追加が多いランブック`;
+      case "ko":
+        return `많이 추가된 런북`;
+      case "pl":
+        return `Najczęściej dodawane procedury`;
+      case "pt-BR":
+        return `Manuais mais adicionados`;
+      case "ru":
+        return `Руководства, которые добавляют чаще всего`;
+      case "vi":
+        return `Quy trình được thêm nhiều nhất`;
+      case "zh-Hans":
+        return `添加最多的操作手册`;
+      case "zh-Hant":
+        return `新增最多的作業手冊`;
+      case "en-XA":
+        return `[Ṁöšţ áððéð ŕûñƀööķš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Most added runbooks‬`;
+    }
+    return `Most added runbooks`;
   }
   function communityNewestPanels() {
     switch (currentLanguage()) {
@@ -65207,6 +65720,181 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Nothing`;
   }
+  function communityOrder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الترتيب`;
+      case "cs":
+        return `Pořadí`;
+      case "de":
+        return `Reihenfolge`;
+      case "es":
+        return `Orden`;
+      case "fr":
+        return `Ordre`;
+      case "ja":
+        return `並び順`;
+      case "ko":
+        return `정렬`;
+      case "pl":
+        return `Kolejność`;
+      case "pt-BR":
+        return `Ordem`;
+      case "ru":
+        return `Порядок`;
+      case "vi":
+        return `Thứ tự`;
+      case "zh-Hans":
+        return `排序`;
+      case "zh-Hant":
+        return `排序`;
+      case "en-XA":
+        return `[Öŕðéŕ ~~]`;
+      case "ar-XB":
+        return `‮Order‬`;
+    }
+    return `Order`;
+  }
+  function communityOrderAdded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأكثر إضافة`;
+      case "cs":
+        return `Nejčastěji přidávané`;
+      case "de":
+        return `Am häufigsten hinzugefügt`;
+      case "es":
+        return `Más agregados`;
+      case "fr":
+        return `Les plus ajoutés`;
+      case "ja":
+        return `追加が多い順`;
+      case "ko":
+        return `많이 추가된 순`;
+      case "pl":
+        return `Najczęściej dodawane`;
+      case "pt-BR":
+        return `Mais adicionados`;
+      case "ru":
+        return `Чаще всего добавляют`;
+      case "vi":
+        return `Được thêm nhiều nhất`;
+      case "zh-Hans":
+        return `添加最多`;
+      case "zh-Hant":
+        return `新增最多`;
+      case "en-XA":
+        return `[Ṁöšţ áððéð ~~~~]`;
+      case "ar-XB":
+        return `‮Most added‬`;
+    }
+    return `Most added`;
+  }
+  function communityOrderBest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأكثر تطابقًا`;
+      case "cs":
+        return `Nejlepší shoda`;
+      case "de":
+        return `Beste Treffer`;
+      case "es":
+        return `Mejores coincidencias`;
+      case "fr":
+        return `Les plus pertinents`;
+      case "ja":
+        return `一致度順`;
+      case "ko":
+        return `일치도순`;
+      case "pl":
+        return `Najlepiej pasujące`;
+      case "pt-BR":
+        return `Mais relevantes`;
+      case "ru":
+        return `Самые подходящие`;
+      case "vi":
+        return `Khớp nhất`;
+      case "zh-Hans":
+        return `最匹配`;
+      case "zh-Hant":
+        return `最符合`;
+      case "en-XA":
+        return `[Ɓéšţ ɱáţçĥ ~~~~]`;
+      case "ar-XB":
+        return `‮Best match‬`;
+    }
+    return `Best match`;
+  }
+  function communityOrderNewest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأحدث`;
+      case "cs":
+        return `Nejnovější`;
+      case "de":
+        return `Neueste`;
+      case "es":
+        return `Más recientes`;
+      case "fr":
+        return `Les plus récents`;
+      case "ja":
+        return `新しい順`;
+      case "ko":
+        return `최신순`;
+      case "pl":
+        return `Najnowsze`;
+      case "pt-BR":
+        return `Mais recentes`;
+      case "ru":
+        return `Сначала новые`;
+      case "vi":
+        return `Mới nhất`;
+      case "zh-Hans":
+        return `最新`;
+      case "zh-Hant":
+        return `最新`;
+      case "en-XA":
+        return `[Ñéŵéšţ ~~]`;
+      case "ar-XB":
+        return `‮Newest‬`;
+    }
+    return `Newest`;
+  }
+  function communityOrderUpdated() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحدّثة مؤخرًا`;
+      case "cs":
+        return `Nedávno aktualizované`;
+      case "de":
+        return `Kürzlich aktualisiert`;
+      case "es":
+        return `Actualizados recientemente`;
+      case "fr":
+        return `Mis à jour récemment`;
+      case "ja":
+        return `更新が新しい順`;
+      case "ko":
+        return `최근 업데이트순`;
+      case "pl":
+        return `Ostatnio zaktualizowane`;
+      case "pt-BR":
+        return `Atualizados recentemente`;
+      case "ru":
+        return `Недавно обновлённые`;
+      case "vi":
+        return `Mới cập nhật`;
+      case "zh-Hans":
+        return `最近更新`;
+      case "zh-Hant":
+        return `最近更新`;
+      case "en-XA":
+        return `[Ŕéçéñţļý ûþðáţéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Recently updated‬`;
+    }
+    return `Recently updated`;
+  }
   function communityOtherFiles(input) {
     const files = input.files;
     switch (currentLanguage()) {
@@ -65480,6 +66168,138 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Panels‬`;
     }
     return `Panels`;
+  }
+  function communityPanelsAdded(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `اللوحات: ${count}، الأكثر إضافة أولًا`;
+          case "one":
+            return `اللوحات: ${count}، الأكثر إضافة أولًا`;
+          case "two":
+            return `اللوحات: ${count}، الأكثر إضافة أولًا`;
+          case "few":
+            return `اللوحات: ${count}، الأكثر إضافة أولًا`;
+          case "many":
+            return `اللوحات: ${count}، الأكثر إضافة أولًا`;
+          default:
+            return `اللوحات: ${count}، الأكثر إضافة أولًا`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} panel, od nejčastěji přidávaných`;
+          case "few":
+            return `${count} panely, od nejčastěji přidávaných`;
+          case "many":
+            return `${count} panelu, od nejčastěji přidávaných`;
+          default:
+            return `${count} panelů, od nejčastěji přidávaných`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} Panel, am häufigsten hinzugefügte zuerst`;
+          default:
+            return `${count} Panels, am häufigsten hinzugefügte zuerst`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} panel, primero los más agregados`;
+          case "many":
+            return `${count} de paneles, primero los más agregados`;
+          default:
+            return `${count} paneles, primero los más agregados`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} panneau, les plus ajoutés d’abord`;
+          case "many":
+            return `${count} panneaux, les plus ajoutés d’abord`;
+          default:
+            return `${count} panneaux, les plus ajoutés d’abord`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `パネル${count}件（追加が多い順）`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `패널 ${count}개, 많이 추가된 순`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} panel, od najczęściej dodawanych`;
+          case "few":
+            return `${count} panele, od najczęściej dodawanych`;
+          case "many":
+            return `${count} paneli, od najczęściej dodawanych`;
+          default:
+            return `${count} panelu, od najczęściej dodawanych`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} painel, mais adicionados primeiro`;
+          case "many":
+            return `${count} painéis, mais adicionados primeiro`;
+          default:
+            return `${count} painéis, mais adicionados primeiro`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} панель, сначала самые добавляемые`;
+          case "few":
+            return `${count} панели, сначала самые добавляемые`;
+          case "many":
+            return `${count} панелей, сначала самые добавляемые`;
+          default:
+            return `${count} панели, сначала самые добавляемые`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} bảng, được thêm nhiều nhất trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 个面板，添加最多在前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 個面板，新增最多在前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} þáñéļ, ɱöšţ áððéð ƒîŕšţ ~~~~~~~~]`;
+          default:
+            return `[${count} þáñéļš, ɱöšţ áððéð ƒîŕšţ ~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ panel, most added first‬`;
+          default:
+            return `${count}‮ panels, most added first‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} panel, most added first`;
+      default:
+        return `${count} panels, most added first`;
+    }
   }
   function communityPanelsBest(input) {
     const count = formatNumber(input.count);
@@ -65779,6 +66599,138 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Shared panels‬`;
     }
     return `Shared panels`;
+  }
+  function communityPanelsUpdated(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `اللوحات: ${count}، المحدّثة مؤخرًا أولًا`;
+          case "one":
+            return `اللوحات: ${count}، المحدّثة مؤخرًا أولًا`;
+          case "two":
+            return `اللوحات: ${count}، المحدّثة مؤخرًا أولًا`;
+          case "few":
+            return `اللوحات: ${count}، المحدّثة مؤخرًا أولًا`;
+          case "many":
+            return `اللوحات: ${count}، المحدّثة مؤخرًا أولًا`;
+          default:
+            return `اللوحات: ${count}، المحدّثة مؤخرًا أولًا`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} panel, od naposledy aktualizovaných`;
+          case "few":
+            return `${count} panely, od naposledy aktualizovaných`;
+          case "many":
+            return `${count} panelu, od naposledy aktualizovaných`;
+          default:
+            return `${count} panelů, od naposledy aktualizovaných`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} Panel, zuletzt aktualisierte zuerst`;
+          default:
+            return `${count} Panels, zuletzt aktualisierte zuerst`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} panel, primero los actualizados recientemente`;
+          case "many":
+            return `${count} de paneles, primero los actualizados recientemente`;
+          default:
+            return `${count} paneles, primero los actualizados recientemente`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} panneau, les derniers mis à jour d’abord`;
+          case "many":
+            return `${count} panneaux, les derniers mis à jour d’abord`;
+          default:
+            return `${count} panneaux, les derniers mis à jour d’abord`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `パネル${count}件（更新が新しい順）`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `패널 ${count}개, 최근 업데이트순`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} panel, od ostatnio zaktualizowanych`;
+          case "few":
+            return `${count} panele, od ostatnio zaktualizowanych`;
+          case "many":
+            return `${count} paneli, od ostatnio zaktualizowanych`;
+          default:
+            return `${count} panelu, od ostatnio zaktualizowanych`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} painel, atualizados recentemente primeiro`;
+          case "many":
+            return `${count} painéis, atualizados recentemente primeiro`;
+          default:
+            return `${count} painéis, atualizados recentemente primeiro`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} панель, сначала недавно обновлённые`;
+          case "few":
+            return `${count} панели, сначала недавно обновлённые`;
+          case "many":
+            return `${count} панелей, сначала недавно обновлённые`;
+          default:
+            return `${count} панели, сначала недавно обновлённые`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} bảng, mới cập nhật trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 个面板，最近更新在前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 個面板，最近更新在前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} þáñéļ, ŕéçéñţļý ûþðáţéð ƒîŕšţ ~~~~~~~~~~]`;
+          default:
+            return `[${count} þáñéļš, ŕéçéñţļý ûþðáţéð ƒîŕšţ ~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ panel, recently updated first‬`;
+          default:
+            return `${count}‮ panels, recently updated first‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} panel, recently updated first`;
+      default:
+        return `${count} panels, recently updated first`;
+    }
   }
   function communityPartCount(input) {
     const count = formatNumber(input.count);
@@ -66158,6 +67110,138 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Runbooks`;
   }
+  function communityRunbooksAdded(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `أدلة التشغيل: ${count}، الأكثر إضافة أولًا`;
+          case "one":
+            return `أدلة التشغيل: ${count}، الأكثر إضافة أولًا`;
+          case "two":
+            return `أدلة التشغيل: ${count}، الأكثر إضافة أولًا`;
+          case "few":
+            return `أدلة التشغيل: ${count}، الأكثر إضافة أولًا`;
+          case "many":
+            return `أدلة التشغيل: ${count}، الأكثر إضافة أولًا`;
+          default:
+            return `أدلة التشغيل: ${count}، الأكثر إضافة أولًا`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} postup, od nejčastěji přidávaných`;
+          case "few":
+            return `${count} postupy, od nejčastěji přidávaných`;
+          case "many":
+            return `${count} postupu, od nejčastěji přidávaných`;
+          default:
+            return `${count} postupů, od nejčastěji přidávaných`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} Leitfaden, am häufigsten hinzugefügte zuerst`;
+          default:
+            return `${count} Leitfäden, am häufigsten hinzugefügte zuerst`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} manual, primero los más agregados`;
+          case "many":
+            return `${count} de manuales, primero los más agregados`;
+          default:
+            return `${count} manuales, primero los más agregados`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} procédure, les plus ajoutées d’abord`;
+          case "many":
+            return `${count} procédures, les plus ajoutées d’abord`;
+          default:
+            return `${count} procédures, les plus ajoutées d’abord`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `ランブック${count}件（追加が多い順）`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `런북 ${count}개, 많이 추가된 순`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} procedura, od najczęściej dodawanych`;
+          case "few":
+            return `${count} procedury, od najczęściej dodawanych`;
+          case "many":
+            return `${count} procedur, od najczęściej dodawanych`;
+          default:
+            return `${count} procedury, od najczęściej dodawanych`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} manual, mais adicionados primeiro`;
+          case "many":
+            return `${count} manuais, mais adicionados primeiro`;
+          default:
+            return `${count} manuais, mais adicionados primeiro`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} руководство, сначала самые добавляемые`;
+          case "few":
+            return `${count} руководства, сначала самые добавляемые`;
+          case "many":
+            return `${count} руководств, сначала самые добавляемые`;
+          default:
+            return `${count} руководства, сначала самые добавляемые`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} quy trình, được thêm nhiều nhất trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 个操作手册，添加最多在前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 個作業手冊，新增最多在前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} ŕûñƀööķ, ɱöšţ áððéð ƒîŕšţ ~~~~~~~~~]`;
+          default:
+            return `[${count} ŕûñƀööķš, ɱöšţ áððéð ƒîŕšţ ~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ runbook, most added first‬`;
+          default:
+            return `${count}‮ runbooks, most added first‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} runbook, most added first`;
+      default:
+        return `${count} runbooks, most added first`;
+    }
+  }
   function communityRunbooksBest(input) {
     const count = formatNumber(input.count);
     switch (currentLanguage()) {
@@ -66456,6 +67540,138 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Shared runbooks‬`;
     }
     return `Shared runbooks`;
+  }
+  function communityRunbooksUpdated(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `أدلة التشغيل: ${count}، المحدّثة مؤخرًا أولًا`;
+          case "one":
+            return `أدلة التشغيل: ${count}، المحدّثة مؤخرًا أولًا`;
+          case "two":
+            return `أدلة التشغيل: ${count}، المحدّثة مؤخرًا أولًا`;
+          case "few":
+            return `أدلة التشغيل: ${count}، المحدّثة مؤخرًا أولًا`;
+          case "many":
+            return `أدلة التشغيل: ${count}، المحدّثة مؤخرًا أولًا`;
+          default:
+            return `أدلة التشغيل: ${count}، المحدّثة مؤخرًا أولًا`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} postup, od naposledy aktualizovaných`;
+          case "few":
+            return `${count} postupy, od naposledy aktualizovaných`;
+          case "many":
+            return `${count} postupu, od naposledy aktualizovaných`;
+          default:
+            return `${count} postupů, od naposledy aktualizovaných`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} Leitfaden, zuletzt aktualisierte zuerst`;
+          default:
+            return `${count} Leitfäden, zuletzt aktualisierte zuerst`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} manual, primero los actualizados recientemente`;
+          case "many":
+            return `${count} de manuales, primero los actualizados recientemente`;
+          default:
+            return `${count} manuales, primero los actualizados recientemente`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} procédure, les dernières mises à jour d’abord`;
+          case "many":
+            return `${count} procédures, les dernières mises à jour d’abord`;
+          default:
+            return `${count} procédures, les dernières mises à jour d’abord`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `ランブック${count}件（更新が新しい順）`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `런북 ${count}개, 최근 업데이트순`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} procedura, od ostatnio zaktualizowanych`;
+          case "few":
+            return `${count} procedury, od ostatnio zaktualizowanych`;
+          case "many":
+            return `${count} procedur, od ostatnio zaktualizowanych`;
+          default:
+            return `${count} procedury, od ostatnio zaktualizowanych`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} manual, atualizados recentemente primeiro`;
+          case "many":
+            return `${count} manuais, atualizados recentemente primeiro`;
+          default:
+            return `${count} manuais, atualizados recentemente primeiro`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} руководство, сначала недавно обновлённые`;
+          case "few":
+            return `${count} руководства, сначала недавно обновлённые`;
+          case "many":
+            return `${count} руководств, сначала недавно обновлённые`;
+          default:
+            return `${count} руководства, сначала недавно обновлённые`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} quy trình, mới cập nhật trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 个操作手册，最近更新在前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 個作業手冊，最近更新在前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} ŕûñƀööķ, ŕéçéñţļý ûþðáţéð ƒîŕšţ ~~~~~~~~~~~]`;
+          default:
+            return `[${count} ŕûñƀööķš, ŕéçéñţļý ûþðáţéð ƒîŕšţ ~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ runbook, recently updated first‬`;
+          default:
+            return `${count}‮ runbooks, recently updated first‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} runbook, recently updated first`;
+      default:
+        return `${count} runbooks, recently updated first`;
+    }
   }
   function communityShareNewVersion() {
     switch (currentLanguage()) {
@@ -67637,6 +68853,76 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Update Infinitary on ‬${computer}‮ to see what people share.‬`;
     }
     return `Update Infinitary on ${computer} to see what people share.`;
+  }
+  function communityUpdatedPanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوحات المحدّثة مؤخرًا`;
+      case "cs":
+        return `Nedávno aktualizované panely`;
+      case "de":
+        return `Kürzlich aktualisierte Panels`;
+      case "es":
+        return `Paneles actualizados recientemente`;
+      case "fr":
+        return `Panneaux mis à jour récemment`;
+      case "ja":
+        return `最近更新されたパネル`;
+      case "ko":
+        return `최근 업데이트된 패널`;
+      case "pl":
+        return `Ostatnio zaktualizowane panele`;
+      case "pt-BR":
+        return `Painéis atualizados recentemente`;
+      case "ru":
+        return `Недавно обновлённые панели`;
+      case "vi":
+        return `Bảng mới cập nhật`;
+      case "zh-Hans":
+        return `最近更新的面板`;
+      case "zh-Hant":
+        return `最近更新的面板`;
+      case "en-XA":
+        return `[Ŕéçéñţļý ûþðáţéð þáñéļš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Recently updated panels‬`;
+    }
+    return `Recently updated panels`;
+  }
+  function communityUpdatedRunbooks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدلة التشغيل المحدّثة مؤخرًا`;
+      case "cs":
+        return `Nedávno aktualizované postupy`;
+      case "de":
+        return `Kürzlich aktualisierte Leitfäden`;
+      case "es":
+        return `Manuales actualizados recientemente`;
+      case "fr":
+        return `Procédures mises à jour récemment`;
+      case "ja":
+        return `最近更新されたランブック`;
+      case "ko":
+        return `최근 업데이트된 런북`;
+      case "pl":
+        return `Ostatnio zaktualizowane procedury`;
+      case "pt-BR":
+        return `Manuais atualizados recentemente`;
+      case "ru":
+        return `Недавно обновлённые руководства`;
+      case "vi":
+        return `Quy trình mới cập nhật`;
+      case "zh-Hans":
+        return `最近更新的操作手册`;
+      case "zh-Hant":
+        return `最近更新的作業手冊`;
+      case "en-XA":
+        return `[Ŕéçéñţļý ûþðáţéð ŕûñƀööķš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Recently updated runbooks‬`;
+    }
+    return `Recently updated runbooks`;
   }
   function communityVersionShared(input) {
     const day = input.day;
@@ -295797,6 +297083,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Wait for saving to finish.`;
   }
+  function settingsSharingAddCount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما دام التشخيص مفعّلًا، تُخبر إضافة عنصر من المجتمع Infinitary Labs بالعنصر الذي أُضيف، لكي يُعرض مجموعه للجميع. لا يُرسل معه أي شيء آخر، ولا يُحسب شيء عندما يكون التشخيص متوقفًا.`;
+      case "cs":
+        return `Když je Diagnostika zapnutá, přidání položky z Komunity sdělí společnosti Infinitary Labs, která položka byla přidána, aby se její celkový počet mohl ukázat všem. Nic dalšího se neodesílá, a když je Diagnostika vypnutá, nic se nepočítá.`;
+      case "de":
+        return `Solange die Diagnose eingeschaltet ist, teilt das Hinzufügen eines Eintrags aus Community Infinitary Labs mit, welcher Eintrag hinzugefügt wurde, damit seine Gesamtzahl allen angezeigt werden kann. Sonst wird nichts mitgesendet, und bei ausgeschalteter Diagnose wird nichts gezählt.`;
+      case "es":
+        return `Mientras Diagnósticos está activado, agregar un elemento de Comunidad le indica a Infinitary Labs qué elemento se agregó, para poder mostrar su total a todos. No se envía nada más, y no se cuenta nada mientras Diagnósticos está desactivado.`;
+      case "fr":
+        return `Tant que Diagnostics est activé, l’ajout d’un élément depuis Communauté indique à Infinitary Labs quel élément a été ajouté, afin d’en afficher le total à tout le monde. Rien d’autre n’est envoyé, et rien n’est compté quand Diagnostics est désactivé.`;
+      case "ja":
+        return `診断がオンの間は、コミュニティから項目を追加すると、どの項目が追加されたかが Infinitary Labs に伝わります。その合計を全員に表示するためです。ほかには何も送信されず、診断がオフの間は何も数えられません。`;
+      case "ko":
+        return `진단이 켜져 있는 동안 커뮤니티에서 항목을 추가하면 어떤 항목이 추가됐는지 Infinitary Labs에 알려요. 그 합계를 모두에게 보여 주기 위해서예요. 그 밖에는 아무것도 보내지 않고, 진단이 꺼져 있으면 아무것도 세지 않아요.`;
+      case "pl":
+        return `Gdy Diagnostyka jest włączona, dodanie elementu ze Społeczności informuje Infinitary Labs, który element dodano, aby można było pokazać wszystkim jego łączną liczbę dodań. Nic więcej nie jest wysyłane, a gdy Diagnostyka jest wyłączona, nic nie jest liczone.`;
+      case "pt-BR":
+        return `Enquanto o Diagnóstico está ativado, adicionar um item da Comunidade informa à Infinitary Labs qual item foi adicionado, para que o total dele possa ser mostrado a todos. Nada mais é enviado, e nada é contado enquanto o Diagnóstico está desativado.`;
+      case "ru":
+        return `Пока «Диагностика» включена, добавление элемента из раздела «Сообщество» сообщает Infinitary Labs, какой элемент добавлен, чтобы его общее число видели все. Больше ничего не передаётся, а при выключенной «Диагностике» ничего не учитывается.`;
+      case "vi":
+        return `Khi Chẩn đoán đang bật, việc thêm một mục từ Cộng đồng cho Infinitary Labs biết mục nào đã được thêm, để hiển thị tổng số của mục đó cho mọi người. Không có gì khác được gửi kèm, và không có gì được tính khi Chẩn đoán đang tắt.`;
+      case "zh-Hans":
+        return `诊断开启时，从社区添加项目会告诉 Infinitary Labs 添加了哪个项目，以便向所有人显示它的总数。不会一并发送其他任何内容；诊断关闭时，什么都不计。`;
+      case "zh-Hant":
+        return `診斷開啟時，從社群新增項目會告訴 Infinitary Labs 新增了哪個項目，以便向所有人顯示它的總數。不會一併傳送其他任何內容；診斷關閉時，什麼都不計。`;
+      case "en-XA":
+        return `[Ŵĥîļé Ðîáĝñöšţîçš îš öñ, áððîñĝ áñ îţéɱ ƒŕöɱ Çöɱɱûñîţý ţéļļš Îñƒîñîţáŕý Ļáƀš ŵĥîçĥ îţéɱ ŵáš áððéð, šö îţš ţöţáļ çáñ ƀé šĥöŵñ ţö éṽéŕýöñé. Ñöţĥîñĝ éļšé ĝöéš ŵîţĥ îţ, áñð ñöţĥîñĝ îš çöûñţéð ŵĥîļé Ðîáĝñöšţîçš îš öƒƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮While Diagnostics is on, adding an item from Community tells Infinitary Labs which item was added, so its total can be shown to everyone. Nothing else goes with it, and nothing is counted while Diagnostics is off.‬`;
+    }
+    return `While Diagnostics is on, adding an item from Community tells Infinitary Labs which item was added, so its total can be shown to everyone. Nothing else goes with it, and nothing is counted while Diagnostics is off.`;
+  }
   function settingsSharingAskBody() {
     switch (currentLanguage()) {
       case "ar":
@@ -367793,6 +369114,7 @@ var PhoneCardCatalog = (function(exports) {
     cardConsentChanges,
     cardConsentChangesDetail,
     cardConsentChangesLine,
+    cardConsentCounted,
     cardConsentFrom,
     cardConsentFullDetails,
     cardConsentGuidanceOnly,
@@ -368674,10 +369996,14 @@ var PhoneCardCatalog = (function(exports) {
     commandWhatsNewShowWords,
     communityAbout,
     communityAdd,
+    communityAddCount,
     communityAddNamed,
     communityAdded,
     communityAddedNoPanels,
     communityAddedNoRunbooks,
+    communityAdds,
+    communityAddsFew,
+    communityAddsMonth,
     communityAllFiles,
     communityAllKinds,
     communityBackTo,
@@ -368714,11 +370040,15 @@ var PhoneCardCatalog = (function(exports) {
     communityMineNoRunbooks,
     communityMineNotShared,
     communityMineShared,
+    communityMineSharedAdds,
+    communityMineSharedFew,
     communityMineSharing,
     communityMineSignedOut,
     communityMineTakenBack,
     communityMineTakingBack,
     communityMoreBy,
+    communityMostAddedPanels,
+    communityMostAddedRunbooks,
     communityNewestPanels,
     communityNewestRunbooks,
     communityNoMatch,
@@ -368728,14 +370058,21 @@ var PhoneCardCatalog = (function(exports) {
     communityNoRunbooks,
     communityNotRead,
     communityNothing,
+    communityOrder,
+    communityOrderAdded,
+    communityOrderBest,
+    communityOrderNewest,
+    communityOrderUpdated,
     communityOtherFiles,
     communityOutOfReach,
     communityOutOfReachNever,
     communityPanelCount,
     communityPanels,
+    communityPanelsAdded,
     communityPanelsBest,
     communityPanelsNewest,
     communityPanelsPlace,
+    communityPanelsUpdated,
     communityPartCount,
     communityPlaceWords,
     communityReading,
@@ -368744,9 +370081,11 @@ var PhoneCardCatalog = (function(exports) {
     communityReportNamed,
     communityRepository,
     communityRunbooks,
+    communityRunbooksAdded,
     communityRunbooksBest,
     communityRunbooksNewest,
     communityRunbooksPlace,
+    communityRunbooksUpdated,
     communityShareNewVersion,
     communityShareNewVersionNamed,
     communityShowAllCount,
@@ -368764,6 +370103,8 @@ var PhoneCardCatalog = (function(exports) {
     communityTryAgain,
     communityUnreadable,
     communityUpdateThere,
+    communityUpdatedPanels,
+    communityUpdatedRunbooks,
     communityVersionShared,
     communityVersions,
     communityWhichKind,
@@ -374747,6 +376088,7 @@ var PhoneCardCatalog = (function(exports) {
     settingsSecretsUnlockToUse,
     settingsSecretsWaitForChange,
     settingsSecretsWaitForSaving,
+    settingsSharingAddCount,
     settingsSharingAskBody,
     settingsSharingAskContribute,
     settingsSharingAskNotNow,
@@ -377328,6 +378670,7 @@ var PhoneCardCatalog = (function(exports) {
     "cardConsentChanges": [],
     "cardConsentChangesDetail": [],
     "cardConsentChangesLine": ["setting"],
+    "cardConsentCounted": [],
     "cardConsentFrom": [],
     "cardConsentFullDetails": [],
     "cardConsentGuidanceOnly": [],
@@ -378209,10 +379552,14 @@ var PhoneCardCatalog = (function(exports) {
     "commandWhatsNewShowWords": [],
     "communityAbout": [],
     "communityAdd": [],
+    "communityAddCount": ["count"],
     "communityAddNamed": ["name"],
     "communityAdded": [],
     "communityAddedNoPanels": [],
     "communityAddedNoRunbooks": [],
+    "communityAdds": [],
+    "communityAddsFew": [],
+    "communityAddsMonth": ["month", "total"],
     "communityAllFiles": [],
     "communityAllKinds": [],
     "communityBackTo": ["tab"],
@@ -378249,11 +379596,15 @@ var PhoneCardCatalog = (function(exports) {
     "communityMineNoRunbooks": [],
     "communityMineNotShared": [],
     "communityMineShared": ["version"],
+    "communityMineSharedAdds": ["count", "version"],
+    "communityMineSharedFew": ["version"],
     "communityMineSharing": [],
     "communityMineSignedOut": [],
     "communityMineTakenBack": [],
     "communityMineTakingBack": [],
     "communityMoreBy": ["author"],
+    "communityMostAddedPanels": [],
+    "communityMostAddedRunbooks": [],
     "communityNewestPanels": [],
     "communityNewestRunbooks": [],
     "communityNoMatch": ["words"],
@@ -378263,14 +379614,21 @@ var PhoneCardCatalog = (function(exports) {
     "communityNoRunbooks": [],
     "communityNotRead": [],
     "communityNothing": [],
+    "communityOrder": [],
+    "communityOrderAdded": [],
+    "communityOrderBest": [],
+    "communityOrderNewest": [],
+    "communityOrderUpdated": [],
     "communityOtherFiles": ["files"],
     "communityOutOfReach": ["ago"],
     "communityOutOfReachNever": [],
     "communityPanelCount": ["count"],
     "communityPanels": [],
+    "communityPanelsAdded": ["count"],
     "communityPanelsBest": ["count"],
     "communityPanelsNewest": ["count"],
     "communityPanelsPlace": [],
+    "communityPanelsUpdated": ["count"],
     "communityPartCount": ["count"],
     "communityPlaceWords": [],
     "communityReading": [],
@@ -378279,9 +379637,11 @@ var PhoneCardCatalog = (function(exports) {
     "communityReportNamed": ["name"],
     "communityRepository": [],
     "communityRunbooks": [],
+    "communityRunbooksAdded": ["count"],
     "communityRunbooksBest": ["count"],
     "communityRunbooksNewest": ["count"],
     "communityRunbooksPlace": [],
+    "communityRunbooksUpdated": ["count"],
     "communityShareNewVersion": [],
     "communityShareNewVersionNamed": ["name"],
     "communityShowAllCount": ["count"],
@@ -378299,6 +379659,8 @@ var PhoneCardCatalog = (function(exports) {
     "communityTryAgain": [],
     "communityUnreadable": [],
     "communityUpdateThere": ["computer"],
+    "communityUpdatedPanels": [],
+    "communityUpdatedRunbooks": [],
     "communityVersionShared": ["day", "version"],
     "communityVersions": ["count"],
     "communityWhichKind": [],
@@ -384282,6 +385644,7 @@ var PhoneCardCatalog = (function(exports) {
     "settingsSecretsUnlockToUse": [],
     "settingsSecretsWaitForChange": [],
     "settingsSecretsWaitForSaving": [],
+    "settingsSharingAddCount": [],
     "settingsSharingAskBody": [],
     "settingsSharingAskContribute": [],
     "settingsSharingAskNotNow": [],
@@ -386868,6 +388231,7 @@ var PhoneCardCatalog = (function(exports) {
     cardConsentChanges,
     cardConsentChangesDetail,
     cardConsentChangesLine,
+    cardConsentCounted,
     cardConsentFrom,
     cardConsentFullDetails,
     cardConsentGuidanceOnly,
@@ -387749,10 +389113,14 @@ var PhoneCardCatalog = (function(exports) {
     commandWhatsNewShowWords,
     communityAbout,
     communityAdd,
+    communityAddCount,
     communityAddNamed,
     communityAdded,
     communityAddedNoPanels,
     communityAddedNoRunbooks,
+    communityAdds,
+    communityAddsFew,
+    communityAddsMonth,
     communityAllFiles,
     communityAllKinds,
     communityBackTo,
@@ -387789,11 +389157,15 @@ var PhoneCardCatalog = (function(exports) {
     communityMineNoRunbooks,
     communityMineNotShared,
     communityMineShared,
+    communityMineSharedAdds,
+    communityMineSharedFew,
     communityMineSharing,
     communityMineSignedOut,
     communityMineTakenBack,
     communityMineTakingBack,
     communityMoreBy,
+    communityMostAddedPanels,
+    communityMostAddedRunbooks,
     communityNewestPanels,
     communityNewestRunbooks,
     communityNoMatch,
@@ -387803,14 +389175,21 @@ var PhoneCardCatalog = (function(exports) {
     communityNoRunbooks,
     communityNotRead,
     communityNothing,
+    communityOrder,
+    communityOrderAdded,
+    communityOrderBest,
+    communityOrderNewest,
+    communityOrderUpdated,
     communityOtherFiles,
     communityOutOfReach,
     communityOutOfReachNever,
     communityPanelCount,
     communityPanels,
+    communityPanelsAdded,
     communityPanelsBest,
     communityPanelsNewest,
     communityPanelsPlace,
+    communityPanelsUpdated,
     communityPartCount,
     communityPlaceWords,
     communityReading,
@@ -387819,9 +389198,11 @@ var PhoneCardCatalog = (function(exports) {
     communityReportNamed,
     communityRepository,
     communityRunbooks,
+    communityRunbooksAdded,
     communityRunbooksBest,
     communityRunbooksNewest,
     communityRunbooksPlace,
+    communityRunbooksUpdated,
     communityShareNewVersion,
     communityShareNewVersionNamed,
     communityShowAllCount,
@@ -387839,6 +389220,8 @@ var PhoneCardCatalog = (function(exports) {
     communityTryAgain,
     communityUnreadable,
     communityUpdateThere,
+    communityUpdatedPanels,
+    communityUpdatedRunbooks,
     communityVersionShared,
     communityVersions,
     communityWhichKind,
@@ -393822,6 +395205,7 @@ var PhoneCardCatalog = (function(exports) {
     settingsSecretsUnlockToUse,
     settingsSecretsWaitForChange,
     settingsSecretsWaitForSaving,
+    settingsSharingAddCount,
     settingsSharingAskBody,
     settingsSharingAskContribute,
     settingsSharingAskNotNow,

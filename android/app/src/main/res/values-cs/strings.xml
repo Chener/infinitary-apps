@@ -1164,6 +1164,7 @@
     <string name="cardConsentChanges">Mění</string>
     <string name="cardConsentChangesDetail">Tato nastavení, každé jen po vašem kliknutí nebo stisku klávesy v panelu. Nikdy nic nemaže.</string>
     <string name="cardConsentChangesLine">Po kliknutí může změnit nastavení: %1$s</string>
+    <string name="cardConsentCounted">Přidání se jednou započítá do celkového počtu této položky, aniž by bylo řečeno, kdo jste.</string>
     <string name="cardConsentFrom">Od</string>
     <string name="cardConsentFullDetails">Všechny podrobnosti</string>
     <string name="cardConsentGuidanceOnly">Dodává návody, části HTML a obrázky a nic nespouští.</string>
@@ -2235,10 +2236,19 @@
     <string name="commandWhatsNewShowWords">vydání, poznámky, změny, verze</string>
     <string name="communityAbout">O položce</string>
     <string name="communityAdd">Přidat</string>
+    <plurals name="communityAddCount">
+        <item quantity="one">Přidáno %1$s×</item>
+        <item quantity="few">Přidáno %1$s×</item>
+        <item quantity="many">Přidáno %1$s×</item>
+        <item quantity="other">Přidáno %1$s×</item>
+    </plurals>
     <string name="communityAddNamed">Přidat %1$s</string>
     <string name="communityAdded">Přidáno</string>
     <string name="communityAddedNoPanels">Zatím jste nepřidali žádné panely.</string>
     <string name="communityAddedNoRunbooks">Zatím jste nepřidali žádné postupy.</string>
+    <string name="communityAdds">Přidáno</string>
+    <string name="communityAddsFew">Přidáno méně než 10×</string>
+    <string name="communityAddsMonth">%2$s×, z toho %1$s× za posledních 30 dní</string>
     <string name="communityAllFiles">Všechny soubory</string>
     <string name="communityAllKinds">Vše</string>
     <string name="communityBackTo">Zpět na %1$s</string>
@@ -2280,11 +2290,20 @@
     <string name="communityMineNoRunbooks">Zatím jste nevytvořili žádné postupy. Požádejte prvního důstojníka, ať nějaký vytvoří.</string>
     <string name="communityMineNotShared">Nesdíleno.</string>
     <string name="communityMineShared">Sdíleno jako verze %1$s.</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="one">Sdíleno jako verze %2$s, přidáno %1$s×.</item>
+        <item quantity="few">Sdíleno jako verze %2$s, přidáno %1$s×.</item>
+        <item quantity="many">Sdíleno jako verze %2$s, přidáno %1$s×.</item>
+        <item quantity="other">Sdíleno jako verze %2$s, přidáno %1$s×.</item>
+    </plurals>
+    <string name="communityMineSharedFew">Sdíleno jako verze %1$s, přidáno méně než 10×.</string>
     <string name="communityMineSharing">Sdílí se. Než se cokoli zveřejní, zeptá se vás karta.</string>
     <string name="communityMineSignedOut">Přihlaste se v Nastavení ke GitHubu, abyste viděli, zda se položka sdílí.</string>
     <string name="communityMineTakenBack">Stáhli jste to. Kdo si to přidal, má svou kopii dál.</string>
     <string name="communityMineTakingBack">Stahuje se. Než se cokoli změní, zeptá se vás karta.</string>
     <string name="communityMoreBy">Další od %1$s</string>
+    <string name="communityMostAddedPanels">Nejčastěji přidávané panely</string>
+    <string name="communityMostAddedRunbooks">Nejčastěji přidávané postupy</string>
     <string name="communityNewestPanels">Nejnovější panely</string>
     <string name="communityNewestRunbooks">Nejnovější postupy</string>
     <string name="communityNoMatch">Nic sdíleného neodpovídá hledání „%1$s“.</string>
@@ -2294,6 +2313,11 @@
     <string name="communityNoRunbooks">Zatím nejsou sdíleny žádné postupy.</string>
     <string name="communityNotRead">Zatím nenačteno.</string>
     <string name="communityNothing">Nic</string>
+    <string name="communityOrder">Pořadí</string>
+    <string name="communityOrderAdded">Nejčastěji přidávané</string>
+    <string name="communityOrderBest">Nejlepší shoda</string>
+    <string name="communityOrderNewest">Nejnovější</string>
+    <string name="communityOrderUpdated">Nedávno aktualizované</string>
     <string name="communityOtherFiles">Nezobrazeno jako text: %1$s.</string>
     <string name="communityOutOfReach">Seznam není dostupný. Naposledy načteno: %1$s.</string>
     <string name="communityOutOfReachNever">Seznam není dostupný. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
@@ -2304,6 +2328,12 @@
         <item quantity="other">%1$s panelů</item>
     </plurals>
     <string name="communityPanels">Panely</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="one">%1$s panel, od nejčastěji přidávaných</item>
+        <item quantity="few">%1$s panely, od nejčastěji přidávaných</item>
+        <item quantity="many">%1$s panelu, od nejčastěji přidávaných</item>
+        <item quantity="other">%1$s panelů, od nejčastěji přidávaných</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s panel, od nejlepší shody</item>
         <item quantity="few">%1$s panely, od nejlepší shody</item>
@@ -2317,6 +2347,12 @@
         <item quantity="other">%1$s panelů, od nejnovějších</item>
     </plurals>
     <string name="communityPanelsPlace">Sdílené panely</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="one">%1$s panel, od naposledy aktualizovaných</item>
+        <item quantity="few">%1$s panely, od naposledy aktualizovaných</item>
+        <item quantity="many">%1$s panelu, od naposledy aktualizovaných</item>
+        <item quantity="other">%1$s panelů, od naposledy aktualizovaných</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="one">%1$s část karty</item>
         <item quantity="few">%1$s části karet</item>
@@ -2330,6 +2366,12 @@
     <string name="communityReportNamed">Nahlásit %1$s</string>
     <string name="communityRepository">Repozitář</string>
     <string name="communityRunbooks">Postupy</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="one">%1$s postup, od nejčastěji přidávaných</item>
+        <item quantity="few">%1$s postupy, od nejčastěji přidávaných</item>
+        <item quantity="many">%1$s postupu, od nejčastěji přidávaných</item>
+        <item quantity="other">%1$s postupů, od nejčastěji přidávaných</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="one">%1$s postup, od nejlepší shody</item>
         <item quantity="few">%1$s postupy, od nejlepší shody</item>
@@ -2343,6 +2385,12 @@
         <item quantity="other">%1$s postupů, od nejnovějších</item>
     </plurals>
     <string name="communityRunbooksPlace">Sdílené postupy</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="one">%1$s postup, od naposledy aktualizovaných</item>
+        <item quantity="few">%1$s postupy, od naposledy aktualizovaných</item>
+        <item quantity="many">%1$s postupu, od naposledy aktualizovaných</item>
+        <item quantity="other">%1$s postupů, od naposledy aktualizovaných</item>
+    </plurals>
     <string name="communityShareNewVersion">Sdílet novou verzi</string>
     <string name="communityShareNewVersionNamed">Sdílet novou verzi: %1$s</string>
     <plurals name="communityShowAllCount">
@@ -2390,6 +2438,8 @@
     <string name="communityTryAgain">Zkusit znovu</string>
     <string name="communityUnreadable">Tato verze Infinitary neumí načíst nejnovější seznam. Aktualizujte Infinitary, abyste ho viděli.</string>
     <string name="communityUpdateThere">Aktualizujte Infinitary na počítači %1$s, abyste viděli, co lidé sdílejí.</string>
+    <string name="communityUpdatedPanels">Nedávno aktualizované panely</string>
+    <string name="communityUpdatedRunbooks">Nedávno aktualizované postupy</string>
     <string name="communityVersionShared">%2$s, sdíleno %1$s</string>
     <plurals name="communityVersions">
         <item quantity="one">Verze</item>
@@ -10675,6 +10725,7 @@
     <string name="settingsSecretsUnlockToUse">Chcete-li používat své tajné údaje, odemkněte nebo zkontrolujte úložiště. Žádosti o schválení dál čekají.</string>
     <string name="settingsSecretsWaitForChange">Počkejte, až se dokončí probíhající změna.</string>
     <string name="settingsSecretsWaitForSaving">Počkejte na dokončení ukládání.</string>
+    <string name="settingsSharingAddCount">Když je Diagnostika zapnutá, přidání položky z Komunity sdělí společnosti Infinitary Labs, která položka byla přidána, aby se její celkový počet mohl ukázat všem. Nic dalšího se neodesílá, a když je Diagnostika vypnutá, nic se nepočítá.</string>
     <string name="settingsSharingAskBody">Místní model se učil na záznamech rozhodnutí, které se lidé rozhodli sdílet. Váš první důstojník může posílat začerněné záznamy svých vlastních rozhodnutí a před odesláním čehokoli vám je ukáže celé. Model funguje stejně v obou případech a aplikace se ptá jen tentokrát.</string>
     <string name="settingsSharingAskContribute">Přispět</string>
     <string name="settingsSharingAskNotNow">Teď ne</string>

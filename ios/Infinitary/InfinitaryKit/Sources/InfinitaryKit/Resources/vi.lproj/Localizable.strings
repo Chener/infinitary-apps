@@ -873,6 +873,7 @@
 "cardConsentChanges" = "Thay đổi";
 "cardConsentChangesDetail" = "Các cài đặt này, chỉ khi bạn nhấn chuột hoặc nhấn phím trong bảng. Bảng không bao giờ xóa bất cứ thứ gì.";
 "cardConsentChangesLine" = "Có thể thay đổi một cài đặt khi bạn nhấn: %1$@";
+"cardConsentCounted" = "Việc thêm được tính một lần vào tổng số của mục này, không cho biết bạn là ai.";
 "cardConsentFrom" = "Từ";
 "cardConsentFullDetails" = "Chi tiết đầy đủ";
 "cardConsentGuidanceOnly" = "Mục này chỉ cung cấp hướng dẫn, thành phần HTML và ảnh, không chạy mã nào.";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "Đã thêm";
 "communityAddedNoPanels" = "Bạn chưa thêm bảng nào.";
 "communityAddedNoRunbooks" = "Bạn chưa thêm quy trình nào.";
+"communityAdds" = "Lượt thêm";
+"communityAddsFew" = "Dưới 10 lượt thêm";
+"communityAddsMonth" = "%2$@, trong đó %1$@ trong 30 ngày qua";
 "communityAllFiles" = "Tất cả tệp";
 "communityAllKinds" = "Tất cả";
 "communityBackTo" = "Quay lại %1$@";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "Bạn chưa tạo quy trình nào. Hãy nhờ thuyền phó tạo một quy trình.";
 "communityMineNotShared" = "Chưa chia sẻ.";
 "communityMineShared" = "Đã chia sẻ phiên bản %1$@.";
+"communityMineSharedFew" = "Đã chia sẻ phiên bản %1$@, dưới 10 lượt thêm.";
 "communityMineSharing" = "Đang chia sẻ. Một thẻ sẽ hỏi bạn trước khi có gì được công khai.";
 "communityMineSignedOut" = "Đăng nhập GitHub trong Cài đặt để xem mục này đã được chia sẻ chưa.";
 "communityMineTakenBack" = "Bạn đã rút lại. Những người đã thêm vẫn giữ bản của họ.";
 "communityMineTakingBack" = "Đang rút lại. Một thẻ sẽ hỏi bạn trước khi có gì thay đổi.";
 "communityMoreBy" = "Mục khác của %1$@";
+"communityMostAddedPanels" = "Bảng được thêm nhiều nhất";
+"communityMostAddedRunbooks" = "Quy trình được thêm nhiều nhất";
 "communityNewestPanels" = "Bảng mới nhất";
 "communityNewestRunbooks" = "Quy trình mới nhất";
 "communityNoMatch" = "Không có mục nào được chia sẻ khớp với \"%1$@\".";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "Chưa có quy trình nào được chia sẻ.";
 "communityNotRead" = "Chưa đọc.";
 "communityNothing" = "Không có gì";
+"communityOrder" = "Thứ tự";
+"communityOrderAdded" = "Được thêm nhiều nhất";
+"communityOrderBest" = "Khớp nhất";
+"communityOrderNewest" = "Mới nhất";
+"communityOrderUpdated" = "Mới cập nhật";
 "communityOtherFiles" = "Không hiển thị dạng văn bản: %1$@.";
 "communityOutOfReach" = "Không truy cập được danh sách. Lần đọc gần nhất: %1$@.";
 "communityOutOfReachNever" = "Không truy cập được danh sách. Hãy kiểm tra kết nối internet rồi thử lại.";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "Thử lại";
 "communityUnreadable" = "Phiên bản Infinitary này không đọc được danh sách mới nhất. Hãy cập nhật Infinitary để xem.";
 "communityUpdateThere" = "Cập nhật Infinitary trên %1$@ để xem những gì mọi người chia sẻ.";
+"communityUpdatedPanels" = "Bảng mới cập nhật";
+"communityUpdatedRunbooks" = "Quy trình mới cập nhật";
 "communityVersionShared" = "%2$@, chia sẻ ngày %1$@";
 "communityWhichKind" = "Loại";
 "communityWhyGone" = "Mục này không còn được chia sẻ.";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "Mở khóa hoặc kiểm tra kho lưu trữ để dùng các bí mật của bạn. Các yêu cầu duyệt vẫn tiếp tục chờ.";
 "settingsSecretsWaitForChange" = "Chờ thay đổi hiện tại hoàn tất.";
 "settingsSecretsWaitForSaving" = "Chờ quá trình lưu hoàn tất.";
+"settingsSharingAddCount" = "Khi Chẩn đoán đang bật, việc thêm một mục từ Cộng đồng cho Infinitary Labs biết mục nào đã được thêm, để hiển thị tổng số của mục đó cho mọi người. Không có gì khác được gửi kèm, và không có gì được tính khi Chẩn đoán đang tắt.";
 "settingsSharingAskBody" = "Mô hình cục bộ được huấn luyện từ các bản ghi quyết định mà người dùng chọn chia sẻ. Thuyền phó của bạn có thể gửi các bản ghi đã ẩn thông tin riêng của chính nó, hiển thị đầy đủ trước khi có gì rời khỏi máy. Mô hình hoạt động như nhau dù bạn chọn cách nào, và đây là lần duy nhất ứng dụng hỏi.";
 "settingsSharingAskContribute" = "Đóng góp";
 "settingsSharingAskNotNow" = "Để sau";

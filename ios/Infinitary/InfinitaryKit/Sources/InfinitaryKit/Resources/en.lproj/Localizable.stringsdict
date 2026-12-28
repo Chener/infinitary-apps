@@ -1379,6 +1379,22 @@
       <string>settings · %1$ld values</string>
     </dict>
   </dict>
+  <key>communityAddCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld add</string>
+      <key>other</key>
+      <string>%1$ld adds</string>
+    </dict>
+  </dict>
   <key>communityFileCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1395,6 +1411,22 @@
       <string>%1$ld files</string>
     </dict>
   </dict>
+  <key>communityMineSharedAdds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Shared as version %2$@, added %1$ld time.</string>
+      <key>other</key>
+      <string>Shared as version %2$@, added %1$ld times.</string>
+    </dict>
+  </dict>
   <key>communityPanelCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1409,6 +1441,22 @@
       <string>%1$ld panel</string>
       <key>other</key>
       <string>%1$ld panels</string>
+    </dict>
+  </dict>
+  <key>communityPanelsAdded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld panel, most added first</string>
+      <key>other</key>
+      <string>%1$ld panels, most added first</string>
     </dict>
   </dict>
   <key>communityPanelsBest</key>
@@ -1443,6 +1491,22 @@
       <string>%1$ld panels, newest first</string>
     </dict>
   </dict>
+  <key>communityPanelsUpdated</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld panel, recently updated first</string>
+      <key>other</key>
+      <string>%1$ld panels, recently updated first</string>
+    </dict>
+  </dict>
   <key>communityPartCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1457,6 +1521,22 @@
       <string>%1$ld card part</string>
       <key>other</key>
       <string>%1$ld card parts</string>
+    </dict>
+  </dict>
+  <key>communityRunbooksAdded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld runbook, most added first</string>
+      <key>other</key>
+      <string>%1$ld runbooks, most added first</string>
     </dict>
   </dict>
   <key>communityRunbooksBest</key>
@@ -1489,6 +1569,22 @@
       <string>%1$ld runbook, newest first</string>
       <key>other</key>
       <string>%1$ld runbooks, newest first</string>
+    </dict>
+  </dict>
+  <key>communityRunbooksUpdated</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld runbook, recently updated first</string>
+      <key>other</key>
+      <string>%1$ld runbooks, recently updated first</string>
     </dict>
   </dict>
   <key>communityShowAllCount</key>

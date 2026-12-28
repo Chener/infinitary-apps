@@ -873,6 +873,7 @@
 "cardConsentChanges" = "Changes";
 "cardConsentChangesDetail" = "These settings, each only when you click or press a key in the panel. It never deletes anything.";
 "cardConsentChangesLine" = "Can change a setting when you click: %1$@";
+"cardConsentCounted" = "Adding counts once toward this item's total, without saying who you are.";
 "cardConsentFrom" = "From";
 "cardConsentFullDetails" = "Full details";
 "cardConsentGuidanceOnly" = "It supplies guidance, HTML parts and pictures, and runs nothing.";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "Added";
 "communityAddedNoPanels" = "You added no panels yet.";
 "communityAddedNoRunbooks" = "You added no runbooks yet.";
+"communityAdds" = "Adds";
+"communityAddsFew" = "Fewer than 10 adds";
+"communityAddsMonth" = "%2$@, %1$@ of them in the last 30 days";
 "communityAllFiles" = "All files";
 "communityAllKinds" = "All";
 "communityBackTo" = "Back to %1$@";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "You made no runbooks yet. Ask the first mate to make one.";
 "communityMineNotShared" = "Not shared.";
 "communityMineShared" = "Shared as version %1$@.";
+"communityMineSharedFew" = "Shared as version %1$@, added fewer than 10 times.";
 "communityMineSharing" = "Being shared. A card asks you before anything is public.";
 "communityMineSignedOut" = "Sign in to GitHub in Settings to see whether it is shared.";
 "communityMineTakenBack" = "You took it back. People who added it keep their copy.";
 "communityMineTakingBack" = "Being taken back. A card asks you before anything changes.";
 "communityMoreBy" = "More by %1$@";
+"communityMostAddedPanels" = "Most added panels";
+"communityMostAddedRunbooks" = "Most added runbooks";
 "communityNewestPanels" = "Newest panels";
 "communityNewestRunbooks" = "Newest runbooks";
 "communityNoMatch" = "Nothing shared matches “%1$@”.";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "No runbooks are shared yet.";
 "communityNotRead" = "Not read yet.";
 "communityNothing" = "Nothing";
+"communityOrder" = "Order";
+"communityOrderAdded" = "Most added";
+"communityOrderBest" = "Best match";
+"communityOrderNewest" = "Newest";
+"communityOrderUpdated" = "Recently updated";
 "communityOtherFiles" = "Not shown as text: %1$@.";
 "communityOutOfReach" = "Could not reach the list. Last read: %1$@.";
 "communityOutOfReachNever" = "Could not reach the list. Check the internet connection, then try again.";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "Try again";
 "communityUnreadable" = "This version of Infinitary cannot read the newest list. Update Infinitary to see it.";
 "communityUpdateThere" = "Update Infinitary on %1$@ to see what people share.";
+"communityUpdatedPanels" = "Recently updated panels";
+"communityUpdatedRunbooks" = "Recently updated runbooks";
 "communityVersionShared" = "%2$@, shared %1$@";
 "communityWhichKind" = "Which kind";
 "communityWhyGone" = "It is no longer shared.";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "Unlock or check storage to use your secrets. Approval requests keep waiting.";
 "settingsSecretsWaitForChange" = "Wait for the current change to finish.";
 "settingsSecretsWaitForSaving" = "Wait for saving to finish.";
+"settingsSharingAddCount" = "While Diagnostics is on, adding an item from Community tells Infinitary Labs which item was added, so its total can be shown to everyone. Nothing else goes with it, and nothing is counted while Diagnostics is off.";
 "settingsSharingAskBody" = "The local model was trained on decision records people chose to share. Your first mate can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.";
 "settingsSharingAskContribute" = "Contribute";
 "settingsSharingAskNotNow" = "Not now";

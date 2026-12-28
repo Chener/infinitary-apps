@@ -1207,6 +1207,20 @@
       <string>设置 · %1$ld 个值</string>
     </dict>
   </dict>
+  <key>communityAddCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>添加 %1$ld 次</string>
+    </dict>
+  </dict>
   <key>communityFileCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1221,6 +1235,20 @@
       <string>%1$ld 个文件</string>
     </dict>
   </dict>
+  <key>communityMineSharedAdds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>已分享，版本 %2$@，添加 %1$ld 次。</string>
+    </dict>
+  </dict>
   <key>communityPanelCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1233,6 +1261,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 个面板</string>
+    </dict>
+  </dict>
+  <key>communityPanelsAdded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 个面板，添加最多在前</string>
     </dict>
   </dict>
   <key>communityPanelsBest</key>
@@ -1263,6 +1305,20 @@
       <string>%1$ld 个面板，最新在前</string>
     </dict>
   </dict>
+  <key>communityPanelsUpdated</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 个面板，最近更新在前</string>
+    </dict>
+  </dict>
   <key>communityPartCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1275,6 +1331,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 个卡片部件</string>
+    </dict>
+  </dict>
+  <key>communityRunbooksAdded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 个操作手册，添加最多在前</string>
     </dict>
   </dict>
   <key>communityRunbooksBest</key>
@@ -1303,6 +1373,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 个操作手册，最新在前</string>
+    </dict>
+  </dict>
+  <key>communityRunbooksUpdated</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 个操作手册，最近更新在前</string>
     </dict>
   </dict>
   <key>communityShowAllCount</key>

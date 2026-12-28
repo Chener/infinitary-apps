@@ -873,6 +873,7 @@
 "cardConsentChanges" = "Cambia";
 "cardConsentChangesDetail" = "Estos ajustes, cada uno solo cuando haces clic o pulsas una tecla en el panel. Nunca borra nada.";
 "cardConsentChangesLine" = "Puede cambiar un ajuste cuando haces clic: %1$@";
+"cardConsentCounted" = "Al agregarlo, suma una vez al total de este elemento, sin decir quién eres.";
 "cardConsentFrom" = "De";
 "cardConsentFullDetails" = "Todos los detalles";
 "cardConsentGuidanceOnly" = "Aporta guías, partes HTML e imágenes, y no ejecuta nada.";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "Agregado";
 "communityAddedNoPanels" = "Aún no has agregado paneles.";
 "communityAddedNoRunbooks" = "Aún no has agregado manuales.";
+"communityAdds" = "Agregado";
+"communityAddsFew" = "Agregado menos de 10 veces";
+"communityAddsMonth" = "%2$@ veces, %1$@ de ellas en los últimos 30 días";
 "communityAllFiles" = "Todos los archivos";
 "communityAllKinds" = "Todo";
 "communityBackTo" = "Volver a %1$@";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "Aún no has creado manuales. Pídele uno al primer oficial.";
 "communityMineNotShared" = "Sin compartir.";
 "communityMineShared" = "Compartido como versión %1$@.";
+"communityMineSharedFew" = "Compartido como versión %1$@, agregado menos de 10 veces.";
 "communityMineSharing" = "Compartiéndose. Una tarjeta te pregunta antes de que algo sea público.";
 "communityMineSignedOut" = "Inicia sesión en GitHub en Ajustes para ver si está compartido.";
 "communityMineTakenBack" = "Lo retiraste. Quienes lo agregaron conservan su copia.";
 "communityMineTakingBack" = "Retirándose. Una tarjeta te pregunta antes de que algo cambie.";
 "communityMoreBy" = "Más de %1$@";
+"communityMostAddedPanels" = "Paneles más agregados";
+"communityMostAddedRunbooks" = "Manuales más agregados";
 "communityNewestPanels" = "Paneles más recientes";
 "communityNewestRunbooks" = "Manuales más recientes";
 "communityNoMatch" = "Nada de lo compartido coincide con «%1$@».";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "Aún no hay manuales compartidos.";
 "communityNotRead" = "Aún no se ha leído.";
 "communityNothing" = "Nada";
+"communityOrder" = "Orden";
+"communityOrderAdded" = "Más agregados";
+"communityOrderBest" = "Mejores coincidencias";
+"communityOrderNewest" = "Más recientes";
+"communityOrderUpdated" = "Actualizados recientemente";
 "communityOtherFiles" = "No se muestran como texto: %1$@.";
 "communityOutOfReach" = "No se pudo acceder a la lista. Última lectura: %1$@.";
 "communityOutOfReachNever" = "No se pudo acceder a la lista. Revisa la conexión a internet e inténtalo de nuevo.";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "Volver a intentar";
 "communityUnreadable" = "Esta versión de Infinitary no puede leer la lista más reciente. Actualiza Infinitary para verla.";
 "communityUpdateThere" = "Actualiza Infinitary en %1$@ para ver lo que comparte la gente.";
+"communityUpdatedPanels" = "Paneles actualizados recientemente";
+"communityUpdatedRunbooks" = "Manuales actualizados recientemente";
 "communityVersionShared" = "%2$@, compartida el %1$@";
 "communityWhichKind" = "Tipo";
 "communityWhyGone" = "Ya no se comparte.";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "Desbloquea o revisa el almacenamiento para usar tus secretos. Las solicitudes de aprobación siguen esperando.";
 "settingsSecretsWaitForChange" = "Espera a que termine el cambio actual.";
 "settingsSecretsWaitForSaving" = "Espera a que termine de guardarse.";
+"settingsSharingAddCount" = "Mientras Diagnósticos está activado, agregar un elemento de Comunidad le indica a Infinitary Labs qué elemento se agregó, para poder mostrar su total a todos. No se envía nada más, y no se cuenta nada mientras Diagnósticos está desactivado.";
 "settingsSharingAskBody" = "El modelo local se entrenó con registros de decisiones que otras personas decidieron compartir. Tu primer oficial puede enviar registros anonimizados de las suyas, que se muestran completos antes de que salga nada. El modelo funciona igual en ambos casos, y esta es la única vez que la app lo pregunta.";
 "settingsSharingAskContribute" = "Contribuir";
 "settingsSharingAskNotNow" = "Ahora no";

@@ -1260,6 +1260,7 @@
     <string name="cardConsentChanges">يغيّر</string>
     <string name="cardConsentChangesDetail">هذه الإعدادات، كلٌّ منها فقط عند نقرك أو ضغطك مفتاحًا داخل اللوحة. لا يحذف أي شيء أبدًا.</string>
     <string name="cardConsentChangesLine">يمكنه تغيير إعداد عند نقرك: %1$s</string>
+    <string name="cardConsentCounted">تُحسب الإضافة مرة واحدة ضمن مجموع هذا العنصر، من دون ذكر من أنت.</string>
     <string name="cardConsentFrom">من</string>
     <string name="cardConsentFullDetails">كل التفاصيل</string>
     <string name="cardConsentGuidanceOnly">يقدّم إرشادات وأجزاء HTML وصورًا، ولا يشغّل شيئًا.</string>
@@ -2407,10 +2408,21 @@
     <string name="commandWhatsNewShowWords">إصدار, ملاحظات, تغييرات, نسخة</string>
     <string name="communityAbout">حول</string>
     <string name="communityAdd">إضافة</string>
+    <plurals name="communityAddCount">
+        <item quantity="zero">الإضافات: %1$s</item>
+        <item quantity="one">الإضافات: %1$s</item>
+        <item quantity="two">الإضافات: %1$s</item>
+        <item quantity="few">الإضافات: %1$s</item>
+        <item quantity="many">الإضافات: %1$s</item>
+        <item quantity="other">الإضافات: %1$s</item>
+    </plurals>
     <string name="communityAddNamed">إضافة %1$s</string>
     <string name="communityAdded">مضاف</string>
     <string name="communityAddedNoPanels">لم تُضف أي لوحات بعد.</string>
     <string name="communityAddedNoRunbooks">لم تُضف أي أدلة تشغيل بعد.</string>
+    <string name="communityAdds">الإضافات</string>
+    <string name="communityAddsFew">أقل من 10 إضافات</string>
+    <string name="communityAddsMonth">%2$s، منها %1$s في آخر 30 يومًا</string>
     <string name="communityAllFiles">كل الملفات</string>
     <string name="communityAllKinds">الكل</string>
     <string name="communityBackTo">العودة إلى %1$s</string>
@@ -2454,11 +2466,22 @@
     <string name="communityMineNoRunbooks">لم تصنع أي أدلة تشغيل بعد. اطلب من نائب القبطان أن يصنع واحدًا.</string>
     <string name="communityMineNotShared">غير مُشارَك.</string>
     <string name="communityMineShared">مُشارَك بالنسخة %1$s.</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="zero">مُشارَك بالنسخة %2$s. الإضافات: %1$s.</item>
+        <item quantity="one">مُشارَك بالنسخة %2$s. الإضافات: %1$s.</item>
+        <item quantity="two">مُشارَك بالنسخة %2$s. الإضافات: %1$s.</item>
+        <item quantity="few">مُشارَك بالنسخة %2$s. الإضافات: %1$s.</item>
+        <item quantity="many">مُشارَك بالنسخة %2$s. الإضافات: %1$s.</item>
+        <item quantity="other">مُشارَك بالنسخة %2$s. الإضافات: %1$s.</item>
+    </plurals>
+    <string name="communityMineSharedFew">مُشارَك بالنسخة %1$s، وأُضيف أقل من 10 مرات.</string>
     <string name="communityMineSharing">تجري مشاركته. ستسألك بطاقة قبل نشر أي شيء.</string>
     <string name="communityMineSignedOut">سجّل الدخول إلى GitHub من الإعدادات لمعرفة ما إذا كان مُشارَكًا.</string>
     <string name="communityMineTakenBack">لقد سحبته. يحتفظ من أضافه بنسخته.</string>
     <string name="communityMineTakingBack">يجري سحبه. ستسألك بطاقة قبل تغيير أي شيء.</string>
     <string name="communityMoreBy">المزيد من %1$s</string>
+    <string name="communityMostAddedPanels">اللوحات الأكثر إضافة</string>
+    <string name="communityMostAddedRunbooks">أدلة التشغيل الأكثر إضافة</string>
     <string name="communityNewestPanels">أحدث اللوحات</string>
     <string name="communityNewestRunbooks">أحدث أدلة التشغيل</string>
     <string name="communityNoMatch">لا شيء مما يشاركه الآخرون يطابق «%1$s».</string>
@@ -2468,6 +2491,11 @@
     <string name="communityNoRunbooks">لم تُشارَك أي أدلة تشغيل بعد.</string>
     <string name="communityNotRead">لم تُقرأ بعد.</string>
     <string name="communityNothing">لا شيء</string>
+    <string name="communityOrder">الترتيب</string>
+    <string name="communityOrderAdded">الأكثر إضافة</string>
+    <string name="communityOrderBest">الأكثر تطابقًا</string>
+    <string name="communityOrderNewest">الأحدث</string>
+    <string name="communityOrderUpdated">المحدّثة مؤخرًا</string>
     <string name="communityOtherFiles">لا تُعرض كنص: %1$s.</string>
     <string name="communityOutOfReach">تعذّر الوصول إلى القائمة. آخر قراءة: %1$s.</string>
     <string name="communityOutOfReachNever">تعذّر الوصول إلى القائمة. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.</string>
@@ -2480,6 +2508,14 @@
         <item quantity="other">%1$s لوحة</item>
     </plurals>
     <string name="communityPanels">اللوحات</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="zero">اللوحات: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="one">اللوحات: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="two">اللوحات: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="few">اللوحات: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="many">اللوحات: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="other">اللوحات: %1$s، الأكثر إضافة أولًا</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="zero">اللوحات: %1$s، الأكثر تطابقًا أولًا</item>
         <item quantity="one">اللوحات: %1$s، الأكثر تطابقًا أولًا</item>
@@ -2497,6 +2533,14 @@
         <item quantity="other">اللوحات: %1$s، الأحدث أولًا</item>
     </plurals>
     <string name="communityPanelsPlace">اللوحات المشتركة</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="zero">اللوحات: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="one">اللوحات: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="two">اللوحات: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="few">اللوحات: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="many">اللوحات: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="other">اللوحات: %1$s، المحدّثة مؤخرًا أولًا</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="zero">%1$s جزء بطاقة</item>
         <item quantity="one">جزء بطاقة واحد (%1$s)</item>
@@ -2512,6 +2556,14 @@
     <string name="communityReportNamed">الإبلاغ عن %1$s</string>
     <string name="communityRepository">المستودع</string>
     <string name="communityRunbooks">أدلة التشغيل</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="zero">أدلة التشغيل: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="one">أدلة التشغيل: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="two">أدلة التشغيل: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="few">أدلة التشغيل: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="many">أدلة التشغيل: %1$s، الأكثر إضافة أولًا</item>
+        <item quantity="other">أدلة التشغيل: %1$s، الأكثر إضافة أولًا</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="zero">أدلة التشغيل: %1$s، الأكثر تطابقًا أولًا</item>
         <item quantity="one">أدلة التشغيل: %1$s، الأكثر تطابقًا أولًا</item>
@@ -2529,6 +2581,14 @@
         <item quantity="other">أدلة التشغيل: %1$s، الأحدث أولًا</item>
     </plurals>
     <string name="communityRunbooksPlace">أدلة التشغيل المشتركة</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="zero">أدلة التشغيل: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="one">أدلة التشغيل: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="two">أدلة التشغيل: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="few">أدلة التشغيل: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="many">أدلة التشغيل: %1$s، المحدّثة مؤخرًا أولًا</item>
+        <item quantity="other">أدلة التشغيل: %1$s، المحدّثة مؤخرًا أولًا</item>
+    </plurals>
     <string name="communityShareNewVersion">مشاركة نسخة جديدة</string>
     <string name="communityShareNewVersionNamed">مشاركة نسخة جديدة من %1$s</string>
     <plurals name="communityShowAllCount">
@@ -2588,6 +2648,8 @@
     <string name="communityTryAgain">المحاولة مجددًا</string>
     <string name="communityUnreadable">لا تستطيع هذه النسخة من Infinitary قراءة أحدث قائمة. حدّث Infinitary لرؤيتها.</string>
     <string name="communityUpdateThere">حدّث Infinitary على %1$s لرؤية ما يشاركه الآخرون.</string>
+    <string name="communityUpdatedPanels">اللوحات المحدّثة مؤخرًا</string>
+    <string name="communityUpdatedRunbooks">أدلة التشغيل المحدّثة مؤخرًا</string>
     <string name="communityVersionShared">%2$s، شورك في %1$s</string>
     <plurals name="communityVersions">
         <item quantity="zero">النسخ</item>
@@ -11309,6 +11371,7 @@
     <string name="settingsSecretsUnlockToUse">افتح قفل التخزين أو تحقّق منه لاستخدام أسرارك. تبقى طلبات الموافقة في الانتظار.</string>
     <string name="settingsSecretsWaitForChange">انتظر حتى ينتهي التغيير الجاري.</string>
     <string name="settingsSecretsWaitForSaving">انتظر حتى ينتهي الحفظ.</string>
+    <string name="settingsSharingAddCount">ما دام التشخيص مفعّلًا، تُخبر إضافة عنصر من المجتمع Infinitary Labs بالعنصر الذي أُضيف، لكي يُعرض مجموعه للجميع. لا يُرسل معه أي شيء آخر، ولا يُحسب شيء عندما يكون التشخيص متوقفًا.</string>
     <string name="settingsSharingAskBody">دُرّب النموذج المحلي على سجلات قرارات اختار أصحابها مشاركتها. يستطيع نائب القبطان إرسال سجلات منقّحة من قراراته، تُعرض كاملة قبل خروج أي شيء. يعمل النموذج بالطريقة نفسها في الحالتين، وهذه هي المرة الوحيدة التي يسأل فيها التطبيق.</string>
     <string name="settingsSharingAskContribute">المساهمة</string>
     <string name="settingsSharingAskNotNow">ليس الآن</string>

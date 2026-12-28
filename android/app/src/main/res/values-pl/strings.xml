@@ -1164,6 +1164,7 @@
     <string name="cardConsentChanges">Zmienia</string>
     <string name="cardConsentChangesDetail">Te ustawienia, każde tylko wtedy, gdy klikniesz lub naciśniesz klawisz w panelu. Nigdy niczego nie usuwa.</string>
     <string name="cardConsentChangesLine">Może zmienić ustawienie, gdy klikniesz: %1$s</string>
+    <string name="cardConsentCounted">Dodanie liczy się raz do sumy tego elementu, bez podawania, kim jesteś.</string>
     <string name="cardConsentFrom">Od</string>
     <string name="cardConsentFullDetails">Pełne szczegóły</string>
     <string name="cardConsentGuidanceOnly">Dostarcza wskazówki, części HTML i obrazy, a niczego nie uruchamia.</string>
@@ -2235,10 +2236,19 @@
     <string name="commandWhatsNewShowWords">wydanie, informacje, zmiany, wersja, nowości</string>
     <string name="communityAbout">Informacje</string>
     <string name="communityAdd">Dodaj</string>
+    <plurals name="communityAddCount">
+        <item quantity="one">Dodano %1$s raz</item>
+        <item quantity="few">Dodano %1$s razy</item>
+        <item quantity="many">Dodano %1$s razy</item>
+        <item quantity="other">Dodano %1$s raza</item>
+    </plurals>
     <string name="communityAddNamed">Dodaj %1$s</string>
     <string name="communityAdded">Dodano</string>
     <string name="communityAddedNoPanels">Nie masz jeszcze dodanych paneli.</string>
     <string name="communityAddedNoRunbooks">Nie masz jeszcze dodanych procedur.</string>
+    <string name="communityAdds">Dodano</string>
+    <string name="communityAddsFew">Dodano mniej niż 10 razy</string>
+    <string name="communityAddsMonth">%2$s, w tym %1$s w ciągu ostatnich 30 dni</string>
     <string name="communityAllFiles">Wszystkie pliki</string>
     <string name="communityAllKinds">Wszystko</string>
     <string name="communityBackTo">Wróć do: %1$s</string>
@@ -2280,11 +2290,20 @@
     <string name="communityMineNoRunbooks">Nie masz jeszcze własnych procedur. Poproś pierwszego oficera, aby jakąś utworzył.</string>
     <string name="communityMineNotShared">Nieudostępnione.</string>
     <string name="communityMineShared">Udostępniono jako wersję %1$s.</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="one">Udostępniono jako wersję %2$s, dodano %1$s raz.</item>
+        <item quantity="few">Udostępniono jako wersję %2$s, dodano %1$s razy.</item>
+        <item quantity="many">Udostępniono jako wersję %2$s, dodano %1$s razy.</item>
+        <item quantity="other">Udostępniono jako wersję %2$s, dodano %1$s raza.</item>
+    </plurals>
+    <string name="communityMineSharedFew">Udostępniono jako wersję %1$s, dodano mniej niż 10 razy.</string>
     <string name="communityMineSharing">Trwa udostępnianie. Zanim cokolwiek będzie publiczne, zapyta cię karta.</string>
     <string name="communityMineSignedOut">Zaloguj się do GitHuba w Ustawieniach, aby zobaczyć, czy jest udostępnione.</string>
     <string name="communityMineTakenBack">Wycofano na twoje polecenie. Kto to dodał, zachowuje swoją kopię.</string>
     <string name="communityMineTakingBack">Trwa wycofywanie. Zanim cokolwiek się zmieni, zapyta cię karta.</string>
     <string name="communityMoreBy">Więcej od %1$s</string>
+    <string name="communityMostAddedPanels">Najczęściej dodawane panele</string>
+    <string name="communityMostAddedRunbooks">Najczęściej dodawane procedury</string>
     <string name="communityNewestPanels">Najnowsze panele</string>
     <string name="communityNewestRunbooks">Najnowsze procedury</string>
     <string name="communityNoMatch">Nic z udostępnionych nie pasuje do „%1$s”.</string>
@@ -2294,6 +2313,11 @@
     <string name="communityNoRunbooks">Nie udostępniono jeszcze żadnych procedur.</string>
     <string name="communityNotRead">Jeszcze nie odczytano.</string>
     <string name="communityNothing">Nic</string>
+    <string name="communityOrder">Kolejność</string>
+    <string name="communityOrderAdded">Najczęściej dodawane</string>
+    <string name="communityOrderBest">Najlepiej pasujące</string>
+    <string name="communityOrderNewest">Najnowsze</string>
+    <string name="communityOrderUpdated">Ostatnio zaktualizowane</string>
     <string name="communityOtherFiles">Niepokazywane jako tekst: %1$s.</string>
     <string name="communityOutOfReach">Nie można połączyć się z listą. Ostatni odczyt: %1$s.</string>
     <string name="communityOutOfReachNever">Nie można połączyć się z listą. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
@@ -2304,6 +2328,12 @@
         <item quantity="other">%1$s panelu</item>
     </plurals>
     <string name="communityPanels">Panele</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="one">%1$s panel, od najczęściej dodawanych</item>
+        <item quantity="few">%1$s panele, od najczęściej dodawanych</item>
+        <item quantity="many">%1$s paneli, od najczęściej dodawanych</item>
+        <item quantity="other">%1$s panelu, od najczęściej dodawanych</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s panel, od najlepiej pasujących</item>
         <item quantity="few">%1$s panele, od najlepiej pasujących</item>
@@ -2317,6 +2347,12 @@
         <item quantity="other">%1$s panelu, od najnowszych</item>
     </plurals>
     <string name="communityPanelsPlace">Udostępnione panele</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="one">%1$s panel, od ostatnio zaktualizowanych</item>
+        <item quantity="few">%1$s panele, od ostatnio zaktualizowanych</item>
+        <item quantity="many">%1$s paneli, od ostatnio zaktualizowanych</item>
+        <item quantity="other">%1$s panelu, od ostatnio zaktualizowanych</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="one">%1$s część karty</item>
         <item quantity="few">%1$s części kart</item>
@@ -2330,6 +2366,12 @@
     <string name="communityReportNamed">Zgłoś %1$s</string>
     <string name="communityRepository">Repozytorium</string>
     <string name="communityRunbooks">Procedury</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="one">%1$s procedura, od najczęściej dodawanych</item>
+        <item quantity="few">%1$s procedury, od najczęściej dodawanych</item>
+        <item quantity="many">%1$s procedur, od najczęściej dodawanych</item>
+        <item quantity="other">%1$s procedury, od najczęściej dodawanych</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="one">%1$s procedura, od najlepiej pasujących</item>
         <item quantity="few">%1$s procedury, od najlepiej pasujących</item>
@@ -2343,6 +2385,12 @@
         <item quantity="other">%1$s procedury, od najnowszych</item>
     </plurals>
     <string name="communityRunbooksPlace">Udostępnione procedury</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="one">%1$s procedura, od ostatnio zaktualizowanych</item>
+        <item quantity="few">%1$s procedury, od ostatnio zaktualizowanych</item>
+        <item quantity="many">%1$s procedur, od ostatnio zaktualizowanych</item>
+        <item quantity="other">%1$s procedury, od ostatnio zaktualizowanych</item>
+    </plurals>
     <string name="communityShareNewVersion">Udostępnij nową wersję</string>
     <string name="communityShareNewVersionNamed">Udostępnij nową wersję: %1$s</string>
     <plurals name="communityShowAllCount">
@@ -2390,6 +2438,8 @@
     <string name="communityTryAgain">Spróbuj ponownie</string>
     <string name="communityUnreadable">Ta wersja Infinitary nie może odczytać najnowszej listy. Zaktualizuj Infinitary, aby ją zobaczyć.</string>
     <string name="communityUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, aby zobaczyć, co udostępniają inni.</string>
+    <string name="communityUpdatedPanels">Ostatnio zaktualizowane panele</string>
+    <string name="communityUpdatedRunbooks">Ostatnio zaktualizowane procedury</string>
     <string name="communityVersionShared">%2$s, udostępniono %1$s</string>
     <plurals name="communityVersions">
         <item quantity="one">Wersja</item>
@@ -10675,6 +10725,7 @@
     <string name="settingsSecretsUnlockToUse">Odblokuj lub sprawdź magazyn, aby używać swoich sekretów. Prośby o zatwierdzenie nadal czekają.</string>
     <string name="settingsSecretsWaitForChange">Poczekaj, aż bieżąca zmiana się zakończy.</string>
     <string name="settingsSecretsWaitForSaving">Poczekaj, aż zapisywanie się zakończy.</string>
+    <string name="settingsSharingAddCount">Gdy Diagnostyka jest włączona, dodanie elementu ze Społeczności informuje Infinitary Labs, który element dodano, aby można było pokazać wszystkim jego łączną liczbę dodań. Nic więcej nie jest wysyłane, a gdy Diagnostyka jest wyłączona, nic nie jest liczone.</string>
     <string name="settingsSharingAskBody">Model lokalny wytrenowano na zapisach decyzji, które ludzie postanowili udostępnić. Twój pierwszy oficer może wysyłać własne zapisy z ukrytymi danymi, pokazywane w całości, zanim cokolwiek zostanie wysłane. Model działa tak samo w obu przypadkach, a aplikacja pyta o to tylko ten jeden raz.</string>
     <string name="settingsSharingAskContribute">Wnieś wkład</string>
     <string name="settingsSharingAskNotNow">Nie teraz</string>

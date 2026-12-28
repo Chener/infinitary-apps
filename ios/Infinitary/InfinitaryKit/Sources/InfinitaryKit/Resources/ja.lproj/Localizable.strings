@@ -873,6 +873,7 @@
 "cardConsentChanges" = "変更";
 "cardConsentChangesDetail" = "これらの設定は、パネル内でクリックかキーを押したときだけ変更します。何かを削除することはありません。";
 "cardConsentChangesLine" = "クリックしたときに設定を変更できます: %1$@";
+"cardConsentCounted" = "追加すると、この項目の合計に1回として数えられます。あなたが誰かは伝わりません。";
 "cardConsentFrom" = "提供元";
 "cardConsentFullDetails" = "詳細";
 "cardConsentGuidanceOnly" = "ガイダンス、HTML パーツ、画像を提供し、何も実行しません。";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "追加済み";
 "communityAddedNoPanels" = "追加したパネルはまだありません。";
 "communityAddedNoRunbooks" = "追加したランブックはまだありません。";
+"communityAdds" = "追加回数";
+"communityAddsFew" = "追加10回未満";
+"communityAddsMonth" = "%2$@回（うち過去30日間に%1$@回）";
 "communityAllFiles" = "すべてのファイル";
 "communityAllKinds" = "すべて";
 "communityBackTo" = "%1$@に戻る";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "作ったランブックはまだありません。一等航海士に頼んで作ってもらいましょう。";
 "communityMineNotShared" = "共有していません。";
 "communityMineShared" = "バージョン %1$@ として共有中です。";
+"communityMineSharedFew" = "バージョン %1$@ として共有中です。追加は10回未満です。";
 "communityMineSharing" = "共有の準備中です。公開する前にカードで確認します。";
 "communityMineSignedOut" = "共有されているかどうかを見るには、設定で GitHub にサインインしてください。";
 "communityMineTakenBack" = "あなたが取り下げました。追加した人の手元のコピーは残ります。";
 "communityMineTakingBack" = "取り下げの準備中です。変更する前にカードで確認します。";
 "communityMoreBy" = "%1$@ のほかの作品";
+"communityMostAddedPanels" = "追加が多いパネル";
+"communityMostAddedRunbooks" = "追加が多いランブック";
 "communityNewestPanels" = "新しいパネル";
 "communityNewestRunbooks" = "新しいランブック";
 "communityNoMatch" = "「%1$@」に一致する共有項目はありません。";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "共有されているランブックはまだありません。";
 "communityNotRead" = "まだ読み取っていません。";
 "communityNothing" = "なし";
+"communityOrder" = "並び順";
+"communityOrderAdded" = "追加が多い順";
+"communityOrderBest" = "一致度順";
+"communityOrderNewest" = "新しい順";
+"communityOrderUpdated" = "更新が新しい順";
 "communityOtherFiles" = "テキストとして表示できないもの：%1$@。";
 "communityOutOfReach" = "一覧に接続できませんでした。前回の読み取り：%1$@。";
 "communityOutOfReachNever" = "一覧に接続できませんでした。インターネット接続を確認して、もう一度お試しください。";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "再試行";
 "communityUnreadable" = "このバージョンの Infinitary では最新の一覧を読み取れません。表示するには Infinitary をアップデートしてください。";
 "communityUpdateThere" = "みんなが共有しているものを見るには、%1$@ の Infinitary をアップデートしてください。";
+"communityUpdatedPanels" = "最近更新されたパネル";
+"communityUpdatedRunbooks" = "最近更新されたランブック";
 "communityVersionShared" = "%2$@、%1$@に共有";
 "communityWhichKind" = "種類";
 "communityWhyGone" = "もう共有されていません。";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "シークレットを使うには、ストレージのロックを解除するか確認してください。承認リクエストは待機したままです。";
 "settingsSecretsWaitForChange" = "現在の変更が終わるまでお待ちください。";
 "settingsSecretsWaitForSaving" = "保存が終わるまでお待ちください。";
+"settingsSharingAddCount" = "診断がオンの間は、コミュニティから項目を追加すると、どの項目が追加されたかが Infinitary Labs に伝わります。その合計を全員に表示するためです。ほかには何も送信されず、診断がオフの間は何も数えられません。";
 "settingsSharingAskBody" = "ローカルモデルは、共有を選んだ人々の判断記録で学習しています。一等航海士は自身の記録を、個人情報を伏せたうえで送信でき、外に出る前にすべて表示されます。どちらを選んでもモデルの動作は変わらず、アプリがこれを尋ねるのは今回だけです。";
 "settingsSharingAskContribute" = "提供する";
 "settingsSharingAskNotNow" = "今はしない";

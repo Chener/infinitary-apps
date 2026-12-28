@@ -873,6 +873,7 @@
 "cardConsentChanges" = "Меняет";
 "cardConsentChangesDetail" = "Эти настройки, каждую только по вашему щелчку или нажатию клавиши на панели. Она никогда ничего не удаляет.";
 "cardConsentChangesLine" = "Может менять настройку по вашему щелчку: %1$@";
+"cardConsentCounted" = "Добавление один раз учитывается в общем числе для этого элемента; кто вы, не сообщается.";
 "cardConsentFrom" = "Откуда";
 "cardConsentFullDetails" = "Подробности";
 "cardConsentGuidanceOnly" = "Даёт рекомендации, части HTML и изображения и ничего не запускает.";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "Добавлено";
 "communityAddedNoPanels" = "Вы пока не добавили ни одной панели.";
 "communityAddedNoRunbooks" = "Вы пока не добавили ни одного руководства.";
+"communityAdds" = "Добавлений";
+"communityAddsFew" = "Добавлено менее 10 раз";
+"communityAddsMonth" = "%2$@, из них %1$@ за последние 30 дней";
 "communityAllFiles" = "Все файлы";
 "communityAllKinds" = "Все";
 "communityBackTo" = "Назад: %1$@";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "Вы пока не создали ни одного руководства. Попросите старпома создать его.";
 "communityMineNotShared" = "Не опубликовано.";
 "communityMineShared" = "Опубликована версия %1$@.";
+"communityMineSharedFew" = "Опубликована версия %1$@, добавлено менее 10 раз.";
 "communityMineSharing" = "Публикуется. Прежде чем что-либо станет публичным, вас спросит карточка.";
 "communityMineSignedOut" = "Войдите в GitHub в настройках, чтобы узнать, опубликовано ли это.";
 "communityMineTakenBack" = "Вы отозвали публикацию. У тех, кто добавил это, копия остаётся.";
 "communityMineTakingBack" = "Отзывается. Прежде чем что-либо изменится, вас спросит карточка.";
 "communityMoreBy" = "Ещё от автора %1$@";
+"communityMostAddedPanels" = "Панели, которые добавляют чаще всего";
+"communityMostAddedRunbooks" = "Руководства, которые добавляют чаще всего";
 "communityNewestPanels" = "Новейшие панели";
 "communityNewestRunbooks" = "Новейшие руководства";
 "communityNoMatch" = "Среди общего ничего не найдено по запросу «%1$@».";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "Руководствами пока никто не поделился.";
 "communityNotRead" = "Ещё не прочитано.";
 "communityNothing" = "Ничего";
+"communityOrder" = "Порядок";
+"communityOrderAdded" = "Чаще всего добавляют";
+"communityOrderBest" = "Самые подходящие";
+"communityOrderNewest" = "Сначала новые";
+"communityOrderUpdated" = "Недавно обновлённые";
 "communityOtherFiles" = "Не показаны как текст: %1$@.";
 "communityOutOfReach" = "Список недоступен. Последнее чтение: %1$@.";
 "communityOutOfReachNever" = "Список недоступен. Проверьте подключение к интернету и повторите попытку.";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "Повторить";
 "communityUnreadable" = "Эта версия Infinitary не может прочитать новейший список. Обновите Infinitary, чтобы увидеть его.";
 "communityUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы увидеть, чем делятся люди.";
+"communityUpdatedPanels" = "Недавно обновлённые панели";
+"communityUpdatedRunbooks" = "Недавно обновлённые руководства";
 "communityVersionShared" = "%2$@, опубликована %1$@";
 "communityWhichKind" = "Тип";
 "communityWhyGone" = "Этим больше не делятся.";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "Разблокируйте или проверьте хранилище, чтобы использовать секреты. Запросы на одобрение продолжают ждать.";
 "settingsSecretsWaitForChange" = "Дождитесь окончания текущего изменения.";
 "settingsSecretsWaitForSaving" = "Дождитесь окончания сохранения.";
+"settingsSharingAddCount" = "Пока «Диагностика» включена, добавление элемента из раздела «Сообщество» сообщает Infinitary Labs, какой элемент добавлен, чтобы его общее число видели все. Больше ничего не передаётся, а при выключенной «Диагностике» ничего не учитывается.";
 "settingsSharingAskBody" = "Локальная модель обучена на записях решений, которыми люди решили поделиться. Ваш старпом может отправлять собственные записи со скрытыми данными — перед отправкой вы увидите их целиком. Модель работает одинаково в любом случае, и приложение спрашивает об этом только один раз.";
 "settingsSharingAskContribute" = "Внести вклад";
 "settingsSharingAskNotNow" = "Не сейчас";

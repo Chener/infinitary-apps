@@ -1068,6 +1068,7 @@
     <string name="cardConsentChanges">Ändert</string>
     <string name="cardConsentChangesDetail">Diese Einstellungen, jede nur, wenn du im Panel klickst oder eine Taste drückst. Es löscht nie etwas.</string>
     <string name="cardConsentChangesLine">Kann eine Einstellung auf deinen Klick ändern: %1$s</string>
+    <string name="cardConsentCounted">Das Hinzufügen zählt einmal zur Gesamtzahl dieses Eintrags, ohne zu sagen, wer du bist.</string>
     <string name="cardConsentFrom">Von</string>
     <string name="cardConsentFullDetails">Alle Details</string>
     <string name="cardConsentGuidanceOnly">Er liefert Anleitungen, HTML-Teile und Bilder und führt nichts aus.</string>
@@ -2063,10 +2064,17 @@
     <string name="commandWhatsNewShowWords">Versionshinweise, Neuigkeiten, Änderungen, Version</string>
     <string name="communityAbout">Über</string>
     <string name="communityAdd">Hinzufügen</string>
+    <plurals name="communityAddCount">
+        <item quantity="one">%1$s-mal hinzugefügt</item>
+        <item quantity="other">%1$s-mal hinzugefügt</item>
+    </plurals>
     <string name="communityAddNamed">%1$s hinzufügen</string>
     <string name="communityAdded">Hinzugefügt</string>
     <string name="communityAddedNoPanels">Du hast noch keine Panels hinzugefügt.</string>
     <string name="communityAddedNoRunbooks">Du hast noch keine Leitfäden hinzugefügt.</string>
+    <string name="communityAdds">Hinzugefügt</string>
+    <string name="communityAddsFew">Weniger als 10-mal hinzugefügt</string>
+    <string name="communityAddsMonth">%2$s-mal, davon %1$s-mal in den letzten 30 Tagen</string>
     <string name="communityAllFiles">Alle Dateien</string>
     <string name="communityAllKinds">Alle</string>
     <string name="communityBackTo">Zurück zu %1$s</string>
@@ -2106,11 +2114,18 @@
     <string name="communityMineNoRunbooks">Du hast noch keine Leitfäden erstellt. Bitte deinen ersten Offizier, einen zu erstellen.</string>
     <string name="communityMineNotShared">Nicht geteilt.</string>
     <string name="communityMineShared">Als Version %1$s geteilt.</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="one">Als Version %2$s geteilt, %1$s-mal hinzugefügt.</item>
+        <item quantity="other">Als Version %2$s geteilt, %1$s-mal hinzugefügt.</item>
+    </plurals>
+    <string name="communityMineSharedFew">Als Version %1$s geteilt, weniger als 10-mal hinzugefügt.</string>
     <string name="communityMineSharing">Wird geteilt. Eine Karte fragt dich, bevor etwas öffentlich wird.</string>
     <string name="communityMineSignedOut">Melde dich in den Einstellungen bei GitHub an, um zu sehen, ob es geteilt ist.</string>
     <string name="communityMineTakenBack">Du hast es zurückgenommen. Wer es hinzugefügt hat, behält seine Kopie.</string>
     <string name="communityMineTakingBack">Wird zurückgenommen. Eine Karte fragt dich, bevor sich etwas ändert.</string>
     <string name="communityMoreBy">Mehr von %1$s</string>
+    <string name="communityMostAddedPanels">Am häufigsten hinzugefügte Panels</string>
+    <string name="communityMostAddedRunbooks">Am häufigsten hinzugefügte Leitfäden</string>
     <string name="communityNewestPanels">Neueste Panels</string>
     <string name="communityNewestRunbooks">Neueste Leitfäden</string>
     <string name="communityNoMatch">Nichts Geteiltes passt zu „%1$s“.</string>
@@ -2120,6 +2135,11 @@
     <string name="communityNoRunbooks">Noch wurden keine Leitfäden geteilt.</string>
     <string name="communityNotRead">Noch nicht gelesen.</string>
     <string name="communityNothing">Nichts</string>
+    <string name="communityOrder">Reihenfolge</string>
+    <string name="communityOrderAdded">Am häufigsten hinzugefügt</string>
+    <string name="communityOrderBest">Beste Treffer</string>
+    <string name="communityOrderNewest">Neueste</string>
+    <string name="communityOrderUpdated">Kürzlich aktualisiert</string>
     <string name="communityOtherFiles">Nicht als Text angezeigt: %1$s.</string>
     <string name="communityOutOfReach">Die Liste ist nicht erreichbar. Zuletzt gelesen: %1$s.</string>
     <string name="communityOutOfReachNever">Die Liste ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.</string>
@@ -2128,6 +2148,10 @@
         <item quantity="other">%1$s Panels</item>
     </plurals>
     <string name="communityPanels">Panels</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="one">%1$s Panel, am häufigsten hinzugefügte zuerst</item>
+        <item quantity="other">%1$s Panels, am häufigsten hinzugefügte zuerst</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s Panel, beste Treffer zuerst</item>
         <item quantity="other">%1$s Panels, beste Treffer zuerst</item>
@@ -2137,6 +2161,10 @@
         <item quantity="other">%1$s Panels, neueste zuerst</item>
     </plurals>
     <string name="communityPanelsPlace">Geteilte Panels</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="one">%1$s Panel, zuletzt aktualisierte zuerst</item>
+        <item quantity="other">%1$s Panels, zuletzt aktualisierte zuerst</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="one">%1$s Kartenteil</item>
         <item quantity="other">%1$s Kartenteile</item>
@@ -2148,6 +2176,10 @@
     <string name="communityReportNamed">%1$s melden</string>
     <string name="communityRepository">Repository</string>
     <string name="communityRunbooks">Leitfäden</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="one">%1$s Leitfaden, am häufigsten hinzugefügte zuerst</item>
+        <item quantity="other">%1$s Leitfäden, am häufigsten hinzugefügte zuerst</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="one">%1$s Leitfaden, beste Treffer zuerst</item>
         <item quantity="other">%1$s Leitfäden, beste Treffer zuerst</item>
@@ -2157,6 +2189,10 @@
         <item quantity="other">%1$s Leitfäden, neueste zuerst</item>
     </plurals>
     <string name="communityRunbooksPlace">Geteilte Leitfäden</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="one">%1$s Leitfaden, zuletzt aktualisierte zuerst</item>
+        <item quantity="other">%1$s Leitfäden, zuletzt aktualisierte zuerst</item>
+    </plurals>
     <string name="communityShareNewVersion">Neue Version teilen</string>
     <string name="communityShareNewVersionNamed">Neue Version von %1$s teilen</string>
     <plurals name="communityShowAllCount">
@@ -2192,6 +2228,8 @@
     <string name="communityTryAgain">Erneut versuchen</string>
     <string name="communityUnreadable">Diese Version von Infinitary kann die neueste Liste nicht lesen. Aktualisiere Infinitary, um sie zu sehen.</string>
     <string name="communityUpdateThere">Aktualisiere Infinitary auf %1$s, um zu sehen, was andere teilen.</string>
+    <string name="communityUpdatedPanels">Kürzlich aktualisierte Panels</string>
+    <string name="communityUpdatedRunbooks">Kürzlich aktualisierte Leitfäden</string>
     <string name="communityVersionShared">%2$s, geteilt am %1$s</string>
     <plurals name="communityVersions">
         <item quantity="one">Version</item>
@@ -10041,6 +10079,7 @@
     <string name="settingsSecretsUnlockToUse">Entsperre den Speicher oder prüfe ihn, um deine Geheimnisse zu nutzen. Freigabeanfragen warten weiter.</string>
     <string name="settingsSecretsWaitForChange">Warte, bis die laufende Änderung fertig ist.</string>
     <string name="settingsSecretsWaitForSaving">Warte, bis das Speichern fertig ist.</string>
+    <string name="settingsSharingAddCount">Solange die Diagnose eingeschaltet ist, teilt das Hinzufügen eines Eintrags aus Community Infinitary Labs mit, welcher Eintrag hinzugefügt wurde, damit seine Gesamtzahl allen angezeigt werden kann. Sonst wird nichts mitgesendet, und bei ausgeschalteter Diagnose wird nichts gezählt.</string>
     <string name="settingsSharingAskBody">Das lokale Modell wurde mit Entscheidungsaufzeichnungen trainiert, die Menschen teilen wollten. Dein erster Offizier kann geschwärzte Aufzeichnungen seiner eigenen senden, vollständig angezeigt, bevor etwas hinausgeht. Das Modell funktioniert so oder so gleich, und die App fragt nur dieses eine Mal.</string>
     <string name="settingsSharingAskContribute">Beitragen</string>
     <string name="settingsSharingAskNotNow">Nicht jetzt</string>

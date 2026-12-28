@@ -873,6 +873,7 @@
 "cardConsentChanges" = "يغيّر";
 "cardConsentChangesDetail" = "هذه الإعدادات، كلٌّ منها فقط عند نقرك أو ضغطك مفتاحًا داخل اللوحة. لا يحذف أي شيء أبدًا.";
 "cardConsentChangesLine" = "يمكنه تغيير إعداد عند نقرك: %1$@";
+"cardConsentCounted" = "تُحسب الإضافة مرة واحدة ضمن مجموع هذا العنصر، من دون ذكر من أنت.";
 "cardConsentFrom" = "من";
 "cardConsentFullDetails" = "كل التفاصيل";
 "cardConsentGuidanceOnly" = "يقدّم إرشادات وأجزاء HTML وصورًا، ولا يشغّل شيئًا.";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "مضاف";
 "communityAddedNoPanels" = "لم تُضف أي لوحات بعد.";
 "communityAddedNoRunbooks" = "لم تُضف أي أدلة تشغيل بعد.";
+"communityAdds" = "الإضافات";
+"communityAddsFew" = "أقل من 10 إضافات";
+"communityAddsMonth" = "%2$@، منها %1$@ في آخر 30 يومًا";
 "communityAllFiles" = "كل الملفات";
 "communityAllKinds" = "الكل";
 "communityBackTo" = "العودة إلى %1$@";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "لم تصنع أي أدلة تشغيل بعد. اطلب من نائب القبطان أن يصنع واحدًا.";
 "communityMineNotShared" = "غير مُشارَك.";
 "communityMineShared" = "مُشارَك بالنسخة %1$@.";
+"communityMineSharedFew" = "مُشارَك بالنسخة %1$@، وأُضيف أقل من 10 مرات.";
 "communityMineSharing" = "تجري مشاركته. ستسألك بطاقة قبل نشر أي شيء.";
 "communityMineSignedOut" = "سجّل الدخول إلى GitHub من الإعدادات لمعرفة ما إذا كان مُشارَكًا.";
 "communityMineTakenBack" = "لقد سحبته. يحتفظ من أضافه بنسخته.";
 "communityMineTakingBack" = "يجري سحبه. ستسألك بطاقة قبل تغيير أي شيء.";
 "communityMoreBy" = "المزيد من %1$@";
+"communityMostAddedPanels" = "اللوحات الأكثر إضافة";
+"communityMostAddedRunbooks" = "أدلة التشغيل الأكثر إضافة";
 "communityNewestPanels" = "أحدث اللوحات";
 "communityNewestRunbooks" = "أحدث أدلة التشغيل";
 "communityNoMatch" = "لا شيء مما يشاركه الآخرون يطابق «%1$@».";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "لم تُشارَك أي أدلة تشغيل بعد.";
 "communityNotRead" = "لم تُقرأ بعد.";
 "communityNothing" = "لا شيء";
+"communityOrder" = "الترتيب";
+"communityOrderAdded" = "الأكثر إضافة";
+"communityOrderBest" = "الأكثر تطابقًا";
+"communityOrderNewest" = "الأحدث";
+"communityOrderUpdated" = "المحدّثة مؤخرًا";
 "communityOtherFiles" = "لا تُعرض كنص: %1$@.";
 "communityOutOfReach" = "تعذّر الوصول إلى القائمة. آخر قراءة: %1$@.";
 "communityOutOfReachNever" = "تعذّر الوصول إلى القائمة. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "المحاولة مجددًا";
 "communityUnreadable" = "لا تستطيع هذه النسخة من Infinitary قراءة أحدث قائمة. حدّث Infinitary لرؤيتها.";
 "communityUpdateThere" = "حدّث Infinitary على %1$@ لرؤية ما يشاركه الآخرون.";
+"communityUpdatedPanels" = "اللوحات المحدّثة مؤخرًا";
+"communityUpdatedRunbooks" = "أدلة التشغيل المحدّثة مؤخرًا";
 "communityVersionShared" = "%2$@، شورك في %1$@";
 "communityWhichKind" = "النوع";
 "communityWhyGone" = "لم يعد مشاركًا.";
@@ -8770,6 +8784,7 @@
 "settingsSecretsUnlockToUse" = "افتح قفل التخزين أو تحقّق منه لاستخدام أسرارك. تبقى طلبات الموافقة في الانتظار.";
 "settingsSecretsWaitForChange" = "انتظر حتى ينتهي التغيير الجاري.";
 "settingsSecretsWaitForSaving" = "انتظر حتى ينتهي الحفظ.";
+"settingsSharingAddCount" = "ما دام التشخيص مفعّلًا، تُخبر إضافة عنصر من المجتمع Infinitary Labs بالعنصر الذي أُضيف، لكي يُعرض مجموعه للجميع. لا يُرسل معه أي شيء آخر، ولا يُحسب شيء عندما يكون التشخيص متوقفًا.";
 "settingsSharingAskBody" = "دُرّب النموذج المحلي على سجلات قرارات اختار أصحابها مشاركتها. يستطيع نائب القبطان إرسال سجلات منقّحة من قراراته، تُعرض كاملة قبل خروج أي شيء. يعمل النموذج بالطريقة نفسها في الحالتين، وهذه هي المرة الوحيدة التي يسأل فيها التطبيق.";
 "settingsSharingAskContribute" = "المساهمة";
 "settingsSharingAskNotNow" = "ليس الآن";

@@ -920,6 +920,7 @@ cardCompareValue	after,before
 cardConsentChanges		
 cardConsentChangesDetail		
 cardConsentChangesLine	setting	
+cardConsentCounted		
 cardConsentFrom		
 cardConsentFullDetails		
 cardConsentGuidanceOnly		
@@ -1801,10 +1802,14 @@ commandWhatsNewShow
 commandWhatsNewShowWords		
 communityAbout		
 communityAdd		
+communityAddCount	count	count
 communityAddNamed	name	
 communityAdded		
 communityAddedNoPanels		
 communityAddedNoRunbooks		
+communityAdds		
+communityAddsFew		
+communityAddsMonth	month,total	
 communityAllFiles		
 communityAllKinds		
 communityBackTo	tab	
@@ -1841,11 +1846,15 @@ communityMineNoPanels
 communityMineNoRunbooks		
 communityMineNotShared		
 communityMineShared	version	
+communityMineSharedAdds	count,version	count
+communityMineSharedFew	version	
 communityMineSharing		
 communityMineSignedOut		
 communityMineTakenBack		
 communityMineTakingBack		
 communityMoreBy	author	
+communityMostAddedPanels		
+communityMostAddedRunbooks		
 communityNewestPanels		
 communityNewestRunbooks		
 communityNoMatch	words	
@@ -1855,14 +1864,21 @@ communityNoPanels
 communityNoRunbooks		
 communityNotRead		
 communityNothing		
+communityOrder		
+communityOrderAdded		
+communityOrderBest		
+communityOrderNewest		
+communityOrderUpdated		
 communityOtherFiles	files	
 communityOutOfReach	ago	
 communityOutOfReachNever		
 communityPanelCount	count	count
 communityPanels		
+communityPanelsAdded	count	count
 communityPanelsBest	count	count
 communityPanelsNewest	count	count
 communityPanelsPlace		
+communityPanelsUpdated	count	count
 communityPartCount	count	count
 communityPlaceWords		
 communityReading		
@@ -1871,9 +1887,11 @@ communityReport
 communityReportNamed	name	
 communityRepository		
 communityRunbooks		
+communityRunbooksAdded	count	count
 communityRunbooksBest	count	count
 communityRunbooksNewest	count	count
 communityRunbooksPlace		
+communityRunbooksUpdated	count	count
 communityShareNewVersion		
 communityShareNewVersionNamed	name	
 communityShowAllCount	count	count
@@ -1891,6 +1909,8 @@ communityTakeBackNamed	name
 communityTryAgain		
 communityUnreadable		
 communityUpdateThere	computer	
+communityUpdatedPanels		
+communityUpdatedRunbooks		
 communityVersionShared	day,version	
 communityVersions	count	count
 communityWhichKind		
@@ -9086,6 +9106,7 @@ settingsSecretsUnlockScreenThere	mac
 settingsSecretsUnlockToUse		
 settingsSecretsWaitForChange		
 settingsSecretsWaitForSaving		
+settingsSharingAddCount		
 settingsSharingAskBody		
 settingsSharingAskContribute		
 settingsSharingAskNotNow		

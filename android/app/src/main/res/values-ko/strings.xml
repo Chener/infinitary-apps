@@ -1020,6 +1020,7 @@
     <string name="cardConsentChanges">변경</string>
     <string name="cardConsentChangesDetail">이 설정들은 패널 안에서 클릭하거나 키를 누를 때만 바꿔요. 아무것도 삭제하지 않아요.</string>
     <string name="cardConsentChangesLine">클릭할 때 설정을 바꿀 수 있어요: %1$s</string>
+    <string name="cardConsentCounted">추가하면 이 항목의 합계에 한 번 더해져요. 누구인지는 알리지 않아요.</string>
     <string name="cardConsentFrom">제공</string>
     <string name="cardConsentFullDetails">자세히</string>
     <string name="cardConsentGuidanceOnly">안내, HTML 조각, 그림을 제공하고 아무것도 실행하지 않아요.</string>
@@ -1977,10 +1978,16 @@
     <string name="commandWhatsNewShowWords">릴리스, 노트, 변경, 버전</string>
     <string name="communityAbout">정보</string>
     <string name="communityAdd">추가</string>
+    <plurals name="communityAddCount">
+        <item quantity="other">추가 %1$s회</item>
+    </plurals>
     <string name="communityAddNamed">%1$s 추가</string>
     <string name="communityAdded">추가됨</string>
     <string name="communityAddedNoPanels">아직 추가한 패널이 없어요.</string>
     <string name="communityAddedNoRunbooks">아직 추가한 런북이 없어요.</string>
+    <string name="communityAdds">추가 횟수</string>
+    <string name="communityAddsFew">추가 10회 미만</string>
+    <string name="communityAddsMonth">%2$s회, 그중 최근 30일 동안 %1$s회</string>
     <string name="communityAllFiles">모든 파일</string>
     <string name="communityAllKinds">전체</string>
     <string name="communityBackTo">%1$s(으)로 돌아가기</string>
@@ -2019,11 +2026,17 @@
     <string name="communityMineNoRunbooks">아직 만든 런북이 없어요. 일등항해사에게 만들어 달라고 하세요.</string>
     <string name="communityMineNotShared">공유하지 않았어요.</string>
     <string name="communityMineShared">버전 %1$s으로 공유했어요.</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="other">버전 %2$s으로 공유했어요. 추가는 %1$s회예요.</item>
+    </plurals>
+    <string name="communityMineSharedFew">버전 %1$s으로 공유했어요. 추가는 10회 미만이에요.</string>
     <string name="communityMineSharing">공유하는 중이에요. 공개하기 전에 카드로 먼저 물어봐요.</string>
     <string name="communityMineSignedOut">공유 여부를 보려면 설정에서 GitHub에 로그인하세요.</string>
     <string name="communityMineTakenBack">직접 내렸어요. 추가한 사람의 사본은 그대로 남아요.</string>
     <string name="communityMineTakingBack">내리는 중이에요. 바꾸기 전에 카드로 먼저 물어봐요.</string>
     <string name="communityMoreBy">%1$s의 다른 항목</string>
+    <string name="communityMostAddedPanels">많이 추가된 패널</string>
+    <string name="communityMostAddedRunbooks">많이 추가된 런북</string>
     <string name="communityNewestPanels">최신 패널</string>
     <string name="communityNewestRunbooks">최신 런북</string>
     <string name="communityNoMatch">“%1$s”와 일치하는 공유 항목이 없어요.</string>
@@ -2033,6 +2046,11 @@
     <string name="communityNoRunbooks">아직 공유된 런북이 없어요.</string>
     <string name="communityNotRead">아직 읽지 않았어요.</string>
     <string name="communityNothing">없음</string>
+    <string name="communityOrder">정렬</string>
+    <string name="communityOrderAdded">많이 추가된 순</string>
+    <string name="communityOrderBest">일치도순</string>
+    <string name="communityOrderNewest">최신순</string>
+    <string name="communityOrderUpdated">최근 업데이트순</string>
     <string name="communityOtherFiles">텍스트로 표시되지 않음: %1$s.</string>
     <string name="communityOutOfReach">목록에 연결하지 못했어요. 마지막으로 읽은 때: %1$s.</string>
     <string name="communityOutOfReachNever">목록에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 보세요.</string>
@@ -2040,6 +2058,9 @@
         <item quantity="other">패널 %1$s개</item>
     </plurals>
     <string name="communityPanels">패널</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="other">패널 %1$s개, 많이 추가된 순</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="other">패널 %1$s개, 일치도순</item>
     </plurals>
@@ -2047,6 +2068,9 @@
         <item quantity="other">패널 %1$s개, 최신순</item>
     </plurals>
     <string name="communityPanelsPlace">공유 패널</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="other">패널 %1$s개, 최근 업데이트순</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="other">카드 조각 %1$s개</item>
     </plurals>
@@ -2057,6 +2081,9 @@
     <string name="communityReportNamed">%1$s 신고</string>
     <string name="communityRepository">저장소</string>
     <string name="communityRunbooks">런북</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="other">런북 %1$s개, 많이 추가된 순</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="other">런북 %1$s개, 일치도순</item>
     </plurals>
@@ -2064,6 +2091,9 @@
         <item quantity="other">런북 %1$s개, 최신순</item>
     </plurals>
     <string name="communityRunbooksPlace">공유 런북</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="other">런북 %1$s개, 최근 업데이트순</item>
+    </plurals>
     <string name="communityShareNewVersion">새 버전 공유</string>
     <string name="communityShareNewVersionNamed">%1$s 새 버전 공유</string>
     <plurals name="communityShowAllCount">
@@ -2093,6 +2123,8 @@
     <string name="communityTryAgain">다시 시도</string>
     <string name="communityUnreadable">이 버전의 Infinitary는 최신 목록을 읽을 수 없어요. 보려면 Infinitary를 업데이트하세요.</string>
     <string name="communityUpdateThere">사람들이 공유한 항목을 보려면 %1$s에서 Infinitary를 업데이트하세요.</string>
+    <string name="communityUpdatedPanels">최근 업데이트된 패널</string>
+    <string name="communityUpdatedRunbooks">최근 업데이트된 런북</string>
     <string name="communityVersionShared">%2$s, %1$s 공유</string>
     <plurals name="communityVersions">
         <item quantity="other">버전</item>
@@ -9724,6 +9756,7 @@
     <string name="settingsSecretsUnlockToUse">비밀 정보를 쓰려면 저장소를 잠금 해제하거나 확인하세요. 승인 요청은 계속 기다려요.</string>
     <string name="settingsSecretsWaitForChange">진행 중인 변경이 끝날 때까지 기다리세요.</string>
     <string name="settingsSecretsWaitForSaving">저장이 끝날 때까지 기다리세요.</string>
+    <string name="settingsSharingAddCount">진단이 켜져 있는 동안 커뮤니티에서 항목을 추가하면 어떤 항목이 추가됐는지 Infinitary Labs에 알려요. 그 합계를 모두에게 보여 주기 위해서예요. 그 밖에는 아무것도 보내지 않고, 진단이 꺼져 있으면 아무것도 세지 않아요.</string>
     <string name="settingsSharingAskBody">로컬 모델은 사람들이 공유하기로 한 결정 기록으로 학습했어요. 일등항해사도 자기 결정 기록을 민감한 내용을 가려서 보낼 수 있고, 무엇이든 나가기 전에 전체를 보여 드려요. 어느 쪽이든 모델은 똑같이 작동하고, 앱이 묻는 건 이번 한 번뿐이에요.</string>
     <string name="settingsSharingAskContribute">기여하기</string>
     <string name="settingsSharingAskNotNow">나중에</string>

@@ -873,6 +873,7 @@
 "cardConsentChanges" = "변경";
 "cardConsentChangesDetail" = "이 설정들은 패널 안에서 클릭하거나 키를 누를 때만 바꿔요. 아무것도 삭제하지 않아요.";
 "cardConsentChangesLine" = "클릭할 때 설정을 바꿀 수 있어요: %1$@";
+"cardConsentCounted" = "추가하면 이 항목의 합계에 한 번 더해져요. 누구인지는 알리지 않아요.";
 "cardConsentFrom" = "제공";
 "cardConsentFullDetails" = "자세히";
 "cardConsentGuidanceOnly" = "안내, HTML 조각, 그림을 제공하고 아무것도 실행하지 않아요.";
@@ -1720,6 +1721,9 @@
 "communityAdded" = "추가됨";
 "communityAddedNoPanels" = "아직 추가한 패널이 없어요.";
 "communityAddedNoRunbooks" = "아직 추가한 런북이 없어요.";
+"communityAdds" = "추가 횟수";
+"communityAddsFew" = "추가 10회 미만";
+"communityAddsMonth" = "%2$@회, 그중 최근 30일 동안 %1$@회";
 "communityAllFiles" = "모든 파일";
 "communityAllKinds" = "전체";
 "communityBackTo" = "%1$@(으)로 돌아가기";
@@ -1755,11 +1759,14 @@
 "communityMineNoRunbooks" = "아직 만든 런북이 없어요. 일등항해사에게 만들어 달라고 하세요.";
 "communityMineNotShared" = "공유하지 않았어요.";
 "communityMineShared" = "버전 %1$@으로 공유했어요.";
+"communityMineSharedFew" = "버전 %1$@으로 공유했어요. 추가는 10회 미만이에요.";
 "communityMineSharing" = "공유하는 중이에요. 공개하기 전에 카드로 먼저 물어봐요.";
 "communityMineSignedOut" = "공유 여부를 보려면 설정에서 GitHub에 로그인하세요.";
 "communityMineTakenBack" = "직접 내렸어요. 추가한 사람의 사본은 그대로 남아요.";
 "communityMineTakingBack" = "내리는 중이에요. 바꾸기 전에 카드로 먼저 물어봐요.";
 "communityMoreBy" = "%1$@의 다른 항목";
+"communityMostAddedPanels" = "많이 추가된 패널";
+"communityMostAddedRunbooks" = "많이 추가된 런북";
 "communityNewestPanels" = "최신 패널";
 "communityNewestRunbooks" = "최신 런북";
 "communityNoMatch" = "“%1$@”와 일치하는 공유 항목이 없어요.";
@@ -1769,6 +1776,11 @@
 "communityNoRunbooks" = "아직 공유된 런북이 없어요.";
 "communityNotRead" = "아직 읽지 않았어요.";
 "communityNothing" = "없음";
+"communityOrder" = "정렬";
+"communityOrderAdded" = "많이 추가된 순";
+"communityOrderBest" = "일치도순";
+"communityOrderNewest" = "최신순";
+"communityOrderUpdated" = "최근 업데이트순";
 "communityOtherFiles" = "텍스트로 표시되지 않음: %1$@.";
 "communityOutOfReach" = "목록에 연결하지 못했어요. 마지막으로 읽은 때: %1$@.";
 "communityOutOfReachNever" = "목록에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 보세요.";
@@ -1793,6 +1805,8 @@
 "communityTryAgain" = "다시 시도";
 "communityUnreadable" = "이 버전의 Infinitary는 최신 목록을 읽을 수 없어요. 보려면 Infinitary를 업데이트하세요.";
 "communityUpdateThere" = "사람들이 공유한 항목을 보려면 %1$@에서 Infinitary를 업데이트하세요.";
+"communityUpdatedPanels" = "최근 업데이트된 패널";
+"communityUpdatedRunbooks" = "최근 업데이트된 런북";
 "communityVersionShared" = "%2$@, %1$@ 공유";
 "communityWhichKind" = "종류";
 "communityWhyGone" = "더 이상 공유되지 않아요.";
@@ -8772,6 +8786,7 @@
 "settingsSecretsUnlockToUse" = "비밀 정보를 쓰려면 저장소를 잠금 해제하거나 확인하세요. 승인 요청은 계속 기다려요.";
 "settingsSecretsWaitForChange" = "진행 중인 변경이 끝날 때까지 기다리세요.";
 "settingsSecretsWaitForSaving" = "저장이 끝날 때까지 기다리세요.";
+"settingsSharingAddCount" = "진단이 켜져 있는 동안 커뮤니티에서 항목을 추가하면 어떤 항목이 추가됐는지 Infinitary Labs에 알려요. 그 합계를 모두에게 보여 주기 위해서예요. 그 밖에는 아무것도 보내지 않고, 진단이 꺼져 있으면 아무것도 세지 않아요.";
 "settingsSharingAskBody" = "로컬 모델은 사람들이 공유하기로 한 결정 기록으로 학습했어요. 일등항해사도 자기 결정 기록을 민감한 내용을 가려서 보낼 수 있고, 무엇이든 나가기 전에 전체를 보여 드려요. 어느 쪽이든 모델은 똑같이 작동하고, 앱이 묻는 건 이번 한 번뿐이에요.";
 "settingsSharingAskContribute" = "기여하기";
 "settingsSharingAskNotNow" = "나중에";

@@ -1164,6 +1164,7 @@
     <string name="cardConsentChanges">Меняет</string>
     <string name="cardConsentChangesDetail">Эти настройки, каждую только по вашему щелчку или нажатию клавиши на панели. Она никогда ничего не удаляет.</string>
     <string name="cardConsentChangesLine">Может менять настройку по вашему щелчку: %1$s</string>
+    <string name="cardConsentCounted">Добавление один раз учитывается в общем числе для этого элемента; кто вы, не сообщается.</string>
     <string name="cardConsentFrom">Откуда</string>
     <string name="cardConsentFullDetails">Подробности</string>
     <string name="cardConsentGuidanceOnly">Даёт рекомендации, части HTML и изображения и ничего не запускает.</string>
@@ -2235,10 +2236,19 @@
     <string name="commandWhatsNewShowWords">выпуск, заметки, изменения, версия</string>
     <string name="communityAbout">Сведения</string>
     <string name="communityAdd">Добавить</string>
+    <plurals name="communityAddCount">
+        <item quantity="one">Добавлено %1$s раз</item>
+        <item quantity="few">Добавлено %1$s раза</item>
+        <item quantity="many">Добавлено %1$s раз</item>
+        <item quantity="other">Добавлено %1$s раза</item>
+    </plurals>
     <string name="communityAddNamed">Добавить %1$s</string>
     <string name="communityAdded">Добавлено</string>
     <string name="communityAddedNoPanels">Вы пока не добавили ни одной панели.</string>
     <string name="communityAddedNoRunbooks">Вы пока не добавили ни одного руководства.</string>
+    <string name="communityAdds">Добавлений</string>
+    <string name="communityAddsFew">Добавлено менее 10 раз</string>
+    <string name="communityAddsMonth">%2$s, из них %1$s за последние 30 дней</string>
     <string name="communityAllFiles">Все файлы</string>
     <string name="communityAllKinds">Все</string>
     <string name="communityBackTo">Назад: %1$s</string>
@@ -2280,11 +2290,20 @@
     <string name="communityMineNoRunbooks">Вы пока не создали ни одного руководства. Попросите старпома создать его.</string>
     <string name="communityMineNotShared">Не опубликовано.</string>
     <string name="communityMineShared">Опубликована версия %1$s.</string>
+    <plurals name="communityMineSharedAdds">
+        <item quantity="one">Опубликована версия %2$s, добавлено %1$s раз.</item>
+        <item quantity="few">Опубликована версия %2$s, добавлено %1$s раза.</item>
+        <item quantity="many">Опубликована версия %2$s, добавлено %1$s раз.</item>
+        <item quantity="other">Опубликована версия %2$s, добавлено %1$s раза.</item>
+    </plurals>
+    <string name="communityMineSharedFew">Опубликована версия %1$s, добавлено менее 10 раз.</string>
     <string name="communityMineSharing">Публикуется. Прежде чем что-либо станет публичным, вас спросит карточка.</string>
     <string name="communityMineSignedOut">Войдите в GitHub в настройках, чтобы узнать, опубликовано ли это.</string>
     <string name="communityMineTakenBack">Вы отозвали публикацию. У тех, кто добавил это, копия остаётся.</string>
     <string name="communityMineTakingBack">Отзывается. Прежде чем что-либо изменится, вас спросит карточка.</string>
     <string name="communityMoreBy">Ещё от автора %1$s</string>
+    <string name="communityMostAddedPanels">Панели, которые добавляют чаще всего</string>
+    <string name="communityMostAddedRunbooks">Руководства, которые добавляют чаще всего</string>
     <string name="communityNewestPanels">Новейшие панели</string>
     <string name="communityNewestRunbooks">Новейшие руководства</string>
     <string name="communityNoMatch">Среди общего ничего не найдено по запросу «%1$s».</string>
@@ -2294,6 +2313,11 @@
     <string name="communityNoRunbooks">Руководствами пока никто не поделился.</string>
     <string name="communityNotRead">Ещё не прочитано.</string>
     <string name="communityNothing">Ничего</string>
+    <string name="communityOrder">Порядок</string>
+    <string name="communityOrderAdded">Чаще всего добавляют</string>
+    <string name="communityOrderBest">Самые подходящие</string>
+    <string name="communityOrderNewest">Сначала новые</string>
+    <string name="communityOrderUpdated">Недавно обновлённые</string>
     <string name="communityOtherFiles">Не показаны как текст: %1$s.</string>
     <string name="communityOutOfReach">Список недоступен. Последнее чтение: %1$s.</string>
     <string name="communityOutOfReachNever">Список недоступен. Проверьте подключение к интернету и повторите попытку.</string>
@@ -2304,6 +2328,12 @@
         <item quantity="other">%1$s панели</item>
     </plurals>
     <string name="communityPanels">Панели</string>
+    <plurals name="communityPanelsAdded">
+        <item quantity="one">%1$s панель, сначала самые добавляемые</item>
+        <item quantity="few">%1$s панели, сначала самые добавляемые</item>
+        <item quantity="many">%1$s панелей, сначала самые добавляемые</item>
+        <item quantity="other">%1$s панели, сначала самые добавляемые</item>
+    </plurals>
     <plurals name="communityPanelsBest">
         <item quantity="one">%1$s панель, сначала самые подходящие</item>
         <item quantity="few">%1$s панели, сначала самые подходящие</item>
@@ -2317,6 +2347,12 @@
         <item quantity="other">%1$s панели, сначала новые</item>
     </plurals>
     <string name="communityPanelsPlace">Общие панели</string>
+    <plurals name="communityPanelsUpdated">
+        <item quantity="one">%1$s панель, сначала недавно обновлённые</item>
+        <item quantity="few">%1$s панели, сначала недавно обновлённые</item>
+        <item quantity="many">%1$s панелей, сначала недавно обновлённые</item>
+        <item quantity="other">%1$s панели, сначала недавно обновлённые</item>
+    </plurals>
     <plurals name="communityPartCount">
         <item quantity="one">%1$s часть карточки</item>
         <item quantity="few">%1$s части карточек</item>
@@ -2330,6 +2366,12 @@
     <string name="communityReportNamed">Пожаловаться на %1$s</string>
     <string name="communityRepository">Репозиторий</string>
     <string name="communityRunbooks">Руководства</string>
+    <plurals name="communityRunbooksAdded">
+        <item quantity="one">%1$s руководство, сначала самые добавляемые</item>
+        <item quantity="few">%1$s руководства, сначала самые добавляемые</item>
+        <item quantity="many">%1$s руководств, сначала самые добавляемые</item>
+        <item quantity="other">%1$s руководства, сначала самые добавляемые</item>
+    </plurals>
     <plurals name="communityRunbooksBest">
         <item quantity="one">%1$s руководство, сначала самые подходящие</item>
         <item quantity="few">%1$s руководства, сначала самые подходящие</item>
@@ -2343,6 +2385,12 @@
         <item quantity="other">%1$s руководства, сначала новые</item>
     </plurals>
     <string name="communityRunbooksPlace">Общие руководства</string>
+    <plurals name="communityRunbooksUpdated">
+        <item quantity="one">%1$s руководство, сначала недавно обновлённые</item>
+        <item quantity="few">%1$s руководства, сначала недавно обновлённые</item>
+        <item quantity="many">%1$s руководств, сначала недавно обновлённые</item>
+        <item quantity="other">%1$s руководства, сначала недавно обновлённые</item>
+    </plurals>
     <string name="communityShareNewVersion">Опубликовать новую версию</string>
     <string name="communityShareNewVersionNamed">Опубликовать новую версию: %1$s</string>
     <plurals name="communityShowAllCount">
@@ -2390,6 +2438,8 @@
     <string name="communityTryAgain">Повторить</string>
     <string name="communityUnreadable">Эта версия Infinitary не может прочитать новейший список. Обновите Infinitary, чтобы увидеть его.</string>
     <string name="communityUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы увидеть, чем делятся люди.</string>
+    <string name="communityUpdatedPanels">Недавно обновлённые панели</string>
+    <string name="communityUpdatedRunbooks">Недавно обновлённые руководства</string>
     <string name="communityVersionShared">%2$s, опубликована %1$s</string>
     <plurals name="communityVersions">
         <item quantity="one">Версия</item>
@@ -10675,6 +10725,7 @@
     <string name="settingsSecretsUnlockToUse">Разблокируйте или проверьте хранилище, чтобы использовать секреты. Запросы на одобрение продолжают ждать.</string>
     <string name="settingsSecretsWaitForChange">Дождитесь окончания текущего изменения.</string>
     <string name="settingsSecretsWaitForSaving">Дождитесь окончания сохранения.</string>
+    <string name="settingsSharingAddCount">Пока «Диагностика» включена, добавление элемента из раздела «Сообщество» сообщает Infinitary Labs, какой элемент добавлен, чтобы его общее число видели все. Больше ничего не передаётся, а при выключенной «Диагностике» ничего не учитывается.</string>
     <string name="settingsSharingAskBody">Локальная модель обучена на записях решений, которыми люди решили поделиться. Ваш старпом может отправлять собственные записи со скрытыми данными — перед отправкой вы увидите их целиком. Модель работает одинаково в любом случае, и приложение спрашивает об этом только один раз.</string>
     <string name="settingsSharingAskContribute">Внести вклад</string>
     <string name="settingsSharingAskNotNow">Не сейчас</string>

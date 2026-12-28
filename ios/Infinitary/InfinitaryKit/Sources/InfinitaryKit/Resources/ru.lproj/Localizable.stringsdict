@@ -1723,6 +1723,26 @@
       <string>настройки · %1$ld значения</string>
     </dict>
   </dict>
+  <key>communityAddCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Добавлено %1$ld раз</string>
+      <key>few</key>
+      <string>Добавлено %1$ld раза</string>
+      <key>many</key>
+      <string>Добавлено %1$ld раз</string>
+      <key>other</key>
+      <string>Добавлено %1$ld раза</string>
+    </dict>
+  </dict>
   <key>communityFileCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1743,6 +1763,26 @@
       <string>%1$ld файла</string>
     </dict>
   </dict>
+  <key>communityMineSharedAdds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Опубликована версия %2$@, добавлено %1$ld раз.</string>
+      <key>few</key>
+      <string>Опубликована версия %2$@, добавлено %1$ld раза.</string>
+      <key>many</key>
+      <string>Опубликована версия %2$@, добавлено %1$ld раз.</string>
+      <key>other</key>
+      <string>Опубликована версия %2$@, добавлено %1$ld раза.</string>
+    </dict>
+  </dict>
   <key>communityPanelCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1761,6 +1801,26 @@
       <string>%1$ld панелей</string>
       <key>other</key>
       <string>%1$ld панели</string>
+    </dict>
+  </dict>
+  <key>communityPanelsAdded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld панель, сначала самые добавляемые</string>
+      <key>few</key>
+      <string>%1$ld панели, сначала самые добавляемые</string>
+      <key>many</key>
+      <string>%1$ld панелей, сначала самые добавляемые</string>
+      <key>other</key>
+      <string>%1$ld панели, сначала самые добавляемые</string>
     </dict>
   </dict>
   <key>communityPanelsBest</key>
@@ -1803,6 +1863,26 @@
       <string>%1$ld панели, сначала новые</string>
     </dict>
   </dict>
+  <key>communityPanelsUpdated</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld панель, сначала недавно обновлённые</string>
+      <key>few</key>
+      <string>%1$ld панели, сначала недавно обновлённые</string>
+      <key>many</key>
+      <string>%1$ld панелей, сначала недавно обновлённые</string>
+      <key>other</key>
+      <string>%1$ld панели, сначала недавно обновлённые</string>
+    </dict>
+  </dict>
   <key>communityPartCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1821,6 +1901,26 @@
       <string>%1$ld частей карточек</string>
       <key>other</key>
       <string>%1$ld части карточки</string>
+    </dict>
+  </dict>
+  <key>communityRunbooksAdded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld руководство, сначала самые добавляемые</string>
+      <key>few</key>
+      <string>%1$ld руководства, сначала самые добавляемые</string>
+      <key>many</key>
+      <string>%1$ld руководств, сначала самые добавляемые</string>
+      <key>other</key>
+      <string>%1$ld руководства, сначала самые добавляемые</string>
     </dict>
   </dict>
   <key>communityRunbooksBest</key>
@@ -1861,6 +1961,26 @@
       <string>%1$ld руководств, сначала новые</string>
       <key>other</key>
       <string>%1$ld руководства, сначала новые</string>
+    </dict>
+  </dict>
+  <key>communityRunbooksUpdated</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld руководство, сначала недавно обновлённые</string>
+      <key>few</key>
+      <string>%1$ld руководства, сначала недавно обновлённые</string>
+      <key>many</key>
+      <string>%1$ld руководств, сначала недавно обновлённые</string>
+      <key>other</key>
+      <string>%1$ld руководства, сначала недавно обновлённые</string>
     </dict>
   </dict>
   <key>communityShowAllCount</key>
