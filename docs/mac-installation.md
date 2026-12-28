@@ -49,9 +49,9 @@ A try at a direct copy's own update, or at the version of the computer it contro
 A Chromium network error (`net::ERR_…`) or one of Node's network codes says Infinitary could not reach the download when none of it had arrived, and that the download stopped before it finished once some had.
 An HTTP error from the release server says the status it answered, a checksum mismatch says the download did not match its published checksum, and a failure of Squirrel's staging, which the driver throws as `MacUpdateNotStaged` since Squirrel's errors carry no code, says the update could not be prepared to replace this copy.
 Squirrel can also give no answer at all,
-as it does in an app whose bundle was moved away while it opened,
+as seen in an app whose bundle was moved away while it opened,
 so the driver waits for one 5 minutes at most (`STAGING_ANSWER_MS`,
-`src/main/host/macUpdates.ts`),
+`src/main/host/macStagingLimit.ts`),
 then throws `MacUpdateNoAnswer`,
 and the words say to quit this copy and open it again.
 Until the app opens again only that same version is staged again, since a late answer names no version and would read as another one's.

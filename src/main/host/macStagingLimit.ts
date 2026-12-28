@@ -7,7 +7,7 @@ import { MacUpdateNoAnswer } from "@core/update/macUpdateFailures";
 export const STAGING_ANSWER_MS = 5 * 60_000;
 
 /**
- * Ends a staging Squirrel never answers, as in an app whose bundle was moved away under it.
+ * Ends a staging Squirrel never answers, as seen in an app whose bundle was moved away under it.
  * Squirrel cannot be cancelled and its answer names no version, so a late answer for one version
  * would read as another's: until the app opens again, only the unanswered version is staged again.
  */
