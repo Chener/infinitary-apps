@@ -19,7 +19,8 @@ import type { UpdateChecker } from "./updateChecker";
  * again once they are sent or cleared (the captain's "start the update now;
  * restart after the draft is resolved"). A try that does not go through is
  * tried again by itself a few times while the connection lasts
- * (`TRY_AGAIN_AFTER_MS`). It tells the home each step, and what it cannot do
+ * (`TRY_AGAIN_AFTER_MS`), except one only opening the app again gets past,
+ * which the home hears of at once. It tells the home each step, and what it cannot do
  * by itself, so the home's row and card say it.
  */
 export type AppFollowsHomeOptions = {
@@ -342,7 +343,7 @@ export class AppFollowsHome {
       this.tell({ version, step: "waiting", ...(asked ? { pressed: true } : {}) });
       return;
     }
-    if (this.tryAgain(connection, version)) return;
+    if (!("reopen" in result) && this.tryAgain(connection, version)) return;
     this.tell({
       version,
       step: "failed",

@@ -7,7 +7,6 @@ import { isAlphaVersion, isNewerVersion, isStableVersion } from "@shared/semver"
 import {
   nothingNewerNotice,
   type UpdateChannel,
-  type UpdateInstallResult,
   type UpdateStatus,
 } from "@shared/update";
 import { UPDATE_LATER, UPDATE_PROBLEMS } from "@shared/updateWords";
@@ -17,6 +16,7 @@ import { type ChannelPolicy, lockedChannel } from "./channelLock";
 import type { MacInstallation } from "./macInstallation";
 import {
   cleanUpdateError,
+  MacUpdateNoAnswer,
   macUpdateFailure,
   macUpdateFailureWords,
   type UpdateFailureLine,
@@ -29,7 +29,11 @@ import {
   resolveUpdateChannel,
   UPDATE_CHANNEL_MARKER,
 } from "./updateChannels";
-import type { InstalledUpdateChecker, KnownUpdate } from "./updateChecker";
+import type {
+  FollowedInstallResult,
+  InstalledUpdateChecker,
+  KnownUpdate,
+} from "./updateChecker";
 import { createUpdateSaving, type UpdateSaving } from "./updateWork";
 
 /** Native effects live in main; channel, version and consent policy live here (INF-640). */
@@ -331,9 +335,9 @@ export function createMacUpdateChecker(options: {
   }
 
   /** The install under way, which Update later waits on to answer where it rests. */
-  let inFlight: Promise<UpdateInstallResult> | undefined;
+  let inFlight: Promise<FollowedInstallResult> | undefined;
 
-  function install(stillWanted?: () => boolean): Promise<UpdateInstallResult> {
+  function install(stillWanted?: () => boolean): Promise<FollowedInstallResult> {
     if (inFlight) return installOnce(stillWanted);
     const run = installOnce(stillWanted);
     inFlight = run;
@@ -343,7 +347,7 @@ export function createMacUpdateChecker(options: {
     return run;
   }
 
-  async function installOnce(stillWanted?: () => boolean): Promise<UpdateInstallResult> {
+  async function installOnce(stillWanted?: () => boolean): Promise<FollowedInstallResult> {
     if (blocked) return { ok: false, problem: blocked };
     if (isInstalling()) return { ok: false, problem: m.updateAlreadyInstalling() };
     const consent = generation;
@@ -419,6 +423,7 @@ export function createMacUpdateChecker(options: {
       }
       if (error instanceof MacUpdateProblem && !(error instanceof MacUpdateReadyProblem))
         blocked = message;
+      if (error instanceof MacUpdateNoAnswer) return { ok: false, problem: message, reopen: true };
       return { ok: false, problem: message };
     } finally {
       if (download === controller) download = undefined;
@@ -513,7 +518,7 @@ export function createMacUpdateChecker(options: {
   function installFollowed(
     version: string,
     stillWanted: () => boolean,
-  ): Promise<UpdateInstallResult> {
+  ): Promise<FollowedInstallResult> {
     if (following !== version || offer?.version !== version)
       return Promise.resolve({ ok: false, problem: m.updateMacNotInstalled() });
     return install(stillWanted);

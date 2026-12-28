@@ -104,6 +104,14 @@ const REQUEST_HEADERS = { "User-Agent": "infinitary" };
 /** What a copy already holds about its updates: the channel it follows and a newer version offered on it. */
 export type KnownUpdate = { channel: UpdateChannel; offered: string | null };
 
+/**
+ * How installing the followed version ended. `reopen`: only opening the app
+ * again gets past it, so no try by itself in this run is worth making.
+ */
+export type FollowedInstallResult =
+  | UpdateInstallResult
+  | { ok: false; problem: string; later?: undefined; reopen: true };
+
 export type UpdateChecker = {
   /** Returns the cached status for the installed channel, refreshing once it goes stale. */
   getStatus: () => Promise<UpdateStatus>;
@@ -148,7 +156,7 @@ export type UpdateChecker = {
    * before the app quits: false keeps the app running and answers `later`,
    * with nothing staged or, past staging, staged for the next start.
    */
-  installFollowed?: (version: string, stillWanted: () => boolean) => Promise<UpdateInstallResult>;
+  installFollowed?: (version: string, stillWanted: () => boolean) => Promise<FollowedInstallResult>;
   /** Stops following a version, so the channel's own newest is the offer again. */
   unfollow?: () => void;
   /**
