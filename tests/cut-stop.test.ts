@@ -251,7 +251,9 @@ describe("the cut's watch", () => {
 
   // Each run's checks that failed, as GitHub listed them, and the first
   // half-minute reading after the first of them ended. What the real cut
-  // stopped from there on shows as cancelled in its list.
+  // stopped from there on shows as cancelled in its list, and what it created
+  // from there on, its stops and the upload it then skipped, an alpha that
+  // waits has not created yet.
   const waits: [string, RecordedJob[], string, string[]][] = [
     [
       "240",
@@ -292,7 +294,8 @@ describe("the cut's watch", () => {
 
   it.each(waits)(
     "waits for the second try of the checks the cut from main run %s failed on, and stops only when one fails",
-    async (_number, run, from, failed) => {
+    async (_number, recordedRun, from, failed) => {
+      const run = recordedRun.filter((job) => job.created_at <= from);
       const reading = readingAt(run, from);
       expect(cutFailures(reading)).toEqual(failed);
       expect(cutFailures(reading, true)).toEqual([]);

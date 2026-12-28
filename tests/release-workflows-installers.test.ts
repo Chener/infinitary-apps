@@ -284,7 +284,7 @@ it("runs the update check on Apple silicon only, updating from the signing job's
   expect(
     Object.values(jobs).map((job) => [
       workflowString(job.name, { inputs: { trigger: "Automatic alpha" } }),
-      workflowValue(job["runs-on"], { inputs: {}, vars: {} }),
+      workflowString(job["runs-on"], { inputs: {}, vars: {} }),
       job.strategy,
     ]),
   ).toEqual([

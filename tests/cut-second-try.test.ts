@@ -44,7 +44,8 @@ function names(file: string, second_try: boolean) {
         ...Object.fromEntries(
           ["build", "check", "build-arm64", "check-arm64", "update"].map((id) => [id, passed]),
         ),
-        "read-first-tries": { ...passed, outputs },
+        // A run that asks for no second try skips the reader.
+        "read-first-tries": second_try ? { ...passed, outputs } : { result: "skipped" },
       },
     },
     true,
@@ -60,7 +61,7 @@ describe("the checks an alpha cut tries twice", () => {
     const firsts = calls.flatMap((call) => SECOND_TRIES[call].map(({ name }) => name));
     const once = names(file, false);
     expect(once).toEqual(expect.arrayContaining(firsts));
-    expect(once.filter((name) => name.startsWith(SECOND_TRY))).toEqual([]);
+    expect(once.filter((name) => /^(Read |Second try: )/.test(name))).toEqual([]);
     expect(names(file, true).filter((name) => name.startsWith(SECOND_TRY))).toEqual(
       firsts.map((name) => `${SECOND_TRY}${name}`),
     );
