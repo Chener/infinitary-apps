@@ -1,0 +1,61 @@
+name: tmp-second-try
+on:
+  push:
+    branches: ['tmp/second-try-mac-*']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installer:
+    name: Automatic alpha · Signed installer publication gate
+    uses: ./.github/workflows/mac-installer.yml
+    with:
+      trigger: Automatic alpha
+      ref: ${{ github.sha }}
+      second_try: true
+  update:
+    name: Automatic alpha · Published-alpha update check
+    uses: ./.github/workflows/mac-update.yml
+    with:
+      trigger: Automatic alpha
+      ref: ${{ github.sha }}
+      version: 0.0.0
+      handoff_id: '0'
+      zip_name: none.zip
+      second_try: true
+  stop:
+    name: Automatic alpha · Stop ${{ matrix.job }}
+    if: ${{ endsWith(github.ref_name, '-cancelled') }}
+    strategy:
+      matrix:
+        job: [mac-installer-build, mac-update]
+    runs-on: ubuntu-24.04
+    needs: wait
+    concurrency:
+      group: ${{ format('batch-stop-{0}-{1}-{2}', github.run_id, github.run_attempt, matrix.job) }}
+      cancel-in-progress: true
+    steps:
+      - run: echo "Entered the group of ${{ matrix.job }}."
+  wait:
+    name: Automatic alpha · Let both checks start
+    if: ${{ endsWith(github.ref_name, '-cancelled') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sleep 120
+
+  behind:
+    name: Automatic alpha · Behind the checks
+    needs: [installer, update]
+    if: ${{ !cancelled() && needs.installer.result == 'success' && needs.update.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "The last try of every check passed."
+  results:
+    name: Automatic alpha · Results
+    needs: [installer, update, behind]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: echo "$NEEDS"
