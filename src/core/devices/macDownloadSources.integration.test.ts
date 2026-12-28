@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../hostEnv";
 import { HOME_COPY_BYTES_PER_SECOND, worthMoving } from "../update/updateSource";
@@ -39,7 +39,7 @@ const ANSWERS = [
   "refuses",
   "breaks off",
 ] as const;
-type Answer = (typeof ANSWERS)[number] | "cannot write";
+type Answer = (typeof ANSWERS)[number] | "cannot write" | "says nothing";
 /** What a speed test hears: 2 MB in two seconds, or 1,000 bytes a second until its limit. */
 type Speed = "fast" | "slow";
 
@@ -107,7 +107,7 @@ describe.runIf(process.platform === "darwin")("a Mac's own download and its two 
         .join(" ")} esac`,
       `headers() { printf "HTTP/2 200\\r\\ncontent-length: %s\\r\\n\\r\\n" "$(stat -f %z ${shellWord(zip)})" > "$head"; }`,
       'waits() { headers; : > "$out"; printf "%s" "$1" > "waits.$$"; exec /bin/sleep 1000; }',
-      `case "$how" in whole) headers; cat ${shellWord(zip)} > "$out";; altered) headers; cat ${shellWord(altered)} > "$out";; crawls) waits "$out";; stalls) waits "";; unreachable) exit 7;; refuses) exit 22;; "breaks off") headers; head -c 1000 ${shellWord(zip)} > "$out"; exit 18;; "cannot write") exit 23;; esac`,
+      `case "$how" in whole) headers; cat ${shellWord(zip)} > "$out";; altered) headers; cat ${shellWord(altered)} > "$out";; crawls) waits "$out";; stalls) waits "";; unreachable) exit 7;; refuses) exit 22;; "breaks off") headers; head -c 1000 ${shellWord(zip)} > "$out"; exit 18;; "cannot write") exit 23;; "says nothing") : > "waits.$$"; exec /bin/sleep 1000;; esac`,
     ]);
     const script = MAC_DOWNLOAD.split("/usr/bin/curl")
       .join(shellWord(join(bin, "curl")))
@@ -120,6 +120,8 @@ describe.runIf(process.platform === "darwin")("a Mac's own download and its two 
       env: { ...hostEnv(), PATH: `${bin}:/usr/bin:/bin:/usr/sbin:/sbin` },
       stdio: ["ignore", "ignore", "inherit"],
     });
+    // One the test's time limit cut off would otherwise crawl on after it.
+    onTestFinished(() => void child.kill());
     const code = await new Promise<number | null>((resolve) => child.once("close", resolve));
     const kept = join(into, "Infinitary.app", "payload");
     return {
@@ -172,12 +174,12 @@ describe.runIf(process.platform === "darwin")("a Mac's own download and its two 
     });
     const run = await download({
       host: "crawls",
-      github: "crawls",
+      github: "says nothing",
       words: [into ?? "", ...words.slice(0, 3), "1070", "10000", ...words.slice(5)],
     });
     expect(run).toMatchObject({ code: 6, left: [] });
     expect(run.asked.at(-1)).toBe("31 github");
-    // Nine seconds after the move, long before GitHub's copy counts as a crawl.
+    // Nine seconds after the move, not once its silence counts as a crawl.
     expect(run.seconds).toBe(40);
   });
 
