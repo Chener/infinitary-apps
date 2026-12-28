@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "trim-first-mate-action-catalog",
-      "reason": "Internal prompt trim: the first mate reads app action names from the existing catalog on demand. The same commands, settings, and consent rules remain available, with no visible change."
+      "reason": "Internal prompt trim: the first mate reads app action names and conditional task settings from existing on-demand reads. The same commands, settings, and consent rules remain available, with no visible change."
     }
   ]
 }
