@@ -486,7 +486,7 @@ such as how long ago its checks finished,
 changes none of them,
 so the held choice still goes.
 The same value closes the swipe menu and the question before Discard or Review carefully, and returns a card still flying off.
-The host's Discard beside Merge is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
+A button that discards the task is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
 Cancel takes focus; Enter never confirms, and only a separate Discard press sends the choice.
 Undo flies the card back in from the side it was thrown to; a held card dropped because it changed, closed or lost reach comes back the same way once no finger or flight holds the deck, and the count's place says for 4 seconds that it was not sent and why.
 A card whose choice went to be sent stays out of the deck (`PhoneSwipeHold.leaving`) until the stack drops it or its send settles, so it never shows again for a frame; a refusal brings it back with the session's notice.
