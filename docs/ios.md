@@ -1971,6 +1971,7 @@ Out of reach the rows last read stay under a line that says why nothing can be c
 and a phone the computer lets only read shows them with every press off;
 neither sends one (`PhoneCommunityTests`).
 The links are fixed addresses the phone opens in its own browser, so they need no computer and show on the sample too.
+The settings-community part of the phone check drives the page on the same home as the settings-pages part.
 The GitHub row reads the star (`inf:star:get`) and a press there records nothing, as What's new's ask on a phone records nothing (`docs/release-notes.md`, "The star ask").
 
 ## Installing on a phone
@@ -2356,6 +2357,9 @@ Intelligence,
 Runbooks,
 Usage and Automation,
 INF-3563),
+`settings-community` (Settings' Community with Find,
+Added and Mine,
+INF-19239),
 `panels` (the Panels tab from a fixture panel on the test home's real core,
 then that panel's title-row buttons,
 its cards on Home and its taps that open a task,

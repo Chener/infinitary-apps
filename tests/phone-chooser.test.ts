@@ -355,7 +355,7 @@ describe("the Duo and iPad passes of a branch request", () => {
     expect(stars.parts).toEqual(["rest"]);
     expect(stars.devices).toEqual(["ipad", "iphone"]);
     expect([stars.ipad, stars.duo]).toEqual([["rest"], []]);
-    // Settings' sheet, which 19 parts open, the fold part among them.
+    // Settings' sheet, which 20 parts open, the fold part among them.
     const sheet = "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift";
     const reach = partReach([sheet], "", [], () => undefined);
     const parts = requestedParts([sheet], reach).map(({ part }) => part);
@@ -368,6 +368,7 @@ describe("the Duo and iPad passes of a branch request", () => {
       "panels",
       "rest",
       "sample",
+      "settings-community",
       "settings-pages",
       "talk-compose",
     ]);

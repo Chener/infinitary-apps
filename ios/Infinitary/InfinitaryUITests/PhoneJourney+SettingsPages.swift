@@ -1,18 +1,15 @@
 import XCTest
 
-/// The settings-pages part (scripts/phone-test-plan.ts): its test and the steps only it takes.
+/// The settings-pages part (scripts/phone-test-plan.ts): its test, and the page readers the settings-community part shares.
 extension PhoneJourney {
     /// INF-3563, the approved plan and the captain's choices on it: the phone's Settings shows the computer's
     /// Intelligence (the allowance only), Automation (Pause, Resume, Pause all, and a draft turned on after the
     /// computer's review), Usage (read only), Projects and Runbooks, in the computer's own words, and signing in stays
     /// on the computer.
-    /// INF-17153's approved plan adds Community: the runbooks and panels people share, whose Add raises the computer's
-    /// consent card here, and the project's own pages, which need no computer. The approved plan for its tabs adds Added
-    /// and Mine on both apps: what was added, with Remove, and what the person made, with Share.
+    /// Community, the list's last row, is the settings-community part's to open.
     /// Data: this part's computer starts with four accounts, the allowance readings of three, two projects, a few weeks
     /// of recorded usage and four automations (tests/helpers/phoneSettings.ts), each written by the app's own writers,
-    /// and reads a public list of 41 runbooks and panels, one of them added, from its own loopback address; the person
-    /// made five runbooks, one in each standing the list gives a made item.
+    /// and one runbook added from the public list it reads at its own loopback address.
     /// Completion: each page shows what the computer holds; each change asked here is the computer's own afterwards
     /// (`settings-state`); a new allowance reading reaches the open page; the arrows, Return and Command-[ reach and
     /// leave every page. Escape leaves a page too, but XCTest's typist sends the simulator no key event for it, so
@@ -69,133 +66,6 @@ extension PhoneJourney {
         waitForSteadyTarget(rows[3])
         tapOnPhone(rows[3], repeatDiscarded: false)
         try await settingsRunbooks()
-
-        settingsShows(rows[7], "Runbooks and panels people share")
-        waitForSteadyTarget(rows[7])
-        tapOnPhone(rows[7], repeatDiscarded: false)
-        try await settingsCommunity()
-    }
-
-    private func settingsCommunity() async throws {
-        let recap = settingsPart("community-item-evening-recap"), clock = settingsPart("community-item-tokyo-clock")
-        let addRecap = app.buttons["community-add-evening-recap"], addLost = app.buttons["community-add-lost-clock"]
-        XCTAssertTrue(recap.waitForPresence(timeout: 20), app.debugDescription)
-        for words in ["Evening recap", "by ana-r · v1.0.0", "Gathers what each task did today into one evening note."] { settingsShows(recap, words) }
-        XCTAssertEqual(addRecap.label, "Add Evening recap", "VoiceOver names what Add adds")
-        XCTAssertLessThan(recap.frame.minY, clock.frame.minY, "Runbooks come before panels")
-        try await appearances("settings-community", showing: recap)
-
-        // One kind at a time, once there is more than fits.
-        let kinds = app.segmentedControls["community-kinds"]
-        tapOnPhone(kinds.buttons["Panels"], repeatDiscarded: false)
-        XCTAssertTrue(recap.waitForAbsence(timeout: 10), "Panels leaves the runbooks out\n\(app.debugDescription)")
-        XCTAssertTrue(clock.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(kinds.buttons["All"], repeatDiscarded: false)
-        XCTAssertTrue(recap.waitForPresence(timeout: 10), app.debugDescription)
-
-        let field = app.textFields["community-find"]
-        tapOnPhone(field, repeatDiscarded: false)
-        field.typeText("tokyo clock")
-        XCTAssertTrue(recap.waitForAbsence(timeout: 10), "The search leaves out what holds none of its words\n\(app.debugDescription)")
-        XCTAssertTrue(clock.waitForPresence(timeout: 10), app.debugDescription)
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "tokyo clock".count) + "abacus")
-        settingsShows(settingsPart("community-none"), "Nothing shared matches “abacus”.")
-        picture("settings-community-none")
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "abacus".count) + "\n")
-        XCTAssertTrue(recap.waitForPresence(timeout: 10), app.debugDescription)
-
-        // An add the computer refuses says why on its row, and no card goes up.
-        settingsScroll(to: addLost)
-        waitUntilEnabled(addLost)
-        tapOnPhone(addLost, repeatDiscarded: false)
-        settingsShows(settingsPart("community-error-lost-clock"), "Its files could not be fetched. Try again later.")
-        try await settingsKeeps("shared.asks", "0")
-
-        // Out of reach the rows stay, nothing can be added, and the project's own pages still open.
-        _ = try await home("offline")
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !addRecap.isEnabled }, object: nil, timeout: 40), .completed, app.debugDescription)
-        settingsShows(settingsPart("community-notice"), "Test Mac mini is out of reach, so nothing can be added now.")
-        waitForSteadyTarget(addRecap)
-        picture("settings-community-away")
-        for link in ["github", "discord", "x"] {
-            let page = app.buttons["community-\(link)"]
-            settingsScroll(to: page)
-            XCTAssertTrue(page.isEnabled, "\(link) opens without the computer")
-        }
-        _ = try await home("online")
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in addRecap.isEnabled }, object: nil, timeout: 40), .completed, app.debugDescription)
-
-        // Add closes Settings on the computer's own consent card, whose Add it adds the runbook there.
-        for _ in 0..<12 where !(addRecap.exists && addRecap.isHittable) { app.swipeDown(velocity: .slow) }
-        waitForSteadyTarget(addRecap)
-        tapOnPhone(addRecap, repeatDiscarded: false)
-        XCTAssertTrue(cardHeading("Add Evening recap?").waitForPresence(timeout: 30), app.debugDescription)
-        XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10), "Settings makes way for the card")
-        waitForShownBodyRevealed()
-        picture("settings-community-card")
-        try await settingsKeeps("shared.asks", "1")
-        try await settingsKeeps("shared.added.evening-recap", "false")
-        let add = app.buttons["card-action-add"]
-        reveal(add)
-        tapOnPhone(add, repeatDiscarded: false)
-        XCTAssertTrue(cardHeading("Add Evening recap?").waitForAbsence(timeout: 30), app.debugDescription)
-        try await settingsHolds("shared.added.evening-recap", "true")
-        try await settingsCommunityOwn()
-    }
-
-    /// The approved plan for Community's tabs, "Yes, Find, Added and Mine on both apps": Added shows the runbook just
-    /// added and asks once before Remove, then says nothing is added; Mine says how each made item stands, and Share
-    /// starts the computer's own task, whose card asks before anything is public.
-    private func settingsCommunityOwn() async throws {
-        tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
-        let community = app.buttons["phone-settings-community"], sides = app.segmentedControls["community-sides"]
-        // Settings opens again on the page the card took it from, or on its list.
-        XCTAssertTrue(app.buttons["close-phone-settings"].waitForPresence(timeout: 20), app.debugDescription)
-        if !sides.waitForPresence(timeout: 5) {
-            settingsScroll(to: community)
-            waitForSteadyTarget(community)
-            tapOnPhone(community, repeatDiscarded: false)
-        }
-        XCTAssertTrue(sides.waitForPresence(timeout: 20), app.debugDescription)
-        XCTAssertTrue(sides.buttons["Find"].isSelected, "Community opens on Find")
-        waitForSteadyTarget(sides)
-        tapOnPhone(sides.buttons["Added"], repeatDiscarded: false)
-        let recap = settingsPart("community-item-added-runbook-evening-recap")
-        let remove = app.buttons["community-remove-added-runbook-evening-recap"]
-        XCTAssertTrue(recap.waitForPresence(timeout: 20), app.debugDescription)
-        settingsShows(recap, "version 1.0.0")
-        XCTAssertFalse(settingsPart("community-links").exists, "The project's pages stay under Find")
-        try await appearances("settings-community-added", showing: recap)
-        let question = app.alerts.firstMatch
-        waitForSteadyTarget(remove)
-        tapOnPhone(remove, repeatDiscarded: false)
-        XCTAssertTrue(question.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(question.buttons["Keep"], repeatDiscarded: false)
-        XCTAssertTrue(question.waitForAbsence(timeout: 10), app.debugDescription)
-        try await settingsKeeps("shared.added.evening-recap", "true")
-        tapOnPhone(remove, repeatDiscarded: false)
-        XCTAssertTrue(question.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(question.buttons["Remove"], repeatDiscarded: false)
-        XCTAssertTrue(recap.waitForAbsence(timeout: 20), app.debugDescription)
-        settingsShows(settingsPart("community-empty-runbook"), "You added no runbooks yet.")
-        try await settingsKeeps("shared.added.evening-recap", "false")
-        picture("settings-community-added-none")
-
-        tapOnPhone(sides.buttons["Mine"], repeatDiscarded: false)
-        for (id, words) in [
-            ("release-checklist", "Shared as version 1.1.0."), ("weekly-budget", "Not shared."),
-            ("trip-planner", "You took it back."), ("garden-log", "Its files are gone from your repository"),
-            ("inbox-sweeper", "Withdrawn from Community as harmful."),
-        ] { settingsShows(settingsPart("community-item-mine-runbook-\(id)"), words) }
-        try await appearances("settings-community-mine", showing: settingsPart("community-item-mine-runbook-garden-log"))
-        let share = app.buttons["community-share-mine-runbook-weekly-budget"]
-        settingsScroll(to: share)
-        waitForSteadyTarget(share)
-        tapOnPhone(share, repeatDiscarded: false)
-        settingsShows(settingsPart("community-item-mine-runbook-weekly-budget"), "Being shared. A card asks you before anything is public.")
-        XCTAssertTrue(share.waitForAbsence(timeout: 10), app.debugDescription)
-        try await settingsKeeps("shared.sharing.weekly-budget", "share")
-        picture("settings-community-mine-sharing")
     }
 
     private func settingsIntelligence(from row: XCUIElement) async throws {
@@ -559,7 +429,7 @@ extension PhoneJourney {
         try await settingsKeeps("runbooks.standup-notes", "nil")
     }
 
-    private func settingsScroll(to element: XCUIElement) {
+    func settingsScroll(to element: XCUIElement) {
         for _ in 0..<12 where !element.exists || element.frame.maxY > app.frame.maxY - 40 { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(element.waitForPresence(timeout: 10), app.debugDescription)
     }
@@ -590,7 +460,7 @@ extension PhoneJourney {
         XCTAssertTrue(back.waitForAbsence(timeout: 10), "Back leaves the page once its transition finishes")
     }
 
-    private func settingsPart(_ id: String) -> XCUIElement {
+    func settingsPart(_ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
@@ -606,20 +476,20 @@ extension PhoneJourney {
         return ([element.label] + element.descendants(matching: .staticText).allElementsBoundByIndex.map(\.label)).joined(separator: "\n")
     }
 
-    private func settingsShows(_ element: XCUIElement, _ words: String, file: StaticString = #filePath, line: UInt = #line) {
+    func settingsShows(_ element: XCUIElement, _ words: String, file: StaticString = #filePath, line: UInt = #line) {
         let says = NSPredicate { _, _ in self.settingsEveryWord(element).contains(words) }
         XCTAssertEqual(waitForPhonePredicate(says, object: nil, timeout: 20), .completed,
                        "\(words) is not in \(settingsEveryWord(element))\n\(app.debugDescription)", file: file, line: line)
     }
 
     /// What the computer holds at a dotted path of `settings-state`, read once after the page showed the change.
-    private func settingsKeeps(_ path: String, _ expected: String, file: StaticString = #filePath, line: UInt = #line) async throws {
+    func settingsKeeps(_ path: String, _ expected: String, file: StaticString = #filePath, line: UInt = #line) async throws {
         let kept = try await settingsHeld(path)
         XCTAssertEqual(kept, expected, path, file: file, line: line)
     }
 
     /// As `settingsKeeps`, for a change the computer finishes after the phone has shown its answer.
-    private func settingsHolds(_ path: String, _ expected: String, file: StaticString = #filePath, line: UInt = #line) async throws {
+    func settingsHolds(_ path: String, _ expected: String, file: StaticString = #filePath, line: UInt = #line) async throws {
         let kept = try await readPhoneUntil(30, read: { try await settingsHeld(path) }, until: { $0 == expected })
         XCTAssertEqual(kept, expected, path, file: file, line: line)
     }
