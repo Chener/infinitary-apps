@@ -29,7 +29,7 @@ export function homeVoiceCardHost(input: {
     card: (cardId) => supervisor.cards.shown(cardId),
     // An ended card's draft is the captain's alone (docs/card-authoring.md, "What you
     // left on a card that ended"), and the voice's note goes to its provider.
-    draft: (cardId) => (supervisor.cards.has(cardId) ? drafts.of(cardId) : emptyDraft(cardId)),
+    draft: (cardId) => (supervisor.cards.has(cardId) || cardId ? drafts.of(cardId) : emptyDraft(cardId)),
     changeDraft: (cardId, change) => drafts.change(cardId, change),
     holds: (card) =>
       cardClickHolds(card.taskId ? tasks.get(card.taskId)?.delivery : undefined, card),

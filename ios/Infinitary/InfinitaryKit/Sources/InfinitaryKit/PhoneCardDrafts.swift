@@ -69,7 +69,7 @@ import Observation
     /// a card whose draft it holds, and its Close would delete a pick it has not counted.
     public func minusPutsAside(_ cardID: String) async -> Bool {
         await sync.settle(cardID)
-        return sendsAnswers(cardID)
+        return sendsAnswers(cardID) && cardID.isEmpty
     }
 
     /// The captain changed the words in the card's field.

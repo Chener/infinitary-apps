@@ -84,7 +84,7 @@ const settleDrafts = (): Promise<void> => running?.settle() ?? Promise.resolve()
  */
 export async function putUnsentAside(get: ShellGet, card: Card): Promise<boolean> {
   await settleDrafts();
-  if (!endedUnsent(get(), card)) return false;
+  if (!endedUnsent(get(), card) || card.id) return false;
   await window.infinitary.cards.minimize(card.id, true);
   return true;
 }

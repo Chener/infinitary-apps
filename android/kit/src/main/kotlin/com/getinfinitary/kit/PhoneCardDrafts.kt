@@ -446,7 +446,7 @@ class PhoneCardDrafts(
      */
     suspend fun minusPutsAside(cardId: String): Boolean {
         sync.settle(cardId)
-        return sendsAnswers(cardId)
+        return sendsAnswers(cardId) && cardId.isEmpty()
     }
 
     fun type(cardId: String, typed: String) {

@@ -173,7 +173,7 @@ export class EndedCards {
     const line = putOff ?? (settled && why ? settledLineOf(why) : endedLineOf(by, why));
     const ended = { by, ...(why ? { reason: why } : {}), at, ...line };
     const { shown, draft } = left ?? {};
-    return this.keep({ shown, draft: putOff && !inFrontOf(shown) ? undefined : draft }, ended);
+    return this.keep({ shown, draft: putOff ? undefined : draft }, ended);
   }
 
   /**

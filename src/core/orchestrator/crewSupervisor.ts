@@ -1685,7 +1685,7 @@ export class CrewSupervisor {
   close(cardId: string): void {
     // An ended card's minus closes it, since nothing on it can wait (INF-3071), but
     // never what the captain left unsent: that goes aside, and Close alone ends it.
-    if (this.cards.ended.draftOf(cardId)?.unsent && this.cards.ended.has(cardId)) {
+    if (cardId === "" && this.cards.ended.draftOf(cardId)?.unsent && this.cards.ended.has(cardId)) {
       this.cards.setMinimized(cardId, true);
       return;
     }

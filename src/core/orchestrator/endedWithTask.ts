@@ -121,7 +121,7 @@ export function putOffsEndedWith(
     }
     if (putOff.action !== PUT_OFF_BY_REPLY_ACTION_ID) continue;
     const draft = host.endedDrafts?.putOff(card.id, putOff);
-    if (!draft?.unsent) continue;
+    if (!draft?.unsent || card.id) continue;
     // A reviewer's question is its builder's, whose close is what then closes the review.
     const builder = reviewedTaskOf(card, host.tasks);
     const by = builder && host.tasks.get(builder)?.closedReason ? builder : taskId;
