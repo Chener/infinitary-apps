@@ -24,24 +24,28 @@ import Testing
         /// The presses that reached it since they were last taken, each as its channel and what it named.
         func taken() -> [String] { lock.withLock { defer { asked = [] }; return asked } }
 
-        private static let reads: [String: Any] = [
-            PhoneRequest.listingFind.rawValue: [
-                "state": "ready", "readAt": 1_798_000_000_000, "shared": ["panel": 0, "runbook": 0],
-                "found": ["panel": 0, "runbook": 0], "rows": [Any](),
-            ],
-            PhoneRequest.star.rawValue: ["starred": false],
-            PhoneRequest.runbooks.rawValue: [Any](),
-            PhoneRequest.addedPanels.rawValue: [Any](),
-            PhoneRequest.listingsMine.rawValue: [Any](),
-        ]
-        private static let presses: [String: Any] = [
-            PhoneRequest.listingAdd.rawValue: ["state": "asking", "cardId": "card-add"],
-            PhoneRequest.addedUpdate.rawValue: ["went": "asking", "card": "card-update"],
-            PhoneRequest.addedTurnOn.rawValue: [Any](),
-            PhoneRequest.runbookRemove.rawValue: [Any](),
-            PhoneRequest.addedPanelRemove.rawValue: [Any](),
-            PhoneRequest.share.rawValue: ["started": true, "taskId": "task-1", "title": "Share", "already": false],
-        ]
+        private static var reads: [String: Any] {
+            [
+                PhoneRequest.listingFind.rawValue: [
+                    "state": "ready", "readAt": 1_798_000_000_000, "shared": ["panel": 0, "runbook": 0],
+                    "found": ["panel": 0, "runbook": 0], "rows": [Any](),
+                ],
+                PhoneRequest.star.rawValue: ["starred": false],
+                PhoneRequest.runbooks.rawValue: [Any](),
+                PhoneRequest.addedPanels.rawValue: [Any](),
+                PhoneRequest.listingsMine.rawValue: [Any](),
+            ]
+        }
+        private static var presses: [String: Any] {
+            [
+                PhoneRequest.listingAdd.rawValue: ["state": "asking", "cardId": "card-add"],
+                PhoneRequest.addedUpdate.rawValue: ["went": "asking", "card": "card-update"],
+                PhoneRequest.addedTurnOn.rawValue: [Any](),
+                PhoneRequest.runbookRemove.rawValue: [Any](),
+                PhoneRequest.addedPanelRemove.rawValue: [Any](),
+                PhoneRequest.share.rawValue: ["started": true, "taskId": "task-1", "title": "Share", "already": false],
+            ]
+        }
 
         func send(_ message: URLSessionWebSocketTask.Message) async throws {
             guard !silent, case .string(let text) = message,
