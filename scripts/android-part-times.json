@@ -71,8 +71,8 @@
     "sample": 36950,
     "move-reach": 60000,
     "push-doze": 60000,
-    "settings-pages": 275000,
-    "settings-community": 100000,
+    "settings-pages": 256114,
+    "settings-community": 118263,
     "call": 94553,
     "big-home": 193320
   },
@@ -113,8 +113,8 @@
     "keyboard-pinned": 64835,
     "keys": 110000,
     "stylus": 64000,
-    "settings-pages": 330000,
-    "settings-community": 125000,
+    "settings-pages": 312565,
+    "settings-community": 132434,
     "call": 86561,
     "big-home": 193353
   }
