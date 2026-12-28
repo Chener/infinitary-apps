@@ -106,7 +106,8 @@ export const shareItem: Scenario =
       );
     }
     if (results.length > 2) return { text: "The card waits for the captain." };
-    if (results.length === 2) return report("A card waits for the captain.");
+    if (results.length === 2)
+      return { ...(report("A card waits for the captain.") as object), afterMs: back ? 10_000 : 0 } as ScenarioAnswer;
     const ask = /ask: (wa[0-9a-f]+)/.exec(last)?.[1];
     const why = (/- ([^\n]+)/.exec(last)?.[1] ?? last).replace(/["”]+$/, "");
     const notNow = { id: "not-now", label: "Not now", declines: true };
