@@ -271,7 +271,8 @@ fun SettingsSheet(
     // The public list is asked for once as the page opens, on Find; what changes on the computer reads its kept copy. How
     // a made item stands follows its share task, which nothing but the work itself tells of.
     val communityOpen = page == SettingsPage.Community
-    val communityOpened = remember { mutableStateOf(false) }
+    // Saved, since a turned phone or a new appearance draws this sheet anew and must not send the person back to Find.
+    val communityOpened = rememberSaveable { mutableStateOf(false) }
     val made = communityOpen && communitySide == PhoneCommunity.Side.Mine
     LaunchedEffect(community, communityOpen, settingsRevision, if (made) board?.seq else null) {
         var fresh = communityOpen && !communityOpened.value
