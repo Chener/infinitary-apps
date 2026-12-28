@@ -214,7 +214,8 @@ internal fun CardDeck(
     // How much of each card's page is built; one that says nothing of a card means its edge alone.
     var built by remember { mutableStateOf(emptyMap<String, DeckBuilt>()) }
     // INF-20538: the right arrow's card when it is not the one underneath, whose page loads out of sight behind the deck.
-    // Only the resting deck's preparation sets it, so a touch, a throw or a landing neither makes a page nor lets one go.
+    // The resting deck's preparation sets it, and so does a card that makes way for another (`makesWay`): a touch, a throw
+    // or a landing neither makes a page nor lets one go.
     var arrow by remember { mutableStateOf<String?>(null) }
     var menu by remember { mutableStateOf<DeckMenu?>(null) }
     var reason by remember { mutableStateOf<String?>(null) }
@@ -293,7 +294,9 @@ internal fun CardDeck(
     val neighbours = remember { if (context.getSystemService(ActivityManager::class.java).memoryClass >= 192) 1 else 0 }
     val afterShown = if (neighbours > 0 && showable.size > 2) showable[(showable.indexOfFirst { it.id == shownId } + 1) % showable.size] else null
     val arrowCard = afterShown?.takeIf { it.id != next?.id && it.panelEntryId == null }
-    val behind = showable.firstOrNull { it.id == arrow && it.id != shownId && it.id != next?.id && builtOf(it) != DeckBuilt.Edge }
+    // A new card that arrives takes the place underneath, and the card loaded there can become the arrow's: its page stays.
+    val behind = listOfNotNull(showable.firstOrNull { it.id == arrow }, arrowCard)
+        .firstOrNull { it.id != shownId && it.id != next?.id && builtOf(it) != DeckBuilt.Edge }
     SideEffect { standing[0] = setOfNotNull(shownId, next?.id.takeIf { nextBuilt != DeckBuilt.Edge }, behind?.id) }
     fun builds(id: String, how: DeckBuilt) {
         built = built.filterKeys { it in standing[0] } + (id to how)

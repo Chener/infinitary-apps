@@ -219,6 +219,22 @@ class PhoneSwipeDrawsTest : PhoneScreenFixture() {
         assertTrue("the page underneath is ready at rest", "page:c-6" in made())
     }
 
+    /** The bug: the arrival took the place underneath, and the card loaded there was dropped and made again for the arrow. */
+    @Test fun aNewCardArrivingOnAReadStackMakesOnlyItsOwnPage() {
+        joined(cards = 5, read = (1..5).toSet())
+        assertEquals(setOf("page:c-1", "body:c-1", "page:c-2", "body:c-2"), made())
+        drawn.clear()
+        stack += card()
+        push(stack)
+        rest()
+        assertEquals(listOf("page:c-6", "body:c-6"), drawn.filter { ':' in it })
+        drawn.clear()
+        compose.onNodeWithTag("card-pager").onChildren().onLast().performClick()
+        frames(LANDING_FRAMES) { false }
+        assertEquals("c-2", shown)
+        assertEquals("the arrow's page was kept", emptySet<String>(), made())
+    }
+
     /** INF-17652's limit on a phone short of memory: only the shown card's body, and no page for the arrow. */
     @Test fun aPhoneShortOfMemoryLoadsNoNeighbour() {
         joined(cards = 7, read = setOf(2, 3, 5, 7), memory = 128)

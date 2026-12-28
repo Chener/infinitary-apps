@@ -71,6 +71,7 @@ On a stack of new and read cards it checks that the page made at rest is the new
 twice in a row and after a card was read elsewhere,
 that the right arrow's page is made before it is pressed,
 that a phone short of memory makes no page for it,
+that a new card arriving on a read stack makes only its own page,
 that the card a turn left keeps its page for the turn back,
 that a turn right after a landing still leaves the next page ready,
 and that a card whose sighting the computer refused does not come up again.
