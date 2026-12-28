@@ -422,7 +422,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         id: PHONE_ADDED_RUNBOOK,
         presses: [{ kind: "update", name: "Update Standup notes to version 1.1.0" }],
       },
-      { id: PHONE_MADE.shared.id, state: "Yours", presses: [] },
+      { id: PHONE_MADE.shared.id, state: "Mine", presses: [] },
     ]);
     expect(names(open)[1]?.slice(0, 2).sort()).toEqual(["Tokyo clock", "World clocks"]);
     expect(open.find?.kinds?.choices.map((one) => one.value)).toEqual(["all", "runbook", "panel"]);
@@ -529,7 +529,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     const budget = `mine-runbook-${PHONE_MADE.unshared.id}`;
     const answered = community({ side: "mine", said: { [budget]: off } }).sections[0]?.rows;
     expect(answered?.find((row) => row.id === budget)?.error).toBe(
-      "Turn on the Share runbook in Settings, then press Share again.",
+      "Turn on the Share runbook in Settings, then try again.",
     );
 
     // The links need no computer: they stand with nothing read, whatever is between the phone and the list.
