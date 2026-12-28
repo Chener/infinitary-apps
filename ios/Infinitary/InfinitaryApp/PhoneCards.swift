@@ -194,9 +194,9 @@ struct PhoneCards<Content: View>: View {
                 if decks && deck.holdsDeck { deck.pendingShow = marked.id } else { selected = marked.id; past = nil }
             } else if decks {
                 // INF-11143: the deck's one order: the shown card stays while it is on the deck, else the card drawn under
-                // it comes up; unread cards wait for "N new" (the captain's answer to the plan's next-card question).
+                // it comes up, a new one first (INF-20538).
                 selected = PhoneCardDeckOrder.keeps(selected, drawn: drawn, previous: known.previous, ids: ids,
-                                                    hidden: deck.hold.hidden)
+                                                    fresh: newCards, hidden: deck.hold.hidden)
             } else if selected == nil || !ids.contains(selected!) {
                 // FI3-711 and INF-3155: an unread card first, else the card after the one that left, as on the Mac.
                 let unread = Set(stack.filter { !hasSeen($0) }.map(\.id))
@@ -266,14 +266,15 @@ struct PhoneCards<Content: View>: View {
 
     /// The cards whose bodies stay loaded: the row's neighbours, or with Swipe to decide on the deck's own next cards
     /// (INF-11143), which are the cards a throw brings up, with the card held for Undo, which Undo brings back, and the
-    /// card before the shown one, which the back chevron brings up.
+    /// cards after and before the shown one, which the chevrons bring up.
     var keptCards: [PhoneCard] {
         guard swipeToDecide && past == nil else { return rowCards.map(\.card) }
-        var cards = deckSlots.map(\.card)
+        let slots = deckSlots
+        var cards = slots.map(\.card)
         let held = deck.heldEntry.flatMap { entry in stack.first { $0.id == entry.version.cardID } }
         let before = visibleStack.count > 1
             ? visibleStack[PhoneCardRing.index(visibleIndex - 1, count: visibleStack.count)] : nil
-        for card in [held, before].compactMap({ $0 }) where !cards.contains(where: { $0.id == card.id }) { cards.append(card) }
+        for card in [held, before, arrowSlot(besides: slots)?.card].compactMap({ $0 }) where !cards.contains(where: { $0.id == card.id }) { cards.append(card) }
         return cards
     }
 
@@ -312,7 +313,7 @@ struct PhoneCards<Content: View>: View {
     private var cardDeck: some View {
         let peekCount = min(max(visibleStack.count - 1, 0), 2)
         return ZStack(alignment: .top) {
-            ForEach(deckSlots) { place in
+            ForEach(drawnSlots) { place in
                 let c = place.card
                 let leaves = !c.value["holdsPlace"].flag && visibleStack.count > 1
                 // INF-11143: the card underneath is a pane once the resting deck built it, and at the latest from the touch
@@ -328,14 +329,21 @@ struct PhoneCards<Content: View>: View {
                         .zIndex(shown ? 4 : 2)
                 } else {
                     PhoneCardDeckEdge(row: row, deck: deck, depth: place.depth)
-                        .background(alignment: .top) { if deck.loads.contains(place.id) { loading(c) } }
-                        .zIndex(Double(3 - place.depth))
+                        .background(alignment: .top) {
+                            // The right arrow's body stays inside the edge that covers it, wherever a drag moves that edge.
+                            if deck.loads.contains(place.id) {
+                                loading(c).scaleEffect(place.depth == PhoneCardDeckSlot.hiddenDepth ? 0.8 : 1, anchor: .top)
+                            }
+                        }
+                        .zIndex(Double(PhoneCardDeckSlot.hiddenDepth - place.depth))
                 }
             }
         }
         .padding(.top, CGFloat(peekCount) * PhoneSwipeDecideMotion.peekPt)
         // A card arriving or closing elsewhere moves the resting deck by an edge; a flight's own end tells of its move.
         .onChange(of: peekCount) { if !deck.holdsDeck { deckStops() } }
+        // INF-20538: a card read or new elsewhere changes which card is underneath with the stack as it was.
+        .onChange(of: preparedCards) { keepDeckBodies() }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .overlay { if reduceMotion { PhoneCardSwipeChip(deck: deck) } }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { row.width = $0 }
