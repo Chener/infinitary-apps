@@ -1,0 +1,17 @@
+{
+  "id": "workload-limits",
+  "kind": "runbook",
+  "name": "Workload limits",
+  "description": "On your press, writes task, CPU and memory limits into an automation. They hold back new tasks, never slow running ones. Ship status, Task cards, Computers and Model usage set no such limits.",
+  "author": "rojcarranza",
+  "repository": "https://github.com/rojcarranza/workload-limits",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "54d20272f4aa64afbe4b1e386ea1877185c1d883",
+      "listedOn": "2026-12-29"
+    }
+  ],
+  "repositoryId": 1517272475
+}

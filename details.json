@@ -11,5 +11,6 @@
 {"id":"ship-status","commit":"bbe0f3184024bfa08cb108c7640e9e470c3bd5fe","skills":0,"cardParts":0,"panels":1,"pictures":[]},
 {"id":"task-cards","commit":"e501bbb0d2a08a7f3be3376c8c434286841638cb","skills":0,"cardParts":0,"panels":1,"pictures":[{"path":"preview-dark.png","sha256":"e15b7187e13eb159862eb7dceabf6f81c521bc0db7000284d50c29ba466b731a","bytes":79133,"width":640,"height":1020},{"path":"preview-light.png","sha256":"62070863070f57d6b6cb0959e9ae3c7e821edfd0c640f276d557d08b23b75df0","bytes":78843,"width":640,"height":1020}]},
 {"id":"weekly-limits","commit":"f8cb576c135b3643e9d0d377fec24cc16f1a2078","skills":0,"cardParts":0,"panels":1,"pictures":[]},
-{"id":"workflow-timeline","commit":"5f5d9b0dfe7adaab03e2ce7be82b8dcdd2b88546","skills":0,"cardParts":0,"panels":1,"pictures":[]}
+{"id":"workflow-timeline","commit":"5f5d9b0dfe7adaab03e2ce7be82b8dcdd2b88546","skills":0,"cardParts":0,"panels":1,"pictures":[]},
+{"id":"workload-limits","commit":"54d20272f4aa64afbe4b1e386ea1877185c1d883","skills":0,"cardParts":0,"panels":1}
 ]}
