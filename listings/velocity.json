@@ -1,0 +1,17 @@
+{
+  "id": "velocity",
+  "kind": "panel",
+  "name": "Velocity",
+  "description": "Tasks completed and pull requests merged per hour and per day, across every device.",
+  "author": "leecalcote",
+  "repository": "https://github.com/leecalcote/velocity",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "985ab34efedfa3ed01100468a075edfd3cd6b134",
+      "listedOn": "2026-12-29"
+    }
+  ],
+  "repositoryId": 1517339337
+}
