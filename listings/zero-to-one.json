@@ -1,0 +1,17 @@
+{
+  "id": "zero-to-one",
+  "kind": "runbook",
+  "name": "Zero to one",
+  "description": "A guided workflow that takes a problem or an idea to deployed production software, in eight phases.",
+  "author": "ammfed",
+  "repository": "https://github.com/ammfed/zero-to-one-runbook",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "commit": "be231ee335975b7380a884afd9d5038716515a4f",
+      "listedOn": "2026-12-29"
+    }
+  ],
+  "repositoryId": 1516472918
+}
