@@ -1,0 +1,17 @@
+{
+  "id": "subscriptions-and-computers",
+  "kind": "panel",
+  "name": "Subscriptions and computers",
+  "description": "Your AI accounts' limits and resets, your API budgets, and every computer's load, RAM and disk, together in one panel instead of one for limits and another for computers.",
+  "author": "soydachi",
+  "repository": "https://github.com/soydachi/subscriptions-and-computers",
+  "repositoryId": 1518088970,
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.1",
+      "commit": "06e586b72c9e40f99449e97a286fb5ffafc8ba01",
+      "listedOn": "2026-12-30"
+    }
+  ]
+}
