@@ -1,0 +1,17 @@
+{
+  "id": "grill-me",
+  "kind": "runbook",
+  "name": "Grill me",
+  "description": "Run plan interviews in plain or docs mode; docs mode can add glossary and decision records to authorized builds.",
+  "author": "barrettj",
+  "repository": "https://github.com/barrettj/grill-me",
+  "repositoryId": 1517622108,
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.2.0",
+      "commit": "e99295a6f5796eca9e2351844e85308a193b0e9e",
+      "listedOn": "2026-12-30"
+    }
+  ]
+}
