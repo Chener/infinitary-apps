@@ -1,0 +1,17 @@
+{
+  "id": "computer-load",
+  "kind": "panel",
+  "name": "Computer load",
+  "description": "Shows each computer's load, its tasks and the account each running task uses, read from usage records. Drag or key queued tasks to reorder; a button drafts that request in your message box.",
+  "author": "Rixter145",
+  "repository": "https://github.com/Rixter145/computer-load",
+  "repositoryId": 1518528089,
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.1",
+      "commit": "bb7529e4481eb6fd27de2d5b65433f26c579a7f8",
+      "listedOn": "2026-12-30"
+    }
+  ]
+}
