@@ -1,0 +1,17 @@
+{
+  "id": "bug-echo",
+  "kind": "runbook",
+  "name": "Bug echo",
+  "description": "Checks similar places for a fixed defect without widening the repair.",
+  "author": "barrettj",
+  "repository": "https://github.com/barrettj/bug-echo",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "a6c509d9ef410722bac7deab8cdb4dacc2a68681",
+      "listedOn": "2026-12-30"
+    }
+  ],
+  "repositoryId": 1517592536
+}
