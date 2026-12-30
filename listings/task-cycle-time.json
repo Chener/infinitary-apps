@@ -1,0 +1,17 @@
+{
+  "id": "task-cycle-time",
+  "kind": "panel",
+  "name": "Usage Breakdown",
+  "description": "Shows 7-day task time by lane, recorded tokens, and estimated spend by project.",
+  "author": "upnorthmedia",
+  "repository": "https://github.com/upnorthmedia/task-cycle-time",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "47884a6058843687e66420e890ebdbb9f64018cb",
+      "listedOn": "2026-12-30"
+    }
+  ],
+  "repositoryId": 1518738360
+}
