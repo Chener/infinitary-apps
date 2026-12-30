@@ -1,0 +1,17 @@
+{
+  "id": "create-tech-design",
+  "kind": "runbook",
+  "name": "Create tech design",
+  "description": "Plans a feature as a technical design, one question per card, with the captain's sign-off on each. Method credited to Human Layer.",
+  "author": "renatoastra",
+  "repository": "https://github.com/renatoastra/create-tech-design",
+  "repositoryId": 1518498994,
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.1",
+      "commit": "fd96ee87a3835e10990f3cffa3b9a536b3fea085",
+      "listedOn": "2026-12-30"
+    }
+  ]
+}
