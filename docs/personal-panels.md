@@ -124,9 +124,8 @@ The app's own Activity panel and a task's record read without it and keep the em
 The `quota` and `tasks-and-feed` skills teach the read beside the instrument and the honesty rules; their fixtures (`quota-glance`, `crew-reports`) are written on it, and the e2e feeds the quota one through the fixture seam (`INFINITARY_QUOTA_FIXTURE_DIR`).
 
 Declare `models.catalog` separately and call `reads.subscribe("models.catalog", listener)` for the home computer's signed-in accounts, including connections with no quota window.
-Each `PanelModelCatalog` names the provider as quota does (`custom` for a custom connection),
-the same `accountLabel` and `billing` (`subscription` or `pay_per_use`),
-never an account id or sign-in identity.
+Each `PanelModelCatalog` gives the `provider`, the same `accountLabel` as `quota.snapshot` and the `billing` (`subscription` or `pay_per_use`), never an account id or sign-in identity.
+For a custom connection, `provider` is always `custom`, not the connection's `fm-custom-…` provider id used by `quota.snapshot`.
 Only `status: "current"` confirms the account's visible `models` (model ids); `[]` then means none, after excluding hidden models, ones the runtime cannot serve and held models.
 `readAt` is the account list's time in epoch milliseconds, or the oldest matching check for a custom connection, not the allowance time.
 After one catalog refresh interval the list is `stale`; `fallback` lists runtime candidates without a verifiable account reading, never a grant.
