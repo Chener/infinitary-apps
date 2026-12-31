@@ -1,0 +1,17 @@
+{
+  "id": "claude-usage",
+  "kind": "panel",
+  "name": "Claude usage",
+  "description": "Shows how much of your Claude 5-hour and 7-day limits you have used, where you will be by the reset at this pace, and when each one resets.",
+  "author": "ShovonCodes",
+  "repository": "https://github.com/ShovonCodes/claude-usage",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "388a35d8778fc1028e78e7fccae725e12969f254",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519187251
+}

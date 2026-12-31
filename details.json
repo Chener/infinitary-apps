@@ -2,6 +2,7 @@
 {"id":"adhd-card-wording","commit":"1d272388e324d0c3da160989fd657c98ddb94b88","skills":0,"cardParts":0,"panels":0},
 {"id":"bug-echo","commit":"a6c509d9ef410722bac7deab8cdb4dacc2a68681","skills":1,"cardParts":0,"panels":0},
 {"id":"claude-quota","commit":"3731ae026ca498c8de5155df7ac9bca00c752fd6","skills":0,"cardParts":0,"panels":1,"pictures":[]},
+{"id":"claude-usage","commit":"388a35d8778fc1028e78e7fccae725e12969f254","skills":0,"cardParts":0,"panels":1,"pictures":[{"path":"preview-dark.png","sha256":"97915b33bd1c464f698ae85c066f682918a1555d96989fa67d531673cc009689","bytes":21024,"width":640,"height":340},{"path":"preview-light.png","sha256":"6c519e47858bb903971396f9ee290029554ee1e75bbeb799955fc70abd7693ca","bytes":21116,"width":640,"height":340}]},
 {"id":"computer-load","commit":"bb7529e4481eb6fd27de2d5b65433f26c579a7f8","skills":0,"cardParts":0,"panels":1,"pictures":[]},
 {"id":"computers","commit":"d9e92397df2b265f74fb5c70403d790a5b478c98","skills":0,"cardParts":0,"panels":1,"pictures":[{"path":"preview-dark.png","sha256":"35fdd7040248d189d71383bfa732f7bcfc59e1841323e9a87add8343252c8cb9","bytes":53454,"width":640,"height":670},{"path":"preview-light.png","sha256":"04998f663be23623e7ef77f2f8ddae5a5e1fca676cfafc8a4d6e744e11a1e339","bytes":54112,"width":640,"height":670}]},
 {"id":"create-tech-design","commit":"fd96ee87a3835e10990f3cffa3b9a536b3fea085","skills":1,"cardParts":0,"panels":0},
