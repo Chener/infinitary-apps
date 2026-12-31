@@ -126,7 +126,8 @@ The `quota` and `tasks-and-feed` skills teach the read beside the instrument and
 Declare `models.catalog` separately and call `reads.subscribe("models.catalog", listener)` for the home computer's signed-in accounts, including connections with no quota window.
 Each `PanelModelCatalog` gives the `provider` and the same `accountLabel` as `quota.snapshot`, never an account id or sign-in identity.
 `billing` is `subscription` or `pay_per_use`.
-It is absent for access configured in Claude Code: that access determines who pays, and the panel cannot tell.
+For Claude, only a confirmed subscription sign-in gives `subscription`.
+When the sign-in has not been read or Claude Code's configured access determines who pays, `billing` is absent.
 For a custom connection, `provider` is always `custom`, not the connection's `fm-custom-…` provider id used by `quota.snapshot`.
 Only `status: "current"` confirms the account's visible `models` (model ids); `[]` then means none, after excluding hidden models, ones the runtime cannot serve and held models.
 `readAt` is the account list's time in epoch milliseconds, or the oldest matching check for a custom connection, not the allowance time.

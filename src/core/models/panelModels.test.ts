@@ -27,7 +27,7 @@ it("distinguishes a current empty list, stale access, a failed read and a fallba
   const accounts: AccountView[] = [
     account("acct-work", CODEX_PROVIDER_ID, "Work"),
     account("acct-home", CODEX_PROVIDER_ID, "Home"),
-    account("acct-claude", CLAUDE_PROVIDER_ID, "sam@example.com"),
+    { ...account("acct-claude", CLAUDE_PROVIDER_ID, "sam@example.com"), claudeLogin: "terminal" },
     { ...account("acct-router", "openrouter", "Team"), kind: "api_key" },
     {
       ...account("acct-api", "fm-custom-0123456789abcdef", "Team gateway"),
@@ -38,13 +38,18 @@ it("distinguishes a current empty list, stale access, a failed read and a fallba
       ...account("acct-company", CLAUDE_PROVIDER_ID, "Claude Code access"),
       access: "organization",
     },
+    // #3776: warm-up skips paused accounts, so an unread Claude row has no billing evidence.
+    { ...account("acct-paused", CLAUDE_PROVIDER_ID, "lee@example.com"), enabled: false },
   ];
   const offered = parseCodexModelList(
     JSON.parse(readFileSync(join(__dirname, "fixtures", "codexCatalogVisibility.json"), "utf8")),
   );
   if (!offered) throw new Error("Unrecognized Codex visibility fixture");
   const served = new ServedModels({
-    accounts: () => accounts.map(({ id, providerId }) => ({ accountId: id, providerId })),
+    accounts: () =>
+      accounts
+        .filter((a) => a.enabled)
+        .map(({ id, providerId }) => ({ accountId: id, providerId })),
     readers: {
       [CODEX_PROVIDER_ID]: async ({ accountId }) => ({
         status: "ok",
@@ -114,6 +119,7 @@ it("distinguishes a current empty list, stale access, a failed read and a fallba
       models: ["gpt-6.3-astra"],
     },
     { provider: "claude", accountLabel: "Account 2", status: "failed" },
+    { provider: "claude", accountLabel: "Account 3", status: "unavailable" },
   ]);
   // #3776: a scheduled Pi refresh can fail even as the account's own list succeeds.
   catalogFailed = true;

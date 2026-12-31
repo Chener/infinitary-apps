@@ -153,7 +153,7 @@ declare module "@infinitary/contracts" {
   export type PanelModelCatalog = {
     provider: string;
     accountLabel?: string;
-    /** Absent when Claude Code's configured access determines who pays. */
+    /** Absent when the Claude sign-in is unread or Claude Code's configured access determines who pays. */
     billing?: "subscription" | "pay_per_use";
     status: "current" | "stale" | "fallback" | "failed" | "unavailable";
     readAt?: number;

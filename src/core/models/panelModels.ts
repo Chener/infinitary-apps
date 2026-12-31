@@ -37,7 +37,8 @@ export function panelModels(
         provider: custom ? "custom" : (allowanceProviderOf(providerId) ?? providerId),
         ...(label === undefined ? {} : { accountLabel: label }),
       };
-      if (!account.access) row.billing = takesBudget(providerId) ? "pay_per_use" : "subscription";
+      if (providerId !== CLAUDE_PROVIDER_ID || (account.claudeLogin && !account.access))
+        row.billing = takesBudget(providerId) ? "pay_per_use" : "subscription";
       const available = pool.get(id);
       // A scheduled Pi refresh can fail while the account's own list still lands.
       const ownList = served.reads(providerId);
