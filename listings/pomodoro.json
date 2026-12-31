@@ -1,0 +1,17 @@
+{
+  "id": "pomodoro",
+  "kind": "panel",
+  "name": "Pomodoro",
+  "description": "A quiet focus and break timer with presets and finish prompts.",
+  "author": "zachuri",
+  "repository": "https://github.com/zachuri/pomodoro",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "2955b05551ddbbb4e9b349685d7971e3e90aa39c",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519249485
+}
