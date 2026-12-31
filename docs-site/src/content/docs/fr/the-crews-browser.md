@@ -32,7 +32,7 @@ Le navigateur d’un équipier peut ouvrir :
 
 - les sites web publics, en https ;
 - les pages du même ordinateur, comme un projet que l’équipier y fait tourner ;
-- un site du réseau de votre bureau, de votre domicile ou de votre VPN, une fois que vous l’avez listé sous [Sites privés](#private-sites).
+- un site qui nécessite une adresse du réseau de votre bureau, de votre domicile ou de votre VPN ou l’adresse de substitution d’une application proxy, une fois son nom ajouté sous [Sites privés](#private-sites).
 
 Pendant que l’équipier pilote, le navigateur refuse une page qui demande votre caméra, votre micro, votre presse-papiers ou vos notifications.
 Un site qui demande une clé d’accès apprend qu’il n’y en a pas, et propose donc un autre moyen, comme un mot de passe ou un code.
@@ -166,8 +166,9 @@ Si une connexion gardée n’a pas connecté la page, la carte suivante propose 
 
 ## Sites privés {#private-sites}
 
-Un site du réseau de votre bureau, de votre domicile ou de votre VPN n’est joint qu’une fois que vous l’avez listé.
-Si une application proxy fournit une adresse de substitution pour un site public, ajoutez aussi son nom à la liste pour que les navigateurs des tâches puissent l’ouvrir.
+Si une adresse publique est accessible en https, vous n’avez pas besoin d’ajouter le nom, même si le proxy fournit aussi une adresse de substitution.
+
+Ajoutez un nom si un navigateur de tâche a besoin d’une adresse privée ou de l’adresse de substitution d’une application proxy.
 Quand un équipier en a besoin d’un, votre second vous le demande sur une carte, comme « Laisser les navigateurs des tâches joindre wiki.corp.example ? ».
 Appuyez sur **Autoriser** pour l’ajouter, ou sur **Pas maintenant** ; votre second n’en ajoute jamais un lui-même.
 
@@ -176,7 +177,8 @@ La liste se trouve sous **Sites privés** dans Réglages → **Intégrations**, 
 - Appuyez sur **Site**, tapez un nom comme `wiki.corp.example`, et appuyez sur **Ajouter**.
 - Un suffixe comme `.corp.example.com` couvre tous les noms en dessous.
 - Une entrée est un nom, jamais une adresse numérique.
-- **Retirer** enlève un site de la liste, et les navigateurs des tâches cessent aussitôt de le joindre.
+- **Retirer** ne révoque que l’accès accordé par cette entrée.
+  L’accès en https aux adresses publiques et les autres entrées correspondantes restent valables.
 
 Un site listé s’ouvre en https ou en http, depuis n’importe quelle page, comme dans un navigateur ordinaire.
 Infinitary bloque les connexions directes aux programmes accessibles uniquement en local et aux métadonnées du cloud.

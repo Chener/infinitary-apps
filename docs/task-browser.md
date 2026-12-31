@@ -279,8 +279,9 @@ A task browser needs the captain to list a name before it can use a private addr
 Settings › Integrations › Private sites holds the list (`PrivateSitesSection`), one box after the Infinitary command box: one row per entry with Remove, a suffix's row saying it covers every name under it, and a "+ Site" button that opens the field in its place, which adds one with Enter or Add and closes with Escape or Cancel.
 An entry is a name (`wiki.corp.example`) or a suffix of two or more parts (`.corp.example.com`, typed with or without `*`) that covers every name under it but not its own bare name (`normalizePrivateSite`, `listsPrivateSite`, `src/shared/privateSites.ts`).
 An entry is never an address, `localhost` or a top-level domain alone, and a pasted address adds its host.
-When the captain or a crewmate's report names a site of either kind, the first mate offers the app's own Allow card (`private-site-allow` in `src/shared/actions.ts`).
-The card names the site or suffix and explains what a proxy app can reach.
+When the captain or a crewmate's report names a site that needs such an address, the first mate offers the app's own Allow card (`private-site-allow` in `src/shared/actions.ts`).
+A working public address over https needs no entry, even when the same name also has a stand-in answer.
+The card names the site or suffix, and both the card and the box in Settings explain what a proxy app can reach.
 Only the captain's click on Allow adds the entry, landing on Settings › Integrations with the box in view and the site listed.
 
 The home keeps the list in one file (`PrivateSites`, `src/core/browser/privateSites.ts`, `private-sites.json`) and is its one writer.
@@ -291,9 +292,9 @@ the home gives its own browsers the new list and sends it to each computer with 
 or that asked for the list,
 since a browser starting there is not heard open yet (`inf:task-browser:private-sites`,
 `PlacedBrowsers.holdsSites`),
-and every browser's guard ends the connections it holds to a name no longer listed (`ConnectionGuardHandle.recheck`),
-so a removed site stops loading at once,
-on every page.
+and every browser's guard ends the connections it holds to a name no longer listed (`ConnectionGuardHandle.recheck`).
+Remove withdraws only the access that entry granted (`private-site-remove` in `src/shared/settingsActs.ts`).
+Other entries that match the name still apply, and the browser can still use a public answer over https.
 A computer out of reach at the change takes the list when the home hears from it again (`PlacedBrowsers.reached`), and the guard checks the list again once a dial ends, so a Remove that lands mid-dial ends that connection too.
 An answer and a change's order can cross on the way (`docs/connection.md`,
 "Pacing and liveness"),
@@ -303,8 +304,8 @@ Until then a list that arrives only takes sites away (`privateSitesOnBoth`,
 `src/shared/privateSites.ts`),
 and the computer asks again at once, for a task with an open browser or else for the task it last asked for,
 whose browser may still be starting:
-a removed site stays blocked whichever arrives first,
-and an added one is reached a round trip after its order.
+a withdrawn permission stays withdrawn whichever arrives first,
+and a new one takes effect a round trip after its order.
 `src/core/browser/privateSites.arrivals.bounded.test.ts` checks this over every order in which two changes and one open, or one change and two opens, can cross,
 and over every point at which a first browser's engine can finish starting among two changes.
 Every computer admitted to work on the current contract includes this order; an older computer must update before it can run work.
@@ -338,7 +339,7 @@ and an address written out stays words there as well (`isSafeCardHref`,
 `docs/card-authoring.md`,
 "Links").
 Each window and phone reads the list from the home (`inf:browser:private-sites`) and hears each add or Remove,
-so a site removed from the list stops opening from a card at once;
+so a plain http link loses this permission when the last matching entry is removed;
 the main process reads it again before it opens a plain http link (`opensFromCard`,
 `src/core/openExternal.ts`).
 
