@@ -1,0 +1,17 @@
+{
+  "id": "working",
+  "kind": "panel",
+  "name": "Working",
+  "description": "Your running and idle tasks at a glance: last step, stage from build to merge, computer, model and open questions.",
+  "author": "eboziev",
+  "repository": "https://github.com/eboziev/working",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "865484fca3872bbd50edafcde2fea0d9e1b5dd8a",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519198526
+}
