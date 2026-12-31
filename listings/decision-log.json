@@ -1,0 +1,17 @@
+{
+  "id": "decision-log",
+  "kind": "runbook",
+  "name": "Decision Log",
+  "description": "Adds a table to every merge card and pull request listing the decisions made without asking you, the other options considered and why each was chosen.",
+  "author": "ninjz",
+  "repository": "https://github.com/ninjz/decision-log",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "3021fb5f7cec2db95a123faaa32ba17f70d2ceb9",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519148818
+}

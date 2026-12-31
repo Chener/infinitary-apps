@@ -5,6 +5,7 @@
 {"id":"computer-load","commit":"bb7529e4481eb6fd27de2d5b65433f26c579a7f8","skills":0,"cardParts":0,"panels":1,"pictures":[]},
 {"id":"computers","commit":"d9e92397df2b265f74fb5c70403d790a5b478c98","skills":0,"cardParts":0,"panels":1,"pictures":[{"path":"preview-dark.png","sha256":"35fdd7040248d189d71383bfa732f7bcfc59e1841323e9a87add8343252c8cb9","bytes":53454,"width":640,"height":670},{"path":"preview-light.png","sha256":"04998f663be23623e7ef77f2f8ddae5a5e1fca676cfafc8a4d6e744e11a1e339","bytes":54112,"width":640,"height":670}]},
 {"id":"create-tech-design","commit":"fd96ee87a3835e10990f3cffa3b9a536b3fea085","skills":1,"cardParts":0,"panels":0},
+{"id":"decision-log","commit":"3021fb5f7cec2db95a123faaa32ba17f70d2ceb9","skills":0,"cardParts":0,"panels":0},
 {"id":"decisions","commit":"d4c1b0dfa792be358dacf4031cf1060b70974367","skills":0,"cardParts":0,"panels":1,"pictures":[{"path":"preview-dark.png","sha256":"ee228d71421db3a5cdc87618c35b6ae51a315c57da4d6e644c5654d487766898","bytes":46616,"width":640,"height":492},{"path":"preview-light.png","sha256":"36583bdb193ef0a56ce1ad58bb572edf48d2d82911e304c1ff1232a63d6748fb","bytes":46508,"width":640,"height":492}]},
 {"id":"formal-verification-lean","commit":"148a2b7fad70c90eb451ea7080aeee5008625c6c","skills":1,"cardParts":0,"panels":0},
 {"id":"gh-activity","commit":"a8caafd6e68a77d1be23e6318aa03baab85d9a58","skills":0,"cardParts":0,"panels":1,"pictures":[]},
