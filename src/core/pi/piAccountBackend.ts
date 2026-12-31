@@ -515,9 +515,9 @@ export class PiAccountBackend implements AccountBackend {
   }
 
   /** A catalog refresh is not an account grant. Only a custom connection checks each id itself. */
-  catalogCheck(accountId: string): { failed: boolean; checkedAt?: number } {
+  catalogCheck(accountId: string, providerId: string): { failed: boolean; checkedAt?: number } {
     const runtime = this.settledRuntime(accountId);
-    if (runtime && catalogRefreshFailed(runtime)) return { failed: true };
+    if (runtime && catalogRefreshFailed(runtime, providerId)) return { failed: true };
     const checkedAt = this.custom.checkedAt(accountId);
     return checkedAt === undefined ? { failed: false } : { failed: false, checkedAt };
   }

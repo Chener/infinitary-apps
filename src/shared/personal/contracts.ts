@@ -104,7 +104,8 @@ export type * from "./computerContracts";
 export type PanelModelCatalog = {
   provider: string;
   accountLabel?: string;
-  billing: "subscription" | "pay_per_use";
+  /** Absent when Claude Code's configured access determines who pays. */
+  billing?: "subscription" | "pay_per_use";
   status: "current" | "stale" | "fallback" | "failed" | "unavailable";
   readAt?: number;
   /** Model ids, excluding hidden and inaccessible models. */

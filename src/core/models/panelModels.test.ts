@@ -34,10 +34,15 @@ it("distinguishes a current empty list, stale access, a failed read and a fallba
       kind: "api_key",
       modelHolds: [{ model: "gpt-5.5", since: at, resetsAt: at + 60_000 }],
     },
+    {
+      ...account("acct-company", CLAUDE_PROVIDER_ID, "Claude Code access"),
+      access: "organization",
+    },
   ];
   const offered = parseCodexModelList(
     JSON.parse(readFileSync(join(__dirname, "fixtures", "codexCatalogVisibility.json"), "utf8")),
-  )!;
+  );
+  if (!offered) throw new Error("Unrecognized Codex visibility fixture");
   const served = new ServedModels({
     accounts: () => accounts.map(({ id, providerId }) => ({ accountId: id, providerId })),
     readers: {
@@ -65,9 +70,12 @@ it("distinguishes a current empty list, stale access, a failed read and a fallba
         ).map((id) => ({ id, provider: providerId })),
       })),
   };
+  let catalogFailed = false;
   const pi = {
     catalogCheck: (id: string) =>
-      id === "acct-api" ? { failed: false, checkedAt: at - 1000 } : { failed: false },
+      id === "acct-api"
+        ? { failed: false, checkedAt: at - 1000 }
+        : { failed: catalogFailed && (id === "acct-work" || id === "acct-router") },
   };
   const read = (now: number) => panelModels(vault, served, { offerRead: () => undefined }, pi, now);
   expect(read(at)[0]).toMatchObject({ status: "unavailable" });
@@ -105,8 +113,17 @@ it("distinguishes a current empty list, stale access, a failed read and a fallba
       readAt: at - 1000,
       models: ["gpt-6.3-astra"],
     },
+    { provider: "claude", accountLabel: "Account 2", status: "failed" },
   ]);
-  expect(read(at + CATALOG_REFRESH_EVERY_MS)[0]).toMatchObject({
+  // #3776: a scheduled Pi refresh can fail even as the account's own list succeeds.
+  catalogFailed = true;
+  const checked = read(at);
+  expect(checked[0]).toMatchObject({ status: "current", models: ["gpt-6.3-astra"] });
+  expect(checked[3]).toMatchObject({ status: "failed" });
+  const later = read(at + CATALOG_REFRESH_EVERY_MS);
+  // Custom connections are checked on save, not by the scheduled refresh.
+  expect(later[4]).toMatchObject({ status: "current", readAt: at - 1000 });
+  expect(later[0]).toMatchObject({
     status: "stale",
     readAt: at,
     models: ["gpt-6.3-astra"],

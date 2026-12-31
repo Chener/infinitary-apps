@@ -96399,7 +96399,6 @@
           },
           "required": [
             "provider",
-            "billing",
             "status"
           ]
         }

@@ -36,23 +36,20 @@ export function panelModels(
       const row: Omit<PanelModelCatalog, "status"> = {
         provider: custom ? "custom" : (allowanceProviderOf(providerId) ?? providerId),
         ...(label === undefined ? {} : { accountLabel: label }),
-        billing: takesBudget(providerId) ? "pay_per_use" : "subscription",
       };
+      if (!account.access) row.billing = takesBudget(providerId) ? "pay_per_use" : "subscription";
       const available = pool.get(id);
-      const check = pi.catalogCheck(id);
+      // A scheduled Pi refresh can fail while the account's own list still lands.
+      const ownList = served.reads(providerId);
+      const check = ownList ? undefined : pi.catalogCheck(id, providerId);
       const read = served.read(id);
       const readAt =
         providerId === ANTIGRAVITY_PROVIDER_ID
           ? antigravity.offerRead(id)
-          : (read?.at ?? check.checkedAt);
-      if (served.lastFailure(id) || check.failed || readAt === "failed")
+          : (read?.at ?? check?.checkedAt);
+      if (readAt === "failed" || (ownList ? served.lastFailure(id) : check?.failed))
         return { ...row, status: "failed" };
-      if (
-        !account.enabled ||
-        !available ||
-        !vault.servesSync(id) ||
-        (served.reads(providerId) && !read)
-      )
+      if (!account.enabled || !available || !vault.servesSync(id) || (ownList && !read))
         return { ...row, status: "unavailable" };
       const visible =
         read && new Set(read.models.filter((model) => !model.hidden).map((model) => model.id));
@@ -66,7 +63,10 @@ export function panelModels(
       if (readAt === undefined) return { ...row, status: "fallback", models };
       return {
         ...row,
-        status: readAt > now || now - readAt >= CATALOG_REFRESH_EVERY_MS ? "stale" : "current",
+        status:
+          !custom && (readAt > now || now - readAt >= CATALOG_REFRESH_EVERY_MS)
+            ? "stale"
+            : "current",
         readAt,
         models,
       };

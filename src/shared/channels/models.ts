@@ -121,7 +121,7 @@ export const modelChannels = {
       z.object({
         provider: z.string(),
         accountLabel: z.string().optional(),
-        billing: z.enum(["subscription", "pay_per_use"]),
+        billing: z.enum(["subscription", "pay_per_use"]).optional(),
         status: z.enum(["current", "stale", "fallback", "failed", "unavailable"]),
         readAt: z.number().optional(),
         models: z.array(z.string()).optional(),

@@ -218,7 +218,9 @@ For `models.catalog`, show an account's `models` as available only when its `sta
 then `[]` means no visible models. A `stale` list is old and a `fallback` lists unverified
 candidates. Neither confirms access. `failed` means the read failed; `unavailable` means the
 account is not serving or has no list in hand. Neither carries `models`. `readAt` is the
-catalog time in epoch milliseconds, not the quota time. Past use does not prove access.
+catalog time in epoch milliseconds, not the quota time. A custom connection stays `current`
+while its saved model checks still match, however old `readAt` is. Past use does not prove access.
+If `billing` is absent, Claude Code's configured access determines who pays; do not guess.
 
 `settings.current` reads the captain's app settings a panel may show, by name: declare it in `reads`, then call `reads.subscribe("settings.current", { names: ["ambient-music", "theme"] }, listener)`.
 Each name delivers its value (`PanelSettingValues`): `ambient-music` is `{ on, paused, style, volume }`, `theme` is `{ theme }`, and `font`, `window-wash`, `window-size`, `crew-model-names`, `crew-labels`, `notifications`, `cost-limit`, `summary-point`, `personal-resources` and `panels-switch` read the same way.

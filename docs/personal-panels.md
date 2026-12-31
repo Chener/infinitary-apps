@@ -124,11 +124,15 @@ The app's own Activity panel and a task's record read without it and keep the em
 The `quota` and `tasks-and-feed` skills teach the read beside the instrument and the honesty rules; their fixtures (`quota-glance`, `crew-reports`) are written on it, and the e2e feeds the quota one through the fixture seam (`INFINITARY_QUOTA_FIXTURE_DIR`).
 
 Declare `models.catalog` separately and call `reads.subscribe("models.catalog", listener)` for the home computer's signed-in accounts, including connections with no quota window.
-Each `PanelModelCatalog` gives the `provider`, the same `accountLabel` as `quota.snapshot` and the `billing` (`subscription` or `pay_per_use`), never an account id or sign-in identity.
+Each `PanelModelCatalog` gives the `provider` and the same `accountLabel` as `quota.snapshot`, never an account id or sign-in identity.
+`billing` is `subscription` or `pay_per_use`.
+It is absent for access configured in Claude Code: that access determines who pays, and the panel cannot tell.
 For a custom connection, `provider` is always `custom`, not the connection's `fm-custom-…` provider id used by `quota.snapshot`.
 Only `status: "current"` confirms the account's visible `models` (model ids); `[]` then means none, after excluding hidden models, ones the runtime cannot serve and held models.
 `readAt` is the account list's time in epoch milliseconds, or the oldest matching check for a custom connection, not the allowance time.
-After one catalog refresh interval the list is `stale`; `fallback` lists runtime candidates without a verifiable account reading, never a grant.
+A periodically refreshed list turns `stale` after one refresh interval.
+A custom connection stays `current` with its original `readAt` while its saved checks still match: only saving or asking for a check tests its models.
+`fallback` lists runtime candidates without a verifiable account reading, never a grant.
 A failed read (`failed`) and a list not in hand or an account not serving (`unavailable`) carry no models.
 The read starts no check and makes no claims about release dates or primary models, which these lists do not establish.
 A panel may show past use separately, never as evidence of access.

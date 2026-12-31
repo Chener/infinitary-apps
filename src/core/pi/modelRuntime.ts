@@ -426,11 +426,11 @@ export function modelLookup(
 
 const refreshing = new Set<Promise<unknown>>();
 
-// A failed refresh keeps the offline snapshot routable, not confirmed.
-const failedCatalogs = new WeakSet<ModelRuntime>();
+// Pi's getError() combines unrelated providers and configuration errors.
+const failedCatalogs = new WeakMap<ModelRuntime, ReadonlySet<string>>();
 
-export function catalogRefreshFailed(runtime: ModelRuntime): boolean {
-  return failedCatalogs.has(runtime) || runtime.getError() !== undefined;
+export function catalogRefreshFailed(runtime: ModelRuntime, providerId: string): boolean {
+  return failedCatalogs.get(runtime)?.has(providerId) ?? false;
 }
 
 function tracked<T>(work: Promise<T>): Promise<T> {
@@ -490,14 +490,13 @@ async function refreshInBackground(
       signal: AbortSignal.timeout(MODEL_REFRESH_TIMEOUT_MS),
       ...(force ? { force } : {}),
     });
+    failedCatalogs.set(runtime, new Set(result.errors.keys()));
     cut = result.aborted;
     landed = !result.aborted && result.errors.size === 0;
   } catch {
     // A failed refresh leaves the offline catalog, and its pass runs again below.
   }
   if (cut) await runtime.refresh({ allowNetwork: false }).catch(() => undefined);
-  if (landed) failedCatalogs.delete(runtime);
-  else failedCatalogs.add(runtime);
   try {
     onRefreshed?.();
   } catch {
