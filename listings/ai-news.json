@@ -1,0 +1,17 @@
+{
+  "id": "ai-news",
+  "kind": "panel",
+  "name": "AI news",
+  "description": "The latest AI headlines from four news sites. Needs an MCP integration named RSS feeds at rss-feed.dsh.sh/mcp, over https.",
+  "author": "vikyw89",
+  "repository": "https://github.com/vikyw89/ai-news",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "084acdf246a65b28f681c1a7f2f86638217b8b91",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519806160
+}
