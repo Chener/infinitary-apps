@@ -70,7 +70,7 @@ import { type CustomApiSecrets, startCustomApiKeys } from "./customApiKeys";
 import { newCutOff, settledCutOff, withCredits, withGateway } from "./cutOffChanges";
 import { claudeLoginContext, MachineLogins } from "./machineLogins";
 import { ModelHoldBook } from "./modelHolds";
-import { modelLookup } from "./modelRuntime";
+import { catalogRefreshFailed, modelLookup } from "./modelRuntime";
 import {
   activateAddedOneActive,
   migrateOneActivePins,
@@ -1117,6 +1117,14 @@ export class AccountVault {
           ? this.pi.settledRuntime(account.id) !== undefined
           : this.lastStatus.has(account.id)),
     );
+  }
+
+  /** A catalog refresh is not an account grant. Only a custom connection checks each id itself. */
+  catalogCheck(accountId: string): { failed: boolean; checkedAt?: number } {
+    const runtime = this.pi.settledRuntime(accountId);
+    if (runtime && catalogRefreshFailed(runtime)) return { failed: true };
+    const checkedAt = this.pi.custom.checkedAt(accountId);
+    return checkedAt === undefined ? { failed: false } : { failed: false, checkedAt };
   }
 
   /**

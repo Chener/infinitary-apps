@@ -1336,6 +1336,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // user's own models.json providers. Everything else served stays
     // reachable by name through the slot view's `byName`.
     "inf:models:available": () => services.slots.listedOf(services.availableModels()),
+    "inf:models:catalog": () => services.panelModels(),
 
     "inf:models:slots": () => services.slots.view(),
 

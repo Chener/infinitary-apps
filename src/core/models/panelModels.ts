@@ -1,0 +1,70 @@
+import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { takesBudget } from "@shared/budgetProviders";
+import { isCustomApiProvider } from "@shared/customApi";
+import type { PanelModelCatalog } from "@shared/personal/contracts";
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
+import { allowanceProviderOf } from "@shared/quota";
+import type { AntigravityHome } from "../antigravity/antigravityHome";
+import type { AccountVault } from "../pi/accountVault";
+import { panelAccountLabel } from "../quota/panelAccountLabels";
+import { CATALOG_REFRESH_EVERY_MS } from "./accountStore";
+import type { ServedModels } from "./servedModels";
+
+/** The routing pool can fall back to a shipped list. Only an account's own read confirms access. */
+export function panelModels(
+  vault: Pick<
+    AccountVault,
+    "viewsNow" | "availableModelsByAccount" | "catalogCheck" | "servesSync"
+  >,
+  served: Pick<ServedModels, "read" | "reads" | "lastFailure">,
+  antigravity: Pick<AntigravityHome, "offerRead">,
+  now = Date.now(),
+): PanelModelCatalog[] {
+  const accounts = vault.viewsNow();
+  const claude = accounts.filter((a) => a.providerId === CLAUDE_PROVIDER_ID).map((a) => a.id);
+  const pool = new Map(vault.availableModelsByAccount().map((row) => [row.accountId, row.models]));
+  return accounts
+    .filter((a) => a.connected && !a.needsReauth)
+    .map((account): PanelModelCatalog => {
+      const { id, providerId } = account;
+      const label = panelAccountLabel(providerId, id, account.label, claude);
+      const custom = isCustomApiProvider(providerId);
+      const row: Omit<PanelModelCatalog, "status"> = {
+        provider: custom ? "custom" : (allowanceProviderOf(providerId) ?? providerId),
+        ...(label === undefined ? {} : { accountLabel: label }),
+        billing: takesBudget(providerId) ? "pay_per_use" : "subscription",
+      };
+      const available = pool.get(id);
+      const check = vault.catalogCheck(id);
+      const read = served.read(id);
+      const readAt =
+        providerId === ANTIGRAVITY_PROVIDER_ID
+          ? antigravity.offerRead(id)
+          : (read?.at ?? check.checkedAt);
+      if (served.lastFailure(id) || check.failed || readAt === "failed")
+        return { ...row, status: "failed" };
+      if (
+        !account.enabled ||
+        !available ||
+        !vault.servesSync(id) ||
+        (served.reads(providerId) && !read)
+      )
+        return { ...row, status: "unavailable" };
+      const visible =
+        read && new Set(read.models.filter((model) => !model.hidden).map((model) => model.id));
+      const models = available.flatMap((model) =>
+        model.provider === providerId &&
+        (!visible || visible.has(model.id)) &&
+        !account.modelHolds?.some((hold) => hold.model === model.id)
+          ? [model.id]
+          : [],
+      );
+      if (readAt === undefined) return { ...row, status: "fallback", models };
+      return {
+        ...row,
+        status: readAt > now || now - readAt >= CATALOG_REFRESH_EVERY_MS ? "stale" : "current",
+        readAt,
+        models,
+      };
+    });
+}

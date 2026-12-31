@@ -426,6 +426,13 @@ export function modelLookup(
 
 const refreshing = new Set<Promise<unknown>>();
 
+// A failed refresh keeps the offline snapshot routable, not confirmed.
+const failedCatalogs = new WeakSet<ModelRuntime>();
+
+export function catalogRefreshFailed(runtime: ModelRuntime): boolean {
+  return failedCatalogs.has(runtime) || runtime.getError() !== undefined;
+}
+
 function tracked<T>(work: Promise<T>): Promise<T> {
   refreshing.add(work);
   const settle = () => refreshing.delete(work);
@@ -489,6 +496,8 @@ async function refreshInBackground(
     // A failed refresh leaves the offline catalog, and its pass runs again below.
   }
   if (cut) await runtime.refresh({ allowNetwork: false }).catch(() => undefined);
+  if (landed) failedCatalogs.delete(runtime);
+  else failedCatalogs.add(runtime);
   try {
     onRefreshed?.();
   } catch {
