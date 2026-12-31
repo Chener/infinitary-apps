@@ -1,0 +1,17 @@
+{
+  "id": "clock",
+  "kind": "panel",
+  "name": "Clock",
+  "description": "Shows the time in glowing dot digits, with the date, UTC offset and a bar of the day's half hours.",
+  "author": "vikyw89",
+  "repository": "https://github.com/vikyw89/clock",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "5aa2224e5a2ccfb1d76c81c242cd4d1f4923f3df",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519802120
+}
