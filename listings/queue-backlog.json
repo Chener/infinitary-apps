@@ -1,0 +1,17 @@
+{
+  "id": "queue-backlog",
+  "kind": "panel",
+  "name": "Task counts",
+  "description": "Counts your open tasks by what each is doing or waiting for, and warns when a stalled task holds others up.",
+  "author": "hsuperman",
+  "repository": "https://github.com/hsuperman/queue-backlog",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "78a1219194585faa07a4c81a82807b7e1b497d51",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519716466
+}
