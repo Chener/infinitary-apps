@@ -1,0 +1,17 @@
+{
+  "id": "theme-toggle",
+  "kind": "panel",
+  "name": "Theme",
+  "description": "A panel with one switch that changes Infinitary between light and dark theme.",
+  "author": "sadik1121",
+  "repository": "https://github.com/sadik1121/theme-toggle",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "f418963333192afbc3da49b0d597a5c81ff5934a",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1518965965
+}
