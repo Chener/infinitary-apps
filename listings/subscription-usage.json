@@ -1,0 +1,17 @@
+{
+  "id": "subscription-usage",
+  "kind": "panel",
+  "name": "Subscription usage",
+  "description": "See how much of each AI subscription's allowance is left, and whether you are on an even pace.",
+  "author": "vikyw89",
+  "repository": "https://github.com/vikyw89/subscription-usage",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "3bfc5f31a2ba10a0b68b14da1f728bdf92df6335",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519792672
+}
