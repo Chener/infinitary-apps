@@ -2,7 +2,7 @@
   "id": "weekly-limits",
   "kind": "panel",
   "name": "Usage limits",
-  "description": "Shows how much of each AI account's weekly limit and 5-hour window is used, the Fable limit in its detail, and when each resets.",
+  "description": "Shows each AI account's weekly limit, 5-hour window and Fable limit, pay-per-use budgets, tokens today and this month, typed Claude account names and an optional provider spend row.",
   "author": "m-moravcik",
   "repository": "https://github.com/m-moravcik/weekly-limits",
   "repositoryId": 1517059113,
@@ -12,6 +12,11 @@
       "version": "1.1.0",
       "commit": "f8cb576c135b3643e9d0d377fec24cc16f1a2078",
       "listedOn": "2026-12-29"
+    },
+    {
+      "version": "1.2.0",
+      "commit": "3498e9df5a23c04d081205f3ead909345c8069a1",
+      "listedOn": "2026-12-31"
     }
   ]
 }
