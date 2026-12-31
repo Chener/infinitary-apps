@@ -1,0 +1,17 @@
+{
+  "id": "active-models",
+  "kind": "panel",
+  "name": "Active by model",
+  "description": "Shows active tasks grouped by harness and model, broken down into working, merging, and blocked or stalled counts.",
+  "author": "hsuperman",
+  "repository": "https://github.com/hsuperman/active-models",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "02113f2a63b2c8049a17ad4dedde80b0bdb49f0c",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519778979
+}
