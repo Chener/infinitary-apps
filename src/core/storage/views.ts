@@ -61,6 +61,7 @@ const SLOT_VALUES = "('premium', 'high', 'medium', 'low')";
 const LATEST_SNAPSHOT = "(SELECT MAX(id) FROM quota_snapshots)";
 
 // Both quota views must use the same panel-safe name and age for a carried reading.
+// i18n-exempt: SQL, never shown to a person
 const QUOTA_ACCOUNT = `SELECT
   json_extract(p.value, '$.provider') AS provider,
   json_extract(p.value, '$.panelAccountLabel') AS account_label,
@@ -412,6 +413,7 @@ WHERE q.id = ${LATEST_SNAPSHOT}`,
       "saved_resets_available",
       "saved_resets_applicable",
     ],
+    // i18n-exempt: SQL, never shown to a person
     select: `${QUOTA_ACCOUNT},
   json_extract(p.value, '$.credits.state') AS credits_state,
   json_extract(p.value, '$.credits.usedPercent') AS credits_used_percent,
