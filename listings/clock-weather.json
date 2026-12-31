@@ -1,0 +1,17 @@
+{
+  "id": "clock-weather",
+  "kind": "panel",
+  "name": "Weather",
+  "description": "Shows the weather and air quality for the city of your time zone, read from Open-Meteo.",
+  "author": "ShovonCodes",
+  "repository": "https://github.com/ShovonCodes/clock-weather",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "b256aaa1b686acbb9e72850628889ed934dc01de",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1519230418
+}
