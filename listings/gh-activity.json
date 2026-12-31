@@ -2,16 +2,21 @@
   "id": "gh-activity",
   "kind": "panel",
   "name": "GitHub activity",
-  "description": "Counts each connected GitHub account's contributions over the year and lists today's pull requests, grouped by repository.",
+  "description": "A year of contributions and today's pull requests from one connected GitHub account, with your own repository groups.",
   "author": "m-moravcik",
   "repository": "https://github.com/m-moravcik/gh-activity",
+  "repositoryId": 1517061525,
   "license": "MIT",
   "versions": [
     {
       "version": "1.0.0",
       "commit": "a8caafd6e68a77d1be23e6318aa03baab85d9a58",
       "listedOn": "2026-12-29"
+    },
+    {
+      "version": "1.1.0",
+      "commit": "bb4c2921c0d7744c1077e1970fce8ac35fecd817",
+      "listedOn": "2026-12-31"
     }
-  ],
-  "repositoryId": 1517061525
+  ]
 }
