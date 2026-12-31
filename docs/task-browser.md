@@ -275,11 +275,13 @@ A certificate that does not verify is refused under every policy ("Where a page 
 
 ## Private sites
 
-A site on an office, home or VPN network has a private address, so a task browser reaches it only once the captain lists it.
+A task browser needs the captain to list a name before it can use a private address on an office, home or VPN network or a proxy app's stand-in address for a public site.
 Settings › Integrations › Private sites holds the list (`PrivateSitesSection`), one box after the Infinitary command box: one row per entry with Remove, a suffix's row saying it covers every name under it, and a "+ Site" button that opens the field in its place, which adds one with Enter or Add and closes with Escape or Cancel.
 An entry is a name (`wiki.corp.example`) or a suffix of two or more parts (`.corp.example.com`, typed with or without `*`) that covers every name under it but not its own bare name (`normalizePrivateSite`, `listsPrivateSite`, `src/shared/privateSites.ts`).
 An entry is never an address, `localhost` or a top-level domain alone, and a pasted address adds its host.
-The first mate never adds one: when a crewmate's report names a private site the task needs, it puts up the app's own Allow card (`private-site-allow` in `src/shared/actions.ts`), and only the captain's click on Allow adds the site, landing on Settings › Integrations with the box in view and the site listed.
+When the captain or a crewmate's report names a site of either kind, the first mate offers the app's own Allow card (`private-site-allow` in `src/shared/actions.ts`).
+The card names the site or suffix and explains what a proxy app can reach.
+Only the captain's click on Allow adds the entry, landing on Settings › Integrations with the box in view and the site listed.
 
 The home keeps the list in one file (`PrivateSites`, `src/core/browser/privateSites.ts`, `private-sites.json`) and is its one writer.
 The list is one for every computer: a computer that runs work asks the home for it (`inf:work:private-sites`) before each of its crewmate's opens and keeps no copy, and while the home does not answer, the last list it read stands, empty at first.
@@ -320,7 +322,10 @@ IPv4-mapped and NAT64 forms included (`neverReachable`,
 `src/core/browser/addresses.ts`,
 the same list the custom API's exception reads,
 `docs/custom-api.md`).
-So when a proxy app in TUN mode answers every name with a fake-IP address, a public site loads in task browsers once the captain lists its name, and no other name reaches those answers.
+So when a proxy app in TUN mode answers every name with a fake-IP address, a public site loads in task browsers once the captain lists its name, and no unlisted name reaches those answers.
+The guard checks only the stand-in address it dials.
+The proxy app resolves the name and connects by its own rules, even to a program listening only on the computer running the task if the name leads there.
+The guard neither sees nor checks that destination.
 Any page of a task's browser reaches a listed site, as an ordinary browser does, over https or http.
 An address written out stays refused even when its name is listed, so a site is reached by its name alone.
 
@@ -337,7 +342,7 @@ so a site removed from the list stops opening from a card at once;
 the main process reads it again before it opens a plain http link (`opensFromCard`,
 `src/core/openExternal.ts`).
 
-The fence is the page's, not the crewmate's: a hostile page cannot reach the rest of this Mac or its network through the task's browser, beyond the private sites the captain listed, while the crewmate's own shell stays socially isolated (`docs/architecture.md` §4).
+The guard limits a page's own connections, not a proxy app's onward connections or the crewmate's shell, which stays socially isolated (`docs/architecture.md` §4).
 
 ## What a crewmate reads
 

@@ -167,6 +167,7 @@ Si une connexion gardée n’a pas connecté la page, la carte suivante propose 
 ## Sites privés {#private-sites}
 
 Un site du réseau de votre bureau, de votre domicile ou de votre VPN n’est joint qu’une fois que vous l’avez listé.
+Si une application proxy fournit une adresse de substitution pour un site public, ajoutez aussi son nom à la liste pour que les navigateurs des tâches puissent l’ouvrir.
 Quand un équipier en a besoin d’un, votre second vous le demande sur une carte, comme « Laisser les navigateurs des tâches joindre wiki.corp.example ? ».
 Appuyez sur **Autoriser** pour l’ajouter, ou sur **Pas maintenant** ; votre second n’en ajoute jamais un lui-même.
 
@@ -178,7 +179,9 @@ La liste se trouve sous **Sites privés** dans Réglages → **Intégrations**, 
 - **Retirer** enlève un site de la liste, et les navigateurs des tâches cessent aussitôt de le joindre.
 
 Un site listé s’ouvre en https ou en http, depuis n’importe quelle page, comme dans un navigateur ordinaire.
-Il n’atteint jamais un programme qui n’écoute qu’à l’intérieur de l’ordinateur lui-même.
+Infinitary bloque les connexions directes aux programmes accessibles uniquement en local et aux métadonnées du cloud.
+Si une application proxy fournit une adresse de substitution, Infinitary ne vérifie que cette adresse.
+Le proxy choisit la destination et peut se connecter à un programme sur l’ordinateur qui exécute la tâche.
 Un lien vers un site listé dans une carte ou dans son fil s’ouvre aussi dans votre navigateur par défaut, en https ou en http ([Liens dans une carte](/fr/cards-and-decisions/#links-in-a-card)).
 
 ## Les achats et les réservations vous reviennent {#purchases-and-bookings-are-yours}

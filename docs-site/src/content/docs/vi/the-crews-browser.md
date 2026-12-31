@@ -167,6 +167,7 @@ Nếu một đăng nhập đã giữ không đăng nhập được trang, thẻ 
 ## Trang riêng tư {#private-sites}
 
 Một trang trên mạng văn phòng, mạng gia đình hoặc VPN của bạn chỉ truy cập được khi bạn đã liệt kê nó.
+Nếu ứng dụng proxy trả về địa chỉ thay thế cho một trang công khai, hãy thêm tên trang vào danh sách để trình duyệt tác vụ cũng có thể mở trang đó.
 Khi một thủy thủ cần một trang như vậy, thuyền phó hỏi bạn trên một thẻ, chẳng hạn “Cho phép trình duyệt tác vụ truy cập wiki.corp.example?”.
 Nhấn **Cho phép** để thêm, hoặc **Để sau**; thuyền phó không bao giờ tự thêm trang nào.
 
@@ -178,7 +179,9 @@ Danh sách nằm dưới **Trang riêng tư** trong Cài đặt → **Tích hợ
 - **Gỡ bỏ** đưa một trang ra khỏi danh sách, và trình duyệt tác vụ ngừng truy cập nó ngay lập tức.
 
 Một trang đã liệt kê mở qua https hoặc http, từ bất kỳ trang nào, như trong một trình duyệt thông thường.
-Nó không bao giờ đến được một chương trình chỉ lắng nghe bên trong chính máy tính đó.
+Infinitary chặn kết nối trực tiếp đến các chương trình chỉ cho phép truy cập cục bộ và siêu dữ liệu đám mây.
+Nếu ứng dụng proxy trả về địa chỉ thay thế, Infinitary chỉ kiểm tra địa chỉ đó.
+Proxy tự chọn đích kết nối và có thể kết nối đến một chương trình trên máy tính chạy tác vụ.
 Một liên kết đến trang đã liệt kê trong thẻ hoặc trong chuỗi trao đổi của thẻ cũng mở trong trình duyệt mặc định của bạn, qua https hoặc http ([Liên kết trong thẻ](/vi/cards-and-decisions/#links-in-a-card)).
 
 ## Mua hàng và đặt chỗ là việc của bạn {#purchases-and-bookings-are-yours}

@@ -167,6 +167,7 @@ Hat eine gespeicherte Anmeldung die Seite nicht angemeldet, steht auf der nächs
 ## Private Websites {#private-sites}
 
 Eine Website in deinem Büro-, Heim- oder VPN-Netzwerk ist nur erreichbar, wenn du sie einträgst.
+Liefert eine Proxy-App für eine öffentliche Website eine Ersatzadresse, trage auch deren Namen ein, damit Aufgabenbrowser sie öffnen können.
 Braucht ein Crewmitglied eine, fragt dich dein erster Offizier auf einer Karte, etwa „Let task browsers reach wiki.corp.example?“.
 Drück **Erlauben**, um sie hinzuzufügen, oder **Nicht jetzt**; dein erster Offizier trägt nie selbst eine ein.
 
@@ -178,7 +179,9 @@ Die Liste steht unter **Private Websites** in den Einstellungen → **Integratio
 - **Entfernen** nimmt eine Website von der Liste, und Aufgabenbrowser erreichen sie sofort nicht mehr.
 
 Eine eingetragene Website öffnet sich über https oder http, von jeder Seite aus, wie in einem gewöhnlichen Browser.
-Sie erreicht nie ein Programm, das nur innerhalb des Computers selbst lauscht.
+Infinitary blockiert direkte Verbindungen zu rein lokalen Programmen und Cloud-Metadaten.
+Liefert eine Proxy-App eine Ersatzadresse, prüft Infinitary nur diese Adresse.
+Der Proxy wählt das Ziel selbst und kann auch ein Programm auf dem Computer erreichen, der die Aufgabe ausführt.
 Ein Link zu einer eingetragenen Website in einer Karte oder ihrem Verlauf öffnet sich ebenfalls in deinem Standardbrowser, über https oder http ([Links in einer Karte](/de/cards-and-decisions/#links-in-a-card)).
 
 ## Käufe und Buchungen sind deine Sache {#purchases-and-bookings-are-yours}

@@ -167,6 +167,7 @@ Si una sesión guardada no inició la sesión en la página, la siguiente tarjet
 ## Sitios privados {#private-sites}
 
 Un sitio de la red de tu oficina, de tu casa o de tu VPN solo se alcanza una vez que lo agregas a la lista.
+Si una aplicación de proxy devuelve una dirección sustituta para un sitio público, agrega también su nombre a la lista para que los navegadores de tareas puedan abrirlo.
 Cuando un tripulante necesita uno, tu primer oficial te pregunta en una tarjeta, como «¿Permitir que los navegadores de las tareas lleguen a wiki.corp.example?».
 Presiona **Permitir** para agregarlo, o **Ahora no**; tu primer oficial nunca agrega uno por su cuenta.
 
@@ -178,7 +179,9 @@ La lista está en **Sitios privados**, en Configuración → **Integraciones**, 
 - **Quitar** saca un sitio de la lista, y los navegadores de las tareas dejan de alcanzarlo de inmediato.
 
 Un sitio de la lista se abre por https o http, desde cualquier página, como en un navegador normal.
-Nunca alcanza un programa que solo escucha dentro de la propia computadora.
+Infinitary bloquea las conexiones directas a programas de acceso solo local y a metadatos de la nube.
+Si una aplicación de proxy devuelve una dirección sustituta, Infinitary solo comprueba esa dirección.
+El proxy elige el destino y podría conectarse a un programa en la computadora que ejecuta la tarea.
 Un enlace a un sitio de la lista en una tarjeta o en su hilo también se abre en tu navegador predeterminado, por https o http ([Enlaces en una tarjeta](/es/cards-and-decisions/#links-in-a-card)).
 
 ## Las compras y las reservas son tuyas {#purchases-and-bookings-are-yours}
