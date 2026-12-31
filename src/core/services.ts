@@ -59,7 +59,6 @@ import { homeSharedCopies } from "./listings/homeSharedCopies";
 import { startShare } from "./listings/shareFromApp";
 import { homeShareHost } from "./listings/shareHost";
 import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
-import { panelModels } from "./models/panelModels";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
@@ -233,7 +232,7 @@ async function buildServices(
     await modelNews();
     return slots.newModels(providerId);
   };
-  const { own, claudeBackend } = startHomeAccounts({
+  const { own, claudeBackend, modelReads } = startHomeAccounts({
     atHome: () => atHome(),
     host,
     paths,
@@ -1653,8 +1652,7 @@ async function buildServices(
     },
     availableModels,
     slots,
-    servedModels: served,
-    panelModels: () => panelModels(vault, served, antigravity),
+    ...modelReads,
     decisions,
     eventScreenOffer,
     corrections,

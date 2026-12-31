@@ -5,24 +5,28 @@ import type { PanelModelCatalog } from "@shared/personal/contracts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { allowanceProviderOf } from "@shared/quota";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
+import { ownAccountFacts } from "../computers/accountFacts";
 import type { AccountVault } from "../pi/accountVault";
+import type { PiAccountBackend } from "../pi/piAccountBackend";
 import { panelAccountLabel } from "../quota/panelAccountLabels";
 import { CATALOG_REFRESH_EVERY_MS } from "./accountStore";
 import type { ServedModels } from "./servedModels";
 
 /** The routing pool can fall back to a shipped list. Only an account's own read confirms access. */
 export function panelModels(
-  vault: Pick<
-    AccountVault,
-    "viewsNow" | "availableModelsByAccount" | "catalogCheck" | "servesSync"
-  >,
+  vault: Pick<AccountVault, "viewsNow" | "availableModelsByAccount" | "servesSync">,
   served: Pick<ServedModels, "read" | "reads" | "lastFailure">,
   antigravity: Pick<AntigravityHome, "offerRead">,
+  pi: Pick<PiAccountBackend, "catalogCheck">,
   now = Date.now(),
 ): PanelModelCatalog[] {
-  const accounts = vault.viewsNow();
+  const { accounts, served: lists } = ownAccountFacts({
+    rows: () => vault.viewsNow(),
+    vault,
+    allowance: () => null,
+  });
   const claude = accounts.filter((a) => a.providerId === CLAUDE_PROVIDER_ID).map((a) => a.id);
-  const pool = new Map(vault.availableModelsByAccount().map((row) => [row.accountId, row.models]));
+  const pool = new Map((lists ?? []).map((row) => [row.accountId, row.models]));
   return accounts
     .filter((a) => a.connected && !a.needsReauth)
     .map((account): PanelModelCatalog => {
@@ -35,7 +39,7 @@ export function panelModels(
         billing: takesBudget(providerId) ? "pay_per_use" : "subscription",
       };
       const available = pool.get(id);
-      const check = vault.catalogCheck(id);
+      const check = pi.catalogCheck(id);
       const read = served.read(id);
       const readAt =
         providerId === ANTIGRAVITY_PROVIDER_ID

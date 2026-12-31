@@ -52,8 +52,6 @@ it("distinguishes a current empty list, stale access, a failed read and a fallba
   const vault = {
     viewsNow: () => accounts,
     servesSync: () => true,
-    catalogCheck: (id: string) =>
-      id === "acct-api" ? { failed: false, checkedAt: at - 1000 } : { failed: false },
     availableModelsByAccount: () =>
       accounts.map(({ id, providerId, label }) => ({
         accountId: id,
@@ -67,7 +65,11 @@ it("distinguishes a current empty list, stale access, a failed read and a fallba
         ).map((id) => ({ id, provider: providerId })),
       })),
   };
-  const read = (now: number) => panelModels(vault, served, { offerRead: () => undefined }, now);
+  const pi = {
+    catalogCheck: (id: string) =>
+      id === "acct-api" ? { failed: false, checkedAt: at - 1000 } : { failed: false },
+  };
+  const read = (now: number) => panelModels(vault, served, { offerRead: () => undefined }, pi, now);
   expect(read(at)[0]).toMatchObject({ status: "unavailable" });
   await served.refreshAll();
   expect(read(at)).toEqual([

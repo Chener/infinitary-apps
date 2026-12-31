@@ -441,6 +441,7 @@ export const readCatalog = {
     toRequest: () => [],
     // A list landing pushes quota; age alone can also make it stale.
     invalidate: { pushes: ["inf:quota"], pollMs: 60_000, pollWhileSeen: true },
+    // i18n-exempt: read by whoever writes a panel, never shown in the app
     description: "Each signed-in account's visible models and how fresh its list is.",
   }),
   "quota.snapshot": entry({
