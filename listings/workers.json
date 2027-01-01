@@ -1,0 +1,17 @@
+{
+  "id": "workers",
+  "kind": "panel",
+  "name": "Fleet",
+  "description": "See which of your computers is busy, and which tasks each one is working or waiting on.",
+  "author": "m-moravcik",
+  "repository": "https://github.com/m-moravcik/workers",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "8b2c5bfc7c8f3139c5e90cbfb90bca7d78172ba6",
+      "listedOn": "2026-12-31"
+    }
+  ],
+  "repositoryId": 1521016613
+}
