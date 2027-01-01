@@ -5,13 +5,18 @@
   "description": "Shows the weather and air quality for the city of your time zone, read from Open-Meteo.",
   "author": "ShovonCodes",
   "repository": "https://github.com/ShovonCodes/clock-weather",
+  "repositoryId": 1519230418,
   "license": "MIT",
   "versions": [
     {
       "version": "1.0.0",
       "commit": "b256aaa1b686acbb9e72850628889ed934dc01de",
       "listedOn": "2026-12-31"
+    },
+    {
+      "version": "1.1.0",
+      "commit": "e3c9e5db5d1f85291d39ea111dc79d5c442681f0",
+      "listedOn": "2027-01-01"
     }
-  ],
-  "repositoryId": 1519230418
+  ]
 }
