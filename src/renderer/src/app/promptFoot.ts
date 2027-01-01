@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useState } from "react";
+import { collapsedHeaderHeight } from "../plugins/railRoom";
 
 /**
  * What the main message's foot stands on (docs/renderer.md, "Collapsed
@@ -103,13 +104,13 @@ function liftedRoomShowsHeaders(rail: HTMLElement, stacked: number): boolean {
   );
   probe.remove();
   const slot = rail.querySelector<HTMLElement>("[data-create-panel-slot]:not([hidden])");
-  // A folded panel's header can stand taller than the token's one row, as a
-  // stacked summary does, so read each header's own height.
+  // Read each panel's last measured collapsed header height: a panel hidden
+  // in More or drawn expanded has no collapsed header box on screen.
   const headers = [
     ...rail.querySelectorAll<HTMLElement>(
-      ":scope > [data-side-panel]:not([data-side-panel-off-rail]) > header",
+      ":scope > [data-side-panel]:not([data-side-panel-off-rail])",
     ),
-  ].map((node) => node.getBoundingClientRect().height || header);
+  ].map((panel) => collapsedHeaderHeight(panel.getAttribute("data-side-panel") ?? "", header));
   const need =
     headers.reduce((sum, height) => sum + height, 0) +
     Math.max(0, headers.length - 1) * gap +

@@ -321,9 +321,10 @@ A panel keeps running while its dock is collapsed, until it is let go after 15 s
 sight in a window at rest: `rail.collapsed` says so, and
 `rail.summarize([{ text: "2 waiting", strong: true }, { text: "1 working" }])` (at most four
 parts of at most 32 characters, `null` to clear) is drawn in its collapsed header. A text part
-may set `ownLine: true` to take a line of its own: the header stacks those parts at its right
-end, shows each whole and wraps it inside the rail's width, so Beijing can stand over the US
-(`[{ text: "北京 12/31周五17:26", ownLine: true }, { text: "美国 12/31周五01:26 差16h", ownLine: true }]`).
+may set `ownLine: true` to take a line of its own in the window's rail header: the header stacks
+those parts at its right end, shows each whole and wraps it inside the rail's width, so Beijing can
+stand over the US (`[{ text: "北京 12/31周五17:26", ownLine: true }, { text: "美国 12/31周五01:26 差16h", ownLine: true }]`).
+The iPhone, iPad and Android native folded headers ignore `ownLine` and keep their one-row fit.
 One part may be a line instead, the newest thing it holds: `{ line: "merged", lead: "FI3-12", tone: "ok" }`
 (at most 500 characters, a lead of at most 32, a tone of info, ok, warn, danger or you) takes the
 title's place while it shows, rises in when its words change, and opens the panel on a click;

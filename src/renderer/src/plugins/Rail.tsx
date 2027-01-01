@@ -41,7 +41,15 @@ import {
 } from "./panelRail";
 import { removablePanel } from "./panelRemoveQuestion";
 import { railFolds, useRailFolds } from "./railFolds";
-import { headersOnlyRoom, heldByLift, type RailRoom, railRoom } from "./railRoom";
+import {
+  collapsedHeaderHeight,
+  forgetCollapsedHeaderHeights,
+  headersOnlyRoom,
+  heldByLift,
+  type RailRoom,
+  railRoom,
+  rememberCollapsedHeaderHeight,
+} from "./railRoom";
 import { railStore, useBodyFocusAsk, usePanelCollapsed, useRailLayout } from "./railStore";
 import { SaidLine } from "./SaidLine";
 import { SaidParts } from "./SaidParts";
@@ -103,6 +111,7 @@ export function Rail({
       const ownPadding =
         Number.parseFloat(probed.marginTop) + Number.parseFloat(probed.marginBottom);
       probe.remove();
+      forgetCollapsedHeaderHeights(new Set(panels.map((panel) => panel.id)));
       const shown = panels.flatMap((panel) => {
         const node = rail.querySelector<HTMLElement>(`[data-side-panel="${CSS.escape(panel.id)}"]`);
         if (!node || node.hasAttribute("data-side-panel-off-rail")) return [];
@@ -110,17 +119,22 @@ export function Rail({
         if (body && !body.hidden && !node.hidden)
           bodyHeights.current.set(panel.id, body.scrollHeight);
         const natural = bodyHeights.current.get(panel.id) ?? minimum;
-        // A header with a stacked summary is taller than the token's one row.
+        // Cache the collapsed header's own height while it is on screen: a
+        // hidden More panel reads 0, and an expanded one reads the one-row
+        // header instead of the stacked summary it will show when collapsed.
+        const collapsed = railStore.isCollapsed(panel.id);
         const ownHeader = node
           .querySelector<HTMLElement>(":scope > header")
           ?.getBoundingClientRect().height;
+        if (!node.hidden && node.hasAttribute("data-side-panel-collapsed") && ownHeader)
+          rememberCollapsedHeaderHeight(panel.id, ownHeader);
         return [
           {
             id: panel.id,
             end: panel.preferredPlacement.y,
-            header: ownHeader || header,
+            header: collapsedHeaderHeight(panel.id, header),
             body: Math.min(natural, minimum + px("--space-4")),
-            collapsed: railStore.isCollapsed(panel.id),
+            collapsed,
             pinned: layout.collapsedPanels[panel.id] === false,
           },
         ];

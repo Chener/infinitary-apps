@@ -953,7 +953,7 @@ Every panel of the one shape keeps its body mounted while its dock is collapsed 
 - `rail.summarize(parts | null)`: at most four parts of at most 32 characters, drawn by the app in the collapsed header as its own chrome (`[data-panel-summary]`), a `strong` part in the primary color as the Tasks panel's waiting count is.
   The header draws whole parts only, in order, and leaves out whole each part that does not fit with every part after it; an `onRest` part it never draws (`SaidParts.tsx`).
   While any part is left out the summary is a Tab stop, and resting on it or its focus reads every part whole in the app's own label; assistive technology reads every part from the page, where a part left out stays out of sight (`[data-left-out]`).
-  A text part may set `ownLine: true` to take a line of its own:
+  A text part may set `ownLine: true` to take a line of its own in the window's rail header:
   the header stacks such parts at its right end,
   shows each whole instead of leaving it out,
   wraps a line wider than the rail,
@@ -985,10 +985,11 @@ A summary part may be an age instead of words, `{ since: ms }`.
 The header draws it in the feed's words (`feedRelativeAge`: now, 3m, 2h, 1d, in the window's language) and moves it each minute (`shortParts`, `useMinuteClock` in `Rail.tsx`),
 so Activity's collapsed line keeps its age current with no page to tick it.
 
-The iPhone, iPad and Android apps draw the same parts by the same rule in a folded panel's header,
-with a second line under the title where the row has no room,
+The iPhone, iPad and Android apps read the same parts from the same `panelSummaryOf` rule,
+but their native folded headers keep a one-row fit and ignore `ownLine`;
+stacking on lines of its own is the window's left rail layout.
+They put a second line under the title only where the row has no room,
 and show the title alone rather than words more than 45 seconds old (`docs/ios.md`, "Panels").
-What the window takes from `rail.summarize` and what the phones take is one rule, `panelSummaryOf` (`src/shared/plugins/panelSummary.ts`).
 
 The rail docks only while it holds a shown panel (`[data-rail]:has(> [data-side-panel]:not([hidden]))` in `design/styles.css`), so a hidden panel takes no width.
 In a frame the four calls are actions (`PANEL_RAIL_ACTIONS`), and `collapsed` and `kept` ride view state.

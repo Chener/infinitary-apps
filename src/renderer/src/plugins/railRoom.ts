@@ -18,6 +18,30 @@ export type RailRoomPanel = {
 export type RailRoom = { folded: ReadonlySet<string>; hidden: ReadonlySet<string> };
 
 /**
+ * A panel's collapsed header height, last measured while the panel was
+ * visible. A panel hidden in More or drawn expanded has no collapsed header
+ * box on screen, so the room ladders and the prompt foot read this rather
+ * than zero or the one-row token.
+ */
+const collapsedHeaderHeights = new Map<string, number>();
+
+/** Records the collapsed height of a panel's header, measured while it is visible. */
+export function rememberCollapsedHeaderHeight(id: string, height: number): void {
+  if (Number.isFinite(height) && height > 0) collapsedHeaderHeights.set(id, height);
+}
+
+/** The last remembered collapsed header height for a panel, else `fallback`. */
+export function collapsedHeaderHeight(id: string, fallback: number): number {
+  return collapsedHeaderHeights.get(id) ?? fallback;
+}
+
+/** Forgets headers of panels no longer in the rail. */
+export function forgetCollapsedHeaderHeights(ids: ReadonlySet<string>): void {
+  for (const id of collapsedHeaderHeights.keys())
+    if (!ids.has(id)) collapsedHeaderHeights.delete(id);
+}
+
+/**
  * The panels folded only for the input, by the lift or the header-only
  * fallback: those of `now` that the ladder would draw
  * in `unlifted`, the same rail's room down to the window's bottom.

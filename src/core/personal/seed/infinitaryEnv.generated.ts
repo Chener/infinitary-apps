@@ -1743,9 +1743,11 @@ declare module "@infinitary/contracts" {
    * fit; an \`onRest\` part it never draws, such as a zero that would push the
    * news out. Resting on the summary, or its keyboard focus, reads every part
    * whole while any is left out, and assistive technology always does. A text
-   * part marked \`ownLine\` stands on a line of its own: the header stacks such
-   * parts (two lines for a Beijing and a US summary, say), shows each whole and
-   * wraps it within the rail's width instead of leaving it out.
+   * part marked \`ownLine\` stands on a line of its own in the window's rail
+   * header: the header stacks such parts (two lines for a Beijing and a US
+   * summary, say), shows each whole and wraps it within the rail's width instead
+   * of leaving it out. Native phone headers keep their one-row fit and ignore
+   * \`ownLine\` (\`docs/ios.md\`, "Panels").
    */
   export type PanelSummaryPart =
     | { text: string; strong?: boolean; onRest?: boolean; ownLine?: boolean }
@@ -1804,9 +1806,10 @@ declare module "@infinitary/contracts" {
      * most 32 characters, such as \`[{ text: "2 waiting", strong: true }, { text: "1 working" }]\`. One
      * of them may be a line instead (\`PanelSummaryLine\`), such as \`[{ line: "merged", lead: "FI3-12",
      * tone: "ok" }, { text: "now" }]\`: it takes the title's place while it shows. A text part may set
-     * \`ownLine\` to take a line of its own, so two parts stand one over the other, each shown whole
-     * within the rail's width (\`[{ text: "Beijing 12/31 17:26", ownLine: true }, { text: "US 12/31
-     * 01:26", ownLine: true }]\`); a summary may not mix it with a line. A part may be an age instead
+     * \`ownLine\` to take a line of its own, so two parts stand one over the other in the window's rail
+     * header, each shown whole within the rail's width (\`[{ text: "Beijing 12/31 17:26", ownLine: true },
+     * { text: "US 12/31 01:26", ownLine: true }]\`); a summary may not mix it with a line. Native phone
+     * headers keep their one-row fit and ignore \`ownLine\`. A part may be an age instead
      * (\`PanelSummaryAge\`, such as \`{ since: line.at }\`), which the app keeps current. Null clears it.
      */
     summarize: (parts: PanelSummaryPart[] | null) => void;

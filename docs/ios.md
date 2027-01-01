@@ -1591,6 +1591,9 @@ which draws them in `PhonePanelHeader` with `PhonePanelSummary`:
 whole parts only, in order, a strong part in the primary color, an age counted on each minute, and a line with its tone's dot and lead in the title's place.
 The parts stand before the panel's own buttons;
 where the first of them does not fit there, as at a large text size, the parts take a line of their own under the title, and only a part wider than that whole line is cut (`PhonePanelPartsFit`).
+Stacking a part on a line of its own with `ownLine` is the window's left rail layout only:
+the native phone headers ignore `ownLine` and keep this one-row fit,
+so a later part that does not fit is left out.
 VoiceOver reads the row by the panel's name and then every part as one element, those left out and those said on rest included.
 A folded panel's page runs on in a view that UIKit hides, so VoiceOver, touches and the keyboard's focus pass from one header to the next.
 As the panel opens, its page draws one frame: WebKit gives VoiceOver the place a page's words had at the page's last frame, and the out-of-reach line can move the column while the view is hidden.

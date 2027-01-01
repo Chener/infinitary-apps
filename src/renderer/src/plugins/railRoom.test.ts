@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { headersOnlyRoom, heldByLift, type RailRoomPanel, railRoom } from "./railRoom";
+import {
+  collapsedHeaderHeight,
+  forgetCollapsedHeaderHeights,
+  headersOnlyRoom,
+  heldByLift,
+  type RailRoomPanel,
+  railRoom,
+  rememberCollapsedHeaderHeight,
+} from "./railRoom";
 
 // INF-609's accepted middle-first ladder: real header and four-row body readings.
 const panels: RailRoomPanel[] = [
@@ -97,5 +105,23 @@ describe("a rail with no room above the main message", () => {
     const room = headersOnlyRoom(shown, 2_000, 12, 40);
     expect([...room.folded]).toEqual(shown.map((panel) => panel.id));
     expect(room.hidden.size).toBe(0);
+  });
+});
+
+describe("remembered collapsed header heights", () => {
+  it("keeps a panel's taller stacked header when its box is hidden or expanded", () => {
+    forgetCollapsedHeaderHeights(new Set());
+    expect(collapsedHeaderHeight("Board", 40)).toBe(40);
+    rememberCollapsedHeaderHeight("Board", 45);
+    expect(collapsedHeaderHeight("Board", 40)).toBe(45);
+    rememberCollapsedHeaderHeight("Board", 0);
+    expect(collapsedHeaderHeight("Board", 40)).toBe(45);
+  });
+  it("forgets panels gone from the rail", () => {
+    rememberCollapsedHeaderHeight("Board", 45);
+    rememberCollapsedHeaderHeight("Tasks", 40);
+    forgetCollapsedHeaderHeights(new Set(["Tasks"]));
+    expect(collapsedHeaderHeight("Board", 40)).toBe(40);
+    expect(collapsedHeaderHeight("Tasks", 40)).toBe(40);
   });
 });
