@@ -24,6 +24,7 @@ const summarySchema = z
         text: z.string().min(1).max(PANEL_SUMMARY_TEXT_MAX),
         strong: z.boolean().optional(),
         onRest: z.boolean().optional(),
+        ownLine: z.boolean().optional(),
       }),
       z.strictObject({ since: z.number().int().nonnegative() }),
       z.strictObject({
@@ -36,6 +37,13 @@ const summarySchema = z
   )
   .max(PANEL_SUMMARY_PARTS_MAX)
   .refine((parts) => parts.filter((part) => "line" in part).length <= 1)
+  .refine(
+    (parts) =>
+      !(
+        parts.some((part) => "line" in part) &&
+        parts.some((part) => "text" in part && part.ownLine === true)
+      ),
+  )
   .nullable();
 
 /** The parts a panel handed `rail.summarize`, or a refusal in the words its author reads. */
@@ -43,7 +51,7 @@ export function panelSummaryOf(parts: unknown): PanelSummaryPart[] | null {
   const parsed = summarySchema.safeParse(parts);
   if (!parsed.success) {
     throw new Error(
-      `rail.summarize: at most ${PANEL_SUMMARY_PARTS_MAX} parts of at most ${PANEL_SUMMARY_TEXT_MAX} characters, one of them may be a line of at most ${PANEL_SUMMARY_LINE_MAX}, any may be an age ({ since: ms }), or null`,
+      `rail.summarize: at most ${PANEL_SUMMARY_PARTS_MAX} parts of at most ${PANEL_SUMMARY_TEXT_MAX} characters, one of them may be a line of at most ${PANEL_SUMMARY_LINE_MAX}, any may be an age ({ since: ms }), a text part may set ownLine, or null`,
     );
   }
   return parsed.data;

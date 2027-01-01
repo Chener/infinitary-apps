@@ -32,6 +32,12 @@ export type SidePanelChromeProps = {
    * (`PanelSummaryLine`): the title steps aside, the section keeps its name.
    */
   compactReplacesTitle?: boolean;
+  /**
+   * The summary holds parts on lines of their own (`ownLine`): the header
+   * stacks them at its end and grows to hold them, each wrapped whole within
+   * the rail's width rather than cut to one line.
+   */
+  compactStacked?: boolean;
   headerAction?: React.ReactNode;
   /** A control beside the chevron in both states, after the header action and the compact summary. */
   headerTool?: React.ReactNode;
@@ -79,6 +85,7 @@ export function SidePanelChrome({
   status,
   compact,
   compactReplacesTitle = false,
+  compactStacked = false,
   headerAction,
   headerTool,
   hidden = false,
@@ -201,18 +208,30 @@ export function SidePanelChrome({
                     minWidth: 0,
                     flex: 1,
                   }
-                : {
-                    fontFamily: "var(--font-ui)",
-                    fontSize: "var(--text-sm)",
-                    color: "var(--fg-3)",
-                    whiteSpace: "nowrap",
-                    textBox: "trim-both ex alphabetic",
-                    overflowX: "clip",
-                    textOverflow: "ellipsis",
-                    minWidth: 0,
-                    flex: 1,
-                    textAlign: "end",
-                  }
+                : compactStacked
+                  ? {
+                      fontFamily: "var(--font-ui)",
+                      fontSize: "var(--text-sm)",
+                      color: "var(--fg-3)",
+                      whiteSpace: "normal",
+                      overflowWrap: "anywhere",
+                      lineHeight: "var(--leading-tight)",
+                      minWidth: 0,
+                      flex: 1,
+                      textAlign: "end",
+                    }
+                  : {
+                      fontFamily: "var(--font-ui)",
+                      fontSize: "var(--text-sm)",
+                      color: "var(--fg-3)",
+                      whiteSpace: "nowrap",
+                      textBox: "trim-both ex alphabetic",
+                      overflowX: "clip",
+                      textOverflow: "ellipsis",
+                      minWidth: 0,
+                      flex: 1,
+                      textAlign: "end",
+                    }
             }
           >
             {compact}

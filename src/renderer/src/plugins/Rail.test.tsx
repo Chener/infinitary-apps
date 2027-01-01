@@ -197,6 +197,31 @@ describe("Rail", () => {
     railStore.toggleCollapsed("board");
   });
 
+  it("stacks parts that ask for their own line, each whole, and leaves the title in place", () => {
+    railStore.toggleCollapsed("board");
+    panelRail.summarize("board", [
+      { text: "北京 12/31周五17:26", ownLine: true },
+      { text: "美国 12/31周五01:26 差16h", ownLine: true },
+    ]);
+    const draw = () =>
+      renderToStaticMarkup(
+        <Rail
+          side="left"
+          panels={[panel("board", "three open", { rail: { decides: false } })]}
+          theme="dark"
+        />,
+      );
+    const html = draw();
+    expect(html).toContain(">Panel board</span>");
+    expect(html).toContain("data-panel-summary-stacked");
+    expect(html.match(/data-panel-summary-row=""/g)).toHaveLength(2);
+    expect(html).toContain('<span data-panel-summary-part="">北京 12/31周五17:26</span>');
+    expect(html).toContain('<span data-panel-summary-part="">美国 12/31周五01:26 差16h</span>');
+    expect(html).not.toContain("data-panel-summary-left-out");
+    expect(html).not.toContain("data-left-out");
+    railStore.toggleCollapsed("board");
+  });
+
   it("draws a line the panel said in its title's place, as a button that opens the panel, its name kept", () => {
     railStore.toggleCollapsed("board");
     const draw = () =>

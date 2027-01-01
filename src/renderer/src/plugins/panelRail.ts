@@ -57,10 +57,15 @@ const refuseSchema = z.strictObject({
 export function shortParts(
   summary: readonly PanelSummaryPart[],
   now: number,
-): { text: string; strong?: boolean; onRest?: boolean }[] {
+): { text: string; strong?: boolean; onRest?: boolean; ownLine?: boolean }[] {
   return summary.flatMap((part) =>
     "text" in part ? [part] : "since" in part ? [{ text: feedRelativeAge(part.since, now) }] : [],
   );
+}
+
+/** Whether a summary asks for parts on lines of their own (`ownLine`), as a two-line panel does. */
+export function summaryOwnLines(summary: readonly PanelSummaryPart[]): boolean {
+  return summary.some((part) => "text" in part && part.ownLine === true);
 }
 
 /** The line a summary holds, if it holds one: it takes the title's place in the header. */

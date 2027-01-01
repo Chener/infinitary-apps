@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "personal-panel-summary-lines",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "A collapsed panel's summary can stand on two lines",
+      "body": "A personal panel's collapsed summary can now put short parts on lines of their own at the end of its header, each shown whole and wrapped inside the rail's width. A timezone panel can show Beijing above the US with its dates, weekdays, times and day difference, even at the narrowest rail width, where a two-digit date used to be cut off.",
+      "picture": {
+        "dark": "personal-panel-summary-lines-dark.webp",
+        "light": "personal-panel-summary-lines-light.webp",
+        "alt": "A collapsed Timezone panel in the left rail at its narrowest width, showing Beijing 12/31 Fri 17:26 on one line and US 12/31 Fri 01:26 · 16h on the line below"
+      },
+      "noDocsSite": "No docs site page describes the desktop collapsed panel summary; the panel authoring guide and design skill cover it.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

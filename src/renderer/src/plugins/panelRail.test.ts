@@ -35,6 +35,21 @@ describe("what a panel says on its rail", () => {
     expect(panelRail.get("desk").summary).toBeNull();
   });
 
+  it("takes ownLine parts as separate lines, apart from a line in the title's place", () => {
+    const rail = railProp("desk", true, false);
+    rail.summarize([
+      { text: "北京 12/31周五17:26", ownLine: true },
+      { text: "美国 12/31周五01:26 差16h", ownLine: true },
+    ]);
+    expect(panelRail.get("desk").summary).toEqual([
+      { text: "北京 12/31周五17:26", ownLine: true },
+      { text: "美国 12/31周五01:26 差16h", ownLine: true },
+    ]);
+    expect(() => rail.summarize([{ text: "line", ownLine: true }, { line: "news" }])).toThrow(
+      "a text part may set ownLine",
+    );
+  });
+
   it("keeps one line among the parts, with its lead and tone, and refuses a second", () => {
     const rail = railProp("desk", true, false);
     rail.summarize([

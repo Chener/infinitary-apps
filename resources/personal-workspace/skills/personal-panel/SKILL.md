@@ -319,11 +319,15 @@ Reach every control with Tab, or the arrows inside a list, and draw the focus ri
 
 A panel keeps running while its dock is collapsed, until it is let go after 15 seconds out of
 sight in a window at rest: `rail.collapsed` says so, and
-`rail.summarize([{ text: "2 waiting", strong: true }, { text: "1 working" }])` (at most three
-parts of at most 32 characters, `null` to clear) is drawn in its collapsed header. One part may
-be a line instead, the newest thing it holds: `{ line: "merged", lead: "FI3-12", tone: "ok" }`
+`rail.summarize([{ text: "2 waiting", strong: true }, { text: "1 working" }])` (at most four
+parts of at most 32 characters, `null` to clear) is drawn in its collapsed header. A text part
+may set `ownLine: true` to take a line of its own: the header stacks those parts at its right
+end, shows each whole and wraps it inside the rail's width, so Beijing can stand over the US
+(`[{ text: "北京 12/31周五17:26", ownLine: true }, { text: "美国 12/31周五01:26 差16h", ownLine: true }]`).
+One part may be a line instead, the newest thing it holds: `{ line: "merged", lead: "FI3-12", tone: "ok" }`
 (at most 500 characters, a lead of at most 32, a tone of info, ok, warn, danger or you) takes the
-title's place while it shows, rises in when its words change, and opens the panel on a click.
+title's place while it shows, rises in when its words change, and opens the panel on a click;
+do not mix it with `ownLine`.
 A part may be an age, `{ since: line.at }` (milliseconds since 1970): the app draws it as now,
 3m, 2h or 1d and keeps it current, so never tick an age yourself.
 

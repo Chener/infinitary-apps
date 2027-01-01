@@ -2,7 +2,13 @@ import { FACT_GAP } from "@shared/factGap";
 import { type CSSProperties, Fragment, useCallback, useLayoutEffect, useState } from "react";
 import { useRestLabel } from "../design/core/restLabel";
 
-export type SaidPart = { text: string; strong?: boolean; onRest?: boolean };
+export type SaidPart = {
+  text: string;
+  strong?: boolean;
+  onRest?: boolean;
+  /** Takes a line of its own in a stacked summary (`ownLine` on `rail.summarize`). */
+  ownLine?: boolean;
+};
 
 /** A subpixel of rounding is not a part that does not fit. */
 const FIT_SLACK_PX = 0.5;
@@ -45,6 +51,28 @@ const LEFT_OUT: CSSProperties = {
 };
 
 /**
+ * The parts gathered into the rows a summary with `ownLine` parts draws: an
+ * `ownLine` part is a row alone, and the parts around it share rows in order.
+ */
+export function summaryRows(parts: readonly SaidPart[]): number[][] {
+  const rows: number[][] = [];
+  let inline: number[] | null = null;
+  for (const [index, part] of parts.entries()) {
+    if (part.ownLine) {
+      inline = null;
+      rows.push([index]);
+    } else {
+      if (!inline) {
+        inline = [];
+        rows.push(inline);
+      }
+      inline.push(index);
+    }
+  }
+  return rows;
+}
+
+/**
  * Each part's width in px as `box` sets its type. A canvas measures them,
  * so a part left out needs no copy on the page that its text would join.
  * Null where nothing can measure (a page with no canvas).
@@ -78,6 +106,7 @@ export function SaidParts({
   fit: boolean;
   style?: CSSProperties;
 }) {
+  const stacked = parts.some((part) => part.ownLine === true);
   const whole = parts.map((part) => part.text).join(FACT_GAP);
   const restMarks = parts.map((part) => (part.onRest ? "1" : "0")).join("");
   const [box, setBox] = useState<HTMLElement | null>(null);
@@ -85,6 +114,11 @@ export function SaidParts({
   const [shown, setShown] = useState<boolean[] | null>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `parts` is read through `whole` and `restMarks`, so a new array of the same words measures nothing new
   useLayoutEffect(() => {
+    // A stacked summary shows every part whole and wraps it inside its line, so it has no part to leave out for width.
+    if (stacked) {
+      setShown(null);
+      return;
+    }
     // The summary stays an inline box, so its focus ring rounds its letters
     // rather than the header's line, trimmed to their x-height; the room is
     // the box the header gives it, which cuts a lone part too long for it.
@@ -117,8 +151,10 @@ export function SaidParts({
       observer?.disconnect();
       fonts?.removeEventListener?.("loadingdone", measure);
     };
-  }, [box, fit, whole, restMarks]);
-  const drawn = parts.map((part, index) => shown?.[index] ?? !part.onRest);
+  }, [box, fit, whole, restMarks, stacked]);
+  const drawn = stacked
+    ? parts.map((part) => !part.onRest)
+    : parts.map((part, index) => shown?.[index] ?? !part.onRest);
   const leftOut = drawn.some((isDrawn) => !isDrawn);
   const rest = useRestLabel(leftOut ? whole : undefined, { fact: true });
   const restRef = rest.ref;
@@ -129,6 +165,47 @@ export function SaidParts({
     },
     [restRef],
   );
+  if (stacked) {
+    return (
+      <span
+        data-panel-summary=""
+        data-panel-summary-stacked=""
+        data-panel-summary-left-out={leftOut ? "" : undefined}
+        {...rest}
+        ref={ref}
+        tabIndex={leftOut ? 0 : undefined}
+        style={{ display: "block", ...style }}
+      >
+        {summaryRows(parts).map((row, rowIndex) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: the parts are a fixed row the panel says whole
+          <span key={rowIndex} data-panel-summary-row="" style={{ display: "block" }}>
+            {row.map((index, inRow) => {
+              const part = parts[index] as SaidPart;
+              const isDrawn = drawn[index] === true;
+              const gap = isDrawn && row.slice(0, inRow).some((earlier) => drawn[earlier]);
+              return (
+                <Fragment key={index}>
+                  {inRow > 0 && (
+                    <span data-panel-summary-gap="" style={gap ? undefined : LEFT_OUT}>
+                      {FACT_GAP}
+                    </span>
+                  )}
+                  <span
+                    data-panel-summary-part=""
+                    data-strong={part.strong ? "" : undefined}
+                    data-left-out={isDrawn ? undefined : ""}
+                    style={isDrawn ? { color: part.strong ? "var(--fg-1)" : undefined } : LEFT_OUT}
+                  >
+                    {part.text}
+                  </span>
+                </Fragment>
+              );
+            })}
+          </span>
+        ))}
+      </span>
+    );
+  }
   let before = false;
   return (
     <span

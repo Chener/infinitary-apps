@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { wholePartsShown } from "./SaidParts";
+import { summaryRows, wholePartsShown } from "./SaidParts";
 
 // INF-8181's plan, "Whole parts only": widths are the header's 11 px mono,
 // 6.6 px a character, as measured with the app's own font; the dot is one
@@ -37,5 +37,24 @@ describe("which parts a collapsed header draws whole", () => {
 
   it("draws a lone first part even when it does not fit, for the header to cut", () => {
     expect(wholePartsShown([part("no se pudieron iniciar: 1")], DOT, 142)).toEqual([true]);
+  });
+});
+
+describe("parts asked to take lines of their own", () => {
+  it("puts each ownLine part on its own row and keeps parts beside it together", () => {
+    expect(
+      summaryRows([
+        { text: "北京 12/31周五17:26", ownLine: true },
+        { text: "美国 12/31周五01:26 差16h", ownLine: true },
+      ]),
+    ).toEqual([[0], [1]]);
+    expect(
+      summaryRows([
+        { text: "2 waiting" },
+        { text: "北京 12/31周五17:26", ownLine: true },
+        { text: "1 working" },
+        { text: "13 idle" },
+      ]),
+    ).toEqual([[0], [1], [2, 3]]);
   });
 });

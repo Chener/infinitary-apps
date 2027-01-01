@@ -31,7 +31,14 @@ import { pushPanelFocus } from "./panelCards";
 import { pressPanel, promptRemoveZone, railTargets, railZones, shownOnRail } from "./panelDrag";
 import { noteEndedReads, PANEL_LET_GO_MS, usePanelLetGo } from "./panelLetGo";
 import { isPanelRemoveKey, PANEL_MOVE_KEYS, PANEL_REMOVE_KEYS, panelStepOf } from "./panelMoveKeys";
-import { panelRail, type RailSaid, shortParts, summaryLine, useRailSaid } from "./panelRail";
+import {
+  panelRail,
+  type RailSaid,
+  shortParts,
+  summaryLine,
+  summaryOwnLines,
+  useRailSaid,
+} from "./panelRail";
 import { removablePanel } from "./panelRemoveQuestion";
 import { railFolds, useRailFolds } from "./railFolds";
 import { headersOnlyRoom, heldByLift, type RailRoom, railRoom } from "./railRoom";
@@ -103,11 +110,15 @@ export function Rail({
         if (body && !body.hidden && !node.hidden)
           bodyHeights.current.set(panel.id, body.scrollHeight);
         const natural = bodyHeights.current.get(panel.id) ?? minimum;
+        // A header with a stacked summary is taller than the token's one row.
+        const ownHeader = node
+          .querySelector<HTMLElement>(":scope > header")
+          ?.getBoundingClientRect().height;
         return [
           {
             id: panel.id,
             end: panel.preferredPlacement.y,
-            header,
+            header: ownHeader || header,
             body: Math.min(natural, minimum + px("--space-4")),
             collapsed: railStore.isCollapsed(panel.id),
             pinned: layout.collapsedPanels[panel.id] === false,
@@ -126,7 +137,7 @@ export function Rail({
       const row = rail.parentElement?.clientHeight ?? 0;
       const unlifted = row - ownPadding - slotRoom;
       for (const element of rail.querySelectorAll(
-        "[data-side-panel-body], [data-side-panel-body] > *, [data-side-panel-body] iframe",
+        "[data-side-panel] > header, [data-side-panel-body], [data-side-panel-body] > *, [data-side-panel-body] iframe",
       ))
         observer.observe(element);
       // Before the core writes the arrangement, the newest More pick still
@@ -314,6 +325,7 @@ export function PanelMount({
       firstReads.hiddenPanelsWait,
     ) && bodyHidden;
   const summary = collapsed && speaks ? said.summary : null;
+  const ownLines = summary !== null && summaryOwnLines(summary);
   const toggle = () => {
     setReveal(true);
     if (folded) railStore.expand(panel.id);
@@ -405,6 +417,7 @@ export function PanelMount({
         ) : undefined
       }
       compactReplacesTitle={summary !== null && summaryLine(summary) !== null}
+      compactStacked={ownLines}
       headerTool={
         panel.header?.length ? (
           <PanelHeaderButtons panel={panel} collapsed={collapsed} />

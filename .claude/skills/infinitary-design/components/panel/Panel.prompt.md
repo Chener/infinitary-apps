@@ -74,10 +74,12 @@ A collapsed panel keeps running and says what it holds, from its own code; the h
 Mono `--text-xs` `--fg-3`, right-aligned, one line of at most three short parts set apart by `--space-3`, and the part that needs the captain in `--fg-1` - "2 waiting 1 working", with the waiting count lit only while it is not zero.
 The header draws whole parts only, in the panel's order: a part that does not fit is left out whole with every part after it, and only a lone first part too long for the room ends in an ellipsis (`SaidParts.tsx`).
 A part the panel marks `onRest` is never drawn, such as a zero that would push the news off a narrow rail.
+A short part marked `ownLine` takes a line of its own: the header stacks those parts at its right end, shows each whole and wraps it inside the rail's width instead of leaving it out, and grows to hold the lines, so a timezone panel shows Beijing over the US.
+A summary with an `ownLine` part holds no line in the title's place.
 While any part is left out, resting on the summary, or Tab to it, shows every part whole in the app's own label, and Esc lets it go; with every part in view no label shows and the summary is no Tab stop; assistive technology always reads every part.
 A count or two, never a sentence; nothing at all rather than "0 items".
 A panel whose news is a stream (Activity) may instead say its newest line, which takes the title's place: a `FeedLine` row - a 5 px dot in its tone, the task key in mono `--fg-3`, the words in `--text-sm` `--fg-2` cut with an ellipsis - and the short parts after it at the right.
-The header stays one row tall; the line is a chromeless button that opens the panel, and resting the pointer reads it whole.
+The header stays one row tall unless a summary asks for lines of its own; the line is a chromeless button that opens the panel, and resting the pointer reads it whole.
 On iPhone, iPad and Android the parts stand in the folded header the same way, at `PhoneFont.micro` and `PhoneTheme.space3` apart; where the first of them does not fit beside the title, as at a large text size, they take a line of their own under it, and a line of words may wrap to two (`docs/ios.md`, "Panels").
 The title, the line's words, its age and the short parts each centre their letters on the dot and the chevron (readme, Type: one line beside a dot or an icon).
 A new line rises in over `--dur-med` by `--move-stack` as the one it replaces lifts out over `--dur-fast`; with no line, the title is back.

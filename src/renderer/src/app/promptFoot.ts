@@ -103,10 +103,17 @@ function liftedRoomShowsHeaders(rail: HTMLElement, stacked: number): boolean {
   );
   probe.remove();
   const slot = rail.querySelector<HTMLElement>("[data-create-panel-slot]:not([hidden])");
-  const panels = rail.querySelectorAll(
-    ":scope > [data-side-panel]:not([data-side-panel-off-rail])",
-  ).length;
-  const need = stack(panels) + (slot ? slot.offsetHeight + gap : 0);
+  // A folded panel's header can stand taller than the token's one row, as a
+  // stacked summary does, so read each header's own height.
+  const headers = [
+    ...rail.querySelectorAll<HTMLElement>(
+      ":scope > [data-side-panel]:not([data-side-panel-off-rail]) > header",
+    ),
+  ].map((node) => node.getBoundingClientRect().height || header);
+  const need =
+    headers.reduce((sum, height) => sum + height, 0) +
+    Math.max(0, headers.length - 1) * gap +
+    (slot ? slot.offsetHeight + gap : 0);
   return (rail.parentElement?.clientHeight ?? 0) - taken >= need;
 }
 
