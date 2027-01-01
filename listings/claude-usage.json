@@ -17,6 +17,11 @@
       "version": "2.0.0",
       "commit": "3db85199d9397d362305ea84769729020a761509",
       "listedOn": "2027-01-01"
+    },
+    {
+      "version": "2.0.1",
+      "commit": "8a3622b7b5225ee6dc6e68efdf994d6abe62d422",
+      "listedOn": "2027-01-01"
     }
   ]
 }
