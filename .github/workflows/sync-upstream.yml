@@ -1,0 +1,738 @@
+name: Stable release backup
+
+on:
+  schedule:
+    - cron: '17 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stable-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FORK: Chener/infinitary-apps
+      UPSTREAM: infinitary-labs/infinitary-apps
+    steps:
+      - name: Mirror official Infinitary stable releases
+        run: |
+          python3 - <<'PY'
+          #!/usr/bin/env python3
+          """Mirror official Infinitary stable releases into the backup fork.
+
+          Runs inside GitHub Actions with the automatic GITHUB_TOKEN. It only reads the
+          public upstream repository and writes to the fork:
+            1. sync all upstream tags (lightweight refs) into the fork;
+            2. mirror every official stable release (vX.Y.Z, not draft, not prerelease,
+               version >= v0.8.25) as a draft release, verify every asset against its
+               SHA256 checksum, upload the verified files, check names/sizes/digests and
+               only then publish the release;
+            3. align fork main to the latest stable tag commit plus one workflow commit.
+          Failures stop the run and leave the previous complete main and releases intact.
+          """
+
+          import base64
+          import hashlib
+          import http.client
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          FORK = os.environ.get("FORK", "Chener/infinitary-apps")
+          UPSTREAM = os.environ.get("UPSTREAM", "infinitary-labs/infinitary-apps")
+          TOKEN = os.environ.get("GH_TOKEN", "")
+          API = "https://api.github.com"
+          WORKFLOW_PATH = ".github/workflows/sync-upstream.yml"
+          WORKFLOW_MARKER = "Mirror official Infinitary stable releases"
+          MIN_VERSION = (0, 8, 25)
+          STABLE_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
+          DOWNLOAD_DIR = "/tmp/stable-backup-assets"
+
+
+          def log(message):
+              print(message, flush=True)
+
+
+          def api(method, path, token=None, body=None, timeout=180, public_fallback=False):
+              url = path if path.startswith("http") else API + path
+              data = None if body is None else json.dumps(body).encode("utf-8")
+              headers = {
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "User-Agent": "infinitary-stable-backup",
+              }
+              if token:
+                  headers["Authorization"] = "Bearer " + token
+              if data is not None:
+                  headers["Content-Type"] = "application/json"
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=timeout) as resp:
+                      raw = resp.read()
+                      parsed = json.loads(raw) if raw else None
+                      return resp.status, parsed
+              except urllib.error.HTTPError as exc:
+                  raw = exc.read()
+                  text = raw.decode("utf-8", "replace")
+                  try:
+                      parsed = json.loads(text)
+                  except Exception:
+                      parsed = text
+                  if public_fallback and method == "GET" and token and exc.code in (401, 403, 404):
+                      print(
+                          "public read with token answered HTTP %s; retrying without token: %s"
+                          % (exc.code, path),
+                          flush=True,
+                      )
+                      return api(
+                          method,
+                          path,
+                          token=None,
+                          body=body,
+                          timeout=timeout,
+                          public_fallback=False,
+                      )
+                  raise RuntimeError(
+                      "%s %s failed with HTTP %s: %s" % (method, path, exc.code, str(parsed)[:600])
+                  )
+
+
+          def get_all(path, token=None, public_fallback=False):
+              sep = "&" if "?" in path else "?"
+              out = []
+              page = 1
+              while True:
+                  _, body = api(
+                      "GET",
+                      "%s%sper_page=100&page=%d" % (path, sep, page),
+                      token=token,
+                      public_fallback=public_fallback,
+                  )
+                  if not isinstance(body, list):
+                      raise RuntimeError("expected a list from %s" % path)
+                  out.extend(body)
+                  if len(body) < 100:
+                      break
+                  page += 1
+                  if page > 40:
+                      raise RuntimeError("too many pages from %s" % path)
+              return out
+
+
+          def stable_version(tag):
+              match = STABLE_RE.match(tag or "")
+              if not match:
+                  return None
+              return tuple(int(part) for part in match.groups())
+
+
+          def normalize_digest(value):
+              if not value:
+                  return ""
+              value = value.strip().lower()
+              if value.startswith("sha256:"):
+                  value = value[len("sha256:"):]
+              return value
+
+
+          def asset_map(release):
+              return {
+                  asset["name"]: {
+                      "size": asset["size"],
+                      "digest": normalize_digest(asset.get("digest")),
+                      "id": asset.get("id"),
+                  }
+                  for asset in release.get("assets", [])
+              }
+
+
+          def resolve_tag_commit(repo, tag):
+              quoted = urllib.parse.quote(tag, safe="")
+              is_upstream = repo == UPSTREAM
+              _, ref = api(
+                  "GET",
+                  "/repos/%s/git/ref/tags/%s" % (repo, quoted),
+                  token=TOKEN,
+                  public_fallback=is_upstream,
+              )
+              obj = ref["object"]
+              hops = 0
+              while obj["type"] == "tag":
+                  _, tag_obj = api(
+                      "GET",
+                      "/repos/%s/git/tags/%s" % (repo, obj["sha"]),
+                      token=TOKEN,
+                      public_fallback=is_upstream,
+                  )
+                  obj = tag_obj["object"]
+                  hops += 1
+                  if hops > 4:
+                      raise RuntimeError("tag chain too deep for %s" % tag)
+              if obj["type"] != "commit":
+                  raise RuntimeError("tag %s points to %s, not a commit" % (tag, obj["type"]))
+              return obj["sha"]
+
+
+          def upstream_tags_map():
+              url = "https://github.com/%s.git" % UPSTREAM
+              proc = subprocess.run(
+                  ["git", "ls-remote", "--tags", url],
+                  capture_output=True,
+                  text=True,
+                  timeout=180,
+              )
+              if proc.returncode != 0:
+                  raise RuntimeError(
+                      "git ls-remote tags failed (exit %s): %s"
+                      % (proc.returncode, proc.stderr[:400])
+                  )
+              tags = {}
+              peeled = {}
+              for line in proc.stdout.splitlines():
+                  if "\t" not in line:
+                      continue
+                  sha, ref = line.split("\t", 1)
+                  if not ref.startswith("refs/tags/"):
+                      continue
+                  name = ref[len("refs/tags/"):]
+                  if name.endswith("^{}"):
+                      peeled[name[:-3]] = sha
+                  else:
+                      tags[name] = sha
+              for name, sha in peeled.items():
+                  tags[name] = sha
+              if not tags:
+                  raise RuntimeError("git ls-remote returned no upstream tags")
+              return tags
+
+
+          def sync_tags():
+              upstream_tags = upstream_tags_map()
+              fork_tags = {
+                  tag["name"]: tag["commit"]["sha"]
+                  for tag in get_all("/repos/%s/tags" % FORK, token=TOKEN)
+              }
+              missing = sorted(set(upstream_tags) - set(fork_tags))
+              changed = sorted(
+                  name
+                  for name in upstream_tags
+                  if name in fork_tags and fork_tags[name] != upstream_tags[name]
+              )
+              to_push = sorted(set(missing) | set(changed))
+              if not to_push:
+                  log(
+                      "tags already synced: upstream=%d fork=%d"
+                      % (len(upstream_tags), len(fork_tags))
+                  )
+                  return upstream_tags
+
+              log(
+                  "syncing tags via git push: missing=%s changed=%s"
+                  % (missing[:20], changed[:20])
+              )
+              work = "/tmp/stable-tag-sync"
+              shutil.rmtree(work, ignore_errors=True)
+              os.makedirs(work, exist_ok=True)
+
+              def git(args, timeout=2400):
+                  env = os.environ.copy()
+                  env["GIT_TERMINAL_PROMPT"] = "0"
+                  proc = subprocess.run(
+                      ["git"] + args,
+                      cwd=work,
+                      capture_output=True,
+                      text=True,
+                      env=env,
+                      timeout=timeout,
+                  )
+                  output = (proc.stdout or "") + (proc.stderr or "")
+                  safe = output.replace(TOKEN, "***") if TOKEN else output
+                  if proc.returncode != 0:
+                      raise RuntimeError(
+                          "git %s failed with exit %s: %s"
+                          % (args[0] if args else "", proc.returncode, safe[:700])
+                      )
+                  return proc.stdout or ""
+
+              try:
+                  git(["init", "-q"])
+                  git(["config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"])
+                  git(["config", "user.name", "github-actions[bot]"])
+                  git(["config", "core.repositoryformatversion", "1"])
+                  git(["config", "extensions.partialClone", "upstream"])
+                  git(["config", "remote.upstream.url", "https://github.com/%s.git" % UPSTREAM])
+                  git(["config", "remote.upstream.promisor", "true"])
+                  git(["config", "remote.upstream.partialclonefilter", "blob:none"])
+                  refspecs = ["+refs/tags/%s:refs/tags/%s" % (name, name) for name in to_push]
+                  git(["fetch", "--no-tags", "--filter=blob:none", "upstream"] + refspecs)
+                  fork_url = "https://x-access-token:%s@github.com/%s.git" % (TOKEN, FORK)
+                  git(["config", "remote.fork.url", fork_url])
+                  git(["push", "--force", "fork"] + refspecs)
+              finally:
+                  shutil.rmtree(work, ignore_errors=True)
+
+              after = {
+                  tag["name"]: tag["commit"]["sha"]
+                  for tag in get_all("/repos/%s/tags" % FORK, token=TOKEN)
+              }
+              still_missing = sorted(set(upstream_tags) - set(after))
+              still_different = sorted(
+                  name for name in upstream_tags if after.get(name) != upstream_tags[name]
+              )
+              if still_missing or still_different:
+                  raise RuntimeError(
+                      "tag sync incomplete: missing=%s different=%s"
+                      % (still_missing[:10], still_different[:10])
+                  )
+              log(
+                  "tags synced via git push: upstream=%d fork_before=%d fork_after=%d pushed=%d"
+                  % (len(upstream_tags), len(fork_tags), len(after), len(to_push))
+              )
+              return upstream_tags
+
+
+          def stable_releases():
+              _, latest = api(
+                  "GET",
+                  "/repos/%s/releases/latest" % UPSTREAM,
+                  token=TOKEN,
+                  public_fallback=True,
+              )
+              latest_version = stable_version(latest.get("tag_name", ""))
+              if latest.get("draft") or latest.get("prerelease") or latest_version is None:
+                  raise RuntimeError(
+                      "official latest release is not a stable vX.Y.Z release: %r"
+                      % (latest.get("tag_name"),)
+                  )
+              candidates = []
+              for release in get_all(
+                  "/repos/%s/releases" % UPSTREAM, token=TOKEN, public_fallback=True
+              ):
+                  if release.get("draft") or release.get("prerelease"):
+                      continue
+                  version = stable_version(release.get("tag_name", ""))
+                  if version is None or version < MIN_VERSION or version > latest_version:
+                      continue
+                  candidates.append(release)
+              candidates.sort(key=lambda r: (r.get("published_at") or "", r.get("tag_name") or ""))
+              if not candidates:
+                  raise RuntimeError("no official stable release at or after v0.8.25 found")
+              log(
+                  "official latest stable=%s; stable releases to back up=%s"
+                  % (latest["tag_name"], ",".join(r["tag_name"] for r in candidates))
+              )
+              return candidates, latest
+
+
+          def sha256_file(path, chunk=1024 * 1024):
+              digest = hashlib.sha256()
+              with open(path, "rb") as handle:
+                  while True:
+                      block = handle.read(chunk)
+                      if not block:
+                          break
+                      digest.update(block)
+              return digest.hexdigest()
+
+
+          def download_to(url, dest, attempts=3):
+              last = None
+              for attempt in range(1, attempts + 1):
+                  try:
+                      req = urllib.request.Request(
+                          url, headers={"User-Agent": "infinitary-stable-backup"}
+                      )
+                      with urllib.request.urlopen(req, timeout=300) as resp, open(dest, "wb") as out:
+                          shutil.copyfileobj(resp, out, length=1024 * 1024)
+                      return
+                  except Exception as exc:  # read-only download may safely retry
+                      last = exc
+                      if os.path.exists(dest):
+                          try:
+                              os.remove(dest)
+                          except OSError:
+                              pass
+                      if attempt < attempts:
+                          time.sleep(3 * attempt)
+              raise RuntimeError("download failed after %d tries: %s (%s)" % (attempts, url, last))
+
+
+          def download_asset(tag, name, dest):
+              url = "https://github.com/%s/releases/download/%s/%s" % (
+                  UPSTREAM,
+                  urllib.parse.quote(tag, safe=""),
+                  urllib.parse.quote(name),
+              )
+              download_to(url, dest)
+
+
+          def upload_asset(release_id, name, filepath):
+              size = os.path.getsize(filepath)
+              conn = http.client.HTTPSConnection("uploads.github.com", timeout=1800)
+              try:
+                  path = "/repos/%s/releases/%s/assets?name=%s" % (
+                      FORK,
+                      release_id,
+                      urllib.parse.quote(name, safe=""),
+                  )
+                  conn.putrequest("POST", path, skip_accept_encoding=True)
+                  conn.putheader("Authorization", "Bearer " + TOKEN)
+                  conn.putheader("Accept", "application/vnd.github+json")
+                  conn.putheader("X-GitHub-Api-Version", "2022-11-28")
+                  conn.putheader("User-Agent", "infinitary-stable-backup")
+                  conn.putheader("Content-Type", "application/octet-stream")
+                  conn.putheader("Content-Length", str(size))
+                  conn.endheaders()
+                  with open(filepath, "rb") as handle:
+                      while True:
+                          block = handle.read(1024 * 1024)
+                          if not block:
+                              break
+                          conn.send(block)
+                  resp = conn.getresponse()
+                  raw = resp.read()
+                  if resp.status not in (200, 201):
+                      raise RuntimeError(
+                          "upload %s failed HTTP %s: %s"
+                          % (name, resp.status, raw[:400].decode("utf-8", "replace"))
+                      )
+                  answer = json.loads(raw)
+                  if answer.get("size") != size:
+                      raise RuntimeError(
+                          "upload %s size mismatch: got %s expected %s"
+                          % (name, answer.get("size"), size)
+                      )
+                  return answer
+              finally:
+                  conn.close()
+
+
+          def parse_checksum_line(text):
+              lines = []
+              for raw in text.splitlines():
+                  line = raw.strip()
+                  if not line:
+                      continue
+                  parts = line.split(None, 1)
+                  hexpart = parts[0].lower()
+                  if not re.fullmatch(r"[0-9a-f]{64}", hexpart):
+                      raise RuntimeError("invalid checksum line: %r" % raw[:120])
+                  name = parts[1].lstrip("*").strip() if len(parts) > 1 else ""
+                  if name.startswith("./"):
+                      name = name[2:]
+                  lines.append((hexpart, name))
+              return lines
+
+
+          def expected_release_assets(release):
+              expected = asset_map(release)
+              if not expected:
+                  raise RuntimeError("official release %s has no assets" % release["tag_name"])
+              for name, meta in expected.items():
+                  if not meta["digest"]:
+                      raise RuntimeError(
+                          "official asset %s has no sha256 digest in GitHub metadata" % name
+                      )
+              for name in expected:
+                  if not name.endswith(".sha256") and name + ".sha256" not in expected:
+                      raise RuntimeError("official asset %s has no .sha256 sidecar" % name)
+              return expected
+
+
+          def verify_local_checksums(expected, paths):
+              """Verify all checksum metadata and every downloaded file.
+
+              paths maps asset name -> local path for files present locally.
+              """
+              checksum_targets = {}
+              for name, meta in expected.items():
+                  if not name.endswith(".sha256"):
+                      continue
+                  if name not in paths:
+                      raise RuntimeError("checksum file %s was not downloaded" % name)
+                  actual = sha256_file(paths[name])
+                  if actual != meta["digest"]:
+                      raise RuntimeError(
+                          "checksum file %s hash mismatch: %s != %s"
+                          % (name, actual, meta["digest"])
+                      )
+                  text = open(paths[name], "r", encoding="utf-8").read()
+                  entries = parse_checksum_line(text)
+                  base = name[:-len(".sha256")]
+                  if len(entries) == 1 and not entries[0][1]:
+                      entries = [(entries[0][0], base)]
+                  for hexdigest, target in entries:
+                      if not target:
+                          target = base
+                      if target not in expected:
+                          raise RuntimeError("%s names unknown asset %s" % (name, target))
+                      if hexdigest != expected[target]["digest"]:
+                          raise RuntimeError(
+                              "%s hash for %s does not match official digest" % (name, target)
+                          )
+                      checksum_targets.setdefault(target, set()).add(hexdigest)
+              if "SHA256SUMS" not in expected or "SHA256SUMS" not in paths:
+                  raise RuntimeError("SHA256SUMS asset is missing")
+              sums_text = open(paths["SHA256SUMS"], "r", encoding="utf-8").read()
+              sums_entries = parse_checksum_line(sums_text)
+              if not sums_entries:
+                  raise RuntimeError("SHA256SUMS is empty")
+              for hexdigest, target in sums_entries:
+                  if target not in expected:
+                      raise RuntimeError("SHA256SUMS names unknown asset %s" % target)
+                  if hexdigest != expected[target]["digest"]:
+                      raise RuntimeError(
+                          "SHA256SUMS hash for %s does not match official digest" % target
+                      )
+                  checksum_targets.setdefault(target, set()).add(hexdigest)
+              uncovered = [
+                  name
+                  for name in expected
+                  if not name.endswith(".sha256") and name not in checksum_targets
+              ]
+              if uncovered:
+                  raise RuntimeError("assets not covered by any checksum file: %s" % uncovered)
+              for name, path in paths.items():
+                  if name.endswith(".sha256"):
+                      continue
+                  actual = sha256_file(path)
+                  if actual != expected[name]["digest"]:
+                      raise RuntimeError(
+                          "downloaded asset %s hash mismatch: %s != %s"
+                          % (name, actual, expected[name]["digest"])
+                      )
+
+
+          def verify_release_assets(release, expected, require_published=None):
+              if require_published is not None and bool(release.get("draft")) == require_published:
+                  raise RuntimeError(
+                      "release %s draft state unexpected: %s"
+                      % (release.get("tag_name"), release.get("draft"))
+                  )
+              actual = asset_map(release)
+              extra = sorted(set(actual) - set(expected))
+              missing = sorted(set(expected) - set(actual))
+              if extra or missing:
+                  raise RuntimeError(
+                      "release asset set mismatch: missing=%s extra=%s" % (missing, extra)
+                  )
+              for name, want in expected.items():
+                  got = actual[name]
+                  if got["size"] != want["size"]:
+                      raise RuntimeError(
+                          "release asset %s size mismatch: %s != %s"
+                          % (name, got["size"], want["size"])
+                      )
+                  if got["digest"] != want["digest"]:
+                      raise RuntimeError(
+                          "release asset %s digest mismatch: %s != %s"
+                          % (name, got["digest"], want["digest"])
+                      )
+
+
+          def mirror_release(release, fork_releases_by_tag):
+              tag = release["tag_name"]
+              expected = expected_release_assets(release)
+              fork_release = fork_releases_by_tag.get(tag)
+              if fork_release and not fork_release.get("draft"):
+                  verify_release_assets(fork_release, expected, require_published=True)
+                  log("release %s already mirrored and complete; skipping" % tag)
+                  return fork_release
+
+              tag_commit = resolve_tag_commit(UPSTREAM, tag)
+              fork_tag_exists = False
+              try:
+                  api(
+                      "GET",
+                      "/repos/%s/git/ref/tags/%s" % (FORK, urllib.parse.quote(tag, safe="")),
+                      token=TOKEN,
+                  )
+                  fork_tag_exists = True
+              except RuntimeError:
+                  fork_tag_exists = False
+              if not fork_tag_exists:
+                  api(
+                      "POST",
+                      "/repos/%s/git/refs" % FORK,
+                      token=TOKEN,
+                      body={"ref": "refs/tags/%s" % tag, "sha": tag_commit},
+                  )
+
+              if not fork_release:
+                  body = (release.get("body") or "").rstrip()
+                  note = (
+                      "\n\n---\n"
+                      "Mirrored backup of the official release from `%s` at tag `%s`.\n"
+                      "Every asset is copied unchanged and verified against `SHA256SUMS` "
+                      "and each asset's `.sha256` checksum." % (UPSTREAM, tag)
+                  )
+                  _, fork_release = api(
+                      "POST",
+                      "/repos/%s/releases" % FORK,
+                      token=TOKEN,
+                      body={
+                          "tag_name": tag,
+                          "target_commitish": tag_commit,
+                          "name": release.get("name") or tag,
+                          "body": body + note,
+                          "draft": True,
+                          "prerelease": False,
+                      },
+                  )
+                  log("created draft release %s (id %s)" % (tag, fork_release["id"]))
+              else:
+                  log("resuming draft release %s (id %s)" % (tag, fork_release["id"]))
+
+              release_id = fork_release["id"]
+              existing = asset_map(fork_release)
+              extra_assets = [meta for name, meta in existing.items() if name not in expected]
+              for meta in extra_assets:
+                  api(
+                      "DELETE",
+                      "/repos/%s/releases/assets/%s" % (FORK, meta["id"]),
+                      token=TOKEN,
+                  )
+                  log("removed unexpected draft asset %s" % meta["id"])
+
+              workdir = os.path.join(DOWNLOAD_DIR, tag)
+              if os.path.isdir(workdir):
+                  shutil.rmtree(workdir)
+              os.makedirs(workdir, exist_ok=True)
+
+              to_upload = []
+              for name, want in sorted(expected.items()):
+                  got = existing.get(name)
+                  if got and got["size"] == want["size"] and got["digest"] == want["digest"]:
+                      continue
+                  to_upload.append(name)
+              log("release %s: %d assets expected, %d need upload" % (tag, len(expected), len(to_upload)))
+
+              paths = {}
+              checksum_names = [n for n in expected if n.endswith(".sha256") or n == "SHA256SUMS"]
+              for name in checksum_names:
+                  dest = os.path.join(workdir, name)
+                  download_asset(tag, name, dest)
+                  paths[name] = dest
+
+              for name in to_upload:
+                  if name in paths:
+                      continue
+                  dest = os.path.join(workdir, name)
+                  download_asset(tag, name, dest)
+                  paths[name] = dest
+
+              verify_local_checksums(expected, paths)
+              log("release %s: checksum verification passed" % tag)
+
+              to_upload.sort(key=lambda n: os.path.getsize(paths[n]))
+              for name in to_upload:
+                  want = expected[name]
+                  got = existing.get(name)
+                  if got:
+                      api(
+                          "DELETE",
+                          "/repos/%s/releases/assets/%s" % (FORK, got["id"]),
+                          token=TOKEN,
+                      )
+                  upload_asset(release_id, name, paths[name])
+                  log("uploaded %s (%d bytes)" % (name, want["size"]))
+
+              _, after = api("GET", "/repos/%s/releases/%s" % (FORK, release_id), token=TOKEN)
+              verify_release_assets(after, expected, require_published=False)
+              log("release %s: draft asset names, sizes and digests match official release" % tag)
+
+              _, published = api(
+                  "PATCH",
+                  "/repos/%s/releases/%s" % (FORK, release_id),
+                  token=TOKEN,
+                  body={"draft": False, "prerelease": False},
+              )
+              verify_release_assets(published, expected, require_published=True)
+              log("release %s: published with %d verified assets" % (tag, len(expected)))
+              shutil.rmtree(workdir, ignore_errors=True)
+              return published
+
+
+          def workflow_file_text(ref):
+              _, contents = api(
+                  "GET",
+                  "/repos/%s/contents/%s?ref=%s"
+                  % (FORK, WORKFLOW_PATH, urllib.parse.quote(ref, safe="")),
+                  token=TOKEN,
+              )
+              workflow_text = base64.b64decode(contents["content"]).decode("utf-8")
+              if WORKFLOW_MARKER not in workflow_text:
+                  raise RuntimeError("refusing to install an unexpected workflow file")
+              for forbidden in ("SYNC_UPSTREAM_" + "TOKEN", "merge --no-edit " + "upstream/main"):
+                  if forbidden in workflow_text:
+                      raise RuntimeError("refusing to install the old merge workflow")
+              return workflow_text
+
+
+          def align_main(latest_tag):
+              if not os.environ.get("GITHUB_SHA"):
+                  raise RuntimeError("GITHUB_SHA is missing; cannot read the backup workflow file")
+              workflow_text = workflow_file_text(os.environ["GITHUB_SHA"])
+              _, main_ref = api("GET", "/repos/%s/git/ref/heads/main" % FORK, token=TOKEN)
+              main_sha = main_ref["object"]["sha"]
+              try:
+                  current_text = base64.b64decode(
+                      api(
+                          "GET",
+                          "/repos/%s/contents/%s?ref=%s"
+                          % (FORK, WORKFLOW_PATH, urllib.parse.quote(main_sha, safe="")),
+                          token=TOKEN,
+                      )[1]["content"]
+                  ).decode("utf-8")
+              except Exception:
+                  current_text = None
+              if current_text != workflow_text:
+                  raise RuntimeError(
+                      "main %s does not carry the stable backup workflow; one-time bootstrap alignment is required"
+                      % main_sha
+                  )
+              log("main already carries the stable backup workflow at %s (latest stable %s)" % (main_sha, latest_tag))
+              return main_sha
+
+
+          def main():
+              if not TOKEN:
+                  raise RuntimeError("GH_TOKEN is required")
+              sync_tags()
+              candidates, latest = stable_releases()
+              fork_releases = {
+                  release["tag_name"]: release
+                  for release in get_all("/repos/%s/releases" % FORK, token=TOKEN)
+              }
+              for release in candidates:
+                  mirror_release(release, fork_releases)
+              align_main(latest["tag_name"])
+              log("stable backup complete")
+
+
+          if __name__ == "__main__":
+              try:
+                  main()
+              except Exception as exc:
+                  message = " ".join(str(exc).splitlines())
+                  print(
+                      "::error title=backup-failure::" + message.replace("%", "%25")[:1800],
+                      flush=True,
+                  )
+                  print("ERROR: %s" % exc, file=sys.stderr, flush=True)
+                  sys.exit(1)
+          PY
