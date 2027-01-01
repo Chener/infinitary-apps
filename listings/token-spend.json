@@ -1,0 +1,17 @@
+{
+  "id": "token-spend",
+  "kind": "panel",
+  "name": "Token spend",
+  "description": "See where your tokens go by type of work, model and task difficulty, with estimated cost and averages per task.",
+  "author": "mnguyen57",
+  "repository": "https://github.com/mnguyen57/token-spend",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "0c5a06ba3c59f156267eb18e959b13c9d6882c7d",
+      "listedOn": "2027-01-01"
+    }
+  ],
+  "repositoryId": 1520964583
+}
