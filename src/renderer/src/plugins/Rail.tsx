@@ -111,7 +111,7 @@ export function Rail({
       const ownPadding =
         Number.parseFloat(probed.marginTop) + Number.parseFloat(probed.marginBottom);
       probe.remove();
-      forgetCollapsedHeaderHeights(new Set(panels.map((panel) => panel.id)));
+      forgetCollapsedHeaderHeights(side, new Set(panels.map((panel) => panel.id)));
       const shown = panels.flatMap((panel) => {
         const node = rail.querySelector<HTMLElement>(`[data-side-panel="${CSS.escape(panel.id)}"]`);
         if (!node || node.hasAttribute("data-side-panel-off-rail")) return [];
@@ -127,12 +127,12 @@ export function Rail({
           .querySelector<HTMLElement>(":scope > header")
           ?.getBoundingClientRect().height;
         if (!node.hidden && node.hasAttribute("data-side-panel-collapsed") && ownHeader)
-          rememberCollapsedHeaderHeight(panel.id, ownHeader);
+          rememberCollapsedHeaderHeight(side, panel.id, ownHeader);
         return [
           {
             id: panel.id,
             end: panel.preferredPlacement.y,
-            header: collapsedHeaderHeight(panel.id, header),
+            header: collapsedHeaderHeight(side, panel.id, header),
             body: Math.min(natural, minimum + px("--space-4")),
             collapsed,
             pinned: layout.collapsedPanels[panel.id] === false,

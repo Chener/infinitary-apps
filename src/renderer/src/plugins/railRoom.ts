@@ -1,3 +1,5 @@
+import type { RailSide } from "@shared/plugins/manifest";
+
 /** Visible direct rail children that occupy space, including the rail's own controls. */
 export const RAIL_CONTENTS_SELECTOR =
   "[data-rail] > :is([data-side-panel], [data-create-panel-slot], [data-rail-more]):not([hidden])";
@@ -19,26 +21,30 @@ export type RailRoom = { folded: ReadonlySet<string>; hidden: ReadonlySet<string
 
 /**
  * A panel's collapsed header height, last measured while the panel was
- * visible. A panel hidden in More or drawn expanded has no collapsed header
- * box on screen, so the room ladders and the prompt foot read this rather
- * than zero or the one-row token.
+ * visible, kept per rail side. A panel hidden in More or drawn expanded has
+ * no collapsed header box on screen, so the room ladders and the prompt foot
+ * read this rather than zero or the one-row token. Each rail forgets only
+ * its own panel ids, since both rails measure independently.
  */
-const collapsedHeaderHeights = new Map<string, number>();
+const collapsedHeaderHeights: Record<RailSide, Map<string, number>> = {
+  left: new Map(),
+  right: new Map(),
+};
 
 /** Records the collapsed height of a panel's header, measured while it is visible. */
-export function rememberCollapsedHeaderHeight(id: string, height: number): void {
-  if (Number.isFinite(height) && height > 0) collapsedHeaderHeights.set(id, height);
+export function rememberCollapsedHeaderHeight(side: RailSide, id: string, height: number): void {
+  if (Number.isFinite(height) && height > 0) collapsedHeaderHeights[side].set(id, height);
 }
 
-/** The last remembered collapsed header height for a panel, else `fallback`. */
-export function collapsedHeaderHeight(id: string, fallback: number): number {
-  return collapsedHeaderHeights.get(id) ?? fallback;
+/** The last remembered collapsed header height for a panel on `side`, else `fallback`. */
+export function collapsedHeaderHeight(side: RailSide, id: string, fallback: number): number {
+  return collapsedHeaderHeights[side].get(id) ?? fallback;
 }
 
-/** Forgets headers of panels no longer in the rail. */
-export function forgetCollapsedHeaderHeights(ids: ReadonlySet<string>): void {
-  for (const id of collapsedHeaderHeights.keys())
-    if (!ids.has(id)) collapsedHeaderHeights.delete(id);
+/** Forgets headers of panels no longer on `side`. */
+export function forgetCollapsedHeaderHeights(side: RailSide, ids: ReadonlySet<string>): void {
+  for (const id of collapsedHeaderHeights[side].keys())
+    if (!ids.has(id)) collapsedHeaderHeights[side].delete(id);
 }
 
 /**

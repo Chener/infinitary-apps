@@ -110,18 +110,26 @@ describe("a rail with no room above the main message", () => {
 
 describe("remembered collapsed header heights", () => {
   it("keeps a panel's taller stacked header when its box is hidden or expanded", () => {
-    forgetCollapsedHeaderHeights(new Set());
-    expect(collapsedHeaderHeight("Board", 40)).toBe(40);
-    rememberCollapsedHeaderHeight("Board", 45);
-    expect(collapsedHeaderHeight("Board", 40)).toBe(45);
-    rememberCollapsedHeaderHeight("Board", 0);
-    expect(collapsedHeaderHeight("Board", 40)).toBe(45);
+    forgetCollapsedHeaderHeights("left", new Set());
+    forgetCollapsedHeaderHeights("right", new Set());
+    expect(collapsedHeaderHeight("left", "Board", 40)).toBe(40);
+    rememberCollapsedHeaderHeight("left", "Board", 45);
+    expect(collapsedHeaderHeight("left", "Board", 40)).toBe(45);
+    rememberCollapsedHeaderHeight("left", "Board", 0);
+    expect(collapsedHeaderHeight("left", "Board", 40)).toBe(45);
   });
-  it("forgets panels gone from the rail", () => {
-    rememberCollapsedHeaderHeight("Board", 45);
-    rememberCollapsedHeaderHeight("Tasks", 40);
-    forgetCollapsedHeaderHeights(new Set(["Tasks"]));
-    expect(collapsedHeaderHeight("Board", 40)).toBe(40);
-    expect(collapsedHeaderHeight("Tasks", 40)).toBe(40);
+  it("forgets panels gone from one rail and keeps the other rail", () => {
+    forgetCollapsedHeaderHeights("left", new Set());
+    forgetCollapsedHeaderHeights("right", new Set());
+    rememberCollapsedHeaderHeight("left", "Board", 45);
+    rememberCollapsedHeaderHeight("left", "Tasks", 45);
+    rememberCollapsedHeaderHeight("right", "Board", 50);
+    forgetCollapsedHeaderHeights("left", new Set(["Tasks"]));
+    expect(collapsedHeaderHeight("left", "Board", 40)).toBe(40);
+    expect(collapsedHeaderHeight("left", "Tasks", 40)).toBe(45);
+    expect(collapsedHeaderHeight("right", "Board", 40)).toBe(50);
+    forgetCollapsedHeaderHeights("right", new Set());
+    expect(collapsedHeaderHeight("left", "Tasks", 40)).toBe(45);
+    expect(collapsedHeaderHeight("right", "Board", 40)).toBe(40);
   });
 });

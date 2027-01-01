@@ -106,11 +106,14 @@ function liftedRoomShowsHeaders(rail: HTMLElement, stacked: number): boolean {
   const slot = rail.querySelector<HTMLElement>("[data-create-panel-slot]:not([hidden])");
   // Read each panel's last measured collapsed header height: a panel hidden
   // in More or drawn expanded has no collapsed header box on screen.
+  const side = rail.dataset.rail === "right" ? "right" : "left";
   const headers = [
     ...rail.querySelectorAll<HTMLElement>(
       ":scope > [data-side-panel]:not([data-side-panel-off-rail])",
     ),
-  ].map((panel) => collapsedHeaderHeight(panel.getAttribute("data-side-panel") ?? "", header));
+  ].map((panel) =>
+    collapsedHeaderHeight(side, panel.getAttribute("data-side-panel") ?? "", header),
+  );
   const need =
     headers.reduce((sum, height) => sum + height, 0) +
     Math.max(0, headers.length - 1) * gap +
