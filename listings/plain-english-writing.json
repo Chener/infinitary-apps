@@ -1,0 +1,17 @@
+{
+  "id": "plain-english-writing",
+  "kind": "runbook",
+  "name": "Plain English writing",
+  "description": "Short, active sentences, the result first and full links, in cards, replies, code comments, commits, PRs and tickets. Inspired by ASD-STE100 Simplified Technical English, without its dictionary.",
+  "author": "raskanskyz",
+  "repository": "https://github.com/raskanskyz/plain-english-writing",
+  "repositoryId": 1520868311,
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "d2867dc553865b2464e524b3aed3de2d4b8c4621",
+      "listedOn": "2027-01-01"
+    }
+  ]
+}
