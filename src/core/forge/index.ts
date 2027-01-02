@@ -142,6 +142,7 @@ export { remoteProjectsText } from "./projects";
 export { conditionalGets } from "./providers/github/conditionalGets";
 export { githubLimitOf } from "./providers/github/failures";
 export { githubApiBaseUrl } from "./providers/github/githubForge";
+export { EXPLAINED_OPEN_REFUSALS, readOpenAccess } from "./providers/github/openRefusal";
 export { gitlabReleaseFileCalls } from "./providers/gitlab/api";
 export { GITLAB_PRIVATE_MEDIA_REFUSAL } from "./providers/gitlab/attachments";
 export type { LocatedReleaseFile } from "./releaseFile";

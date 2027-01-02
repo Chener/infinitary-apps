@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "share-open-pull-limit-reason",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Sharing says when the GitHub open pull request limit is why it stopped",
+      "body": "When GitHub refuses to open the pull request for a shared panel or runbook, the answer now says when the GitHub account cannot write to the project and already has open pull requests there, naming how many and the project's limit of 3 open pull requests for accounts without write access (drafts not counted). It says to merge or close one, or get write access, then run the share finish step again instead of showing only GitHub's raw error.",
+      "noPicture": "This changes the words the crewmate shows when a share is refused; no screen changes.",
+      "noDocsSite": "The page about what leaves your computer does not describe sharing failure messages.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

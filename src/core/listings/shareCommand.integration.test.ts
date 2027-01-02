@@ -249,6 +249,47 @@ describe("the share card and its click", () => {
     expect((await share.finish()).data?.published).toBe(true);
   });
 
+  it("explains the open pull request limit in status and finish, then finishes once a slot frees", async () => {
+    hub.pushAccess.set(REGISTRY.toLowerCase(), false);
+    hub.addOpenPull(301, "listing/alpha", { title: "List alpha" });
+    hub.addOpenPull(302, "listing/beta", { title: "List beta" });
+    hub.addOpenPull(303, "listing/gamma", { title: "List gamma" });
+    hub.refuseOpenOver = { limit: 3, status: 404 };
+    const { data } = await draft(panel());
+    const sent = await click(data?.ask);
+    expect(sent.outcome).toMatchObject({ kind: "unknown" });
+    expect(sent.outcome?.why).toContain("these already fill it");
+
+    const stopped = await share.status({});
+    expect(stopped.data?.state).toBe("stopped");
+    const note = String(stopped.data?.note);
+    expect(note).toContain(`This sign-in (${AUTHOR.login}) cannot write to ${REGISTRY}`);
+    expect(note).toContain("has 3 open pull requests there (0 are drafts)");
+    expect(note).toContain("at most 3 open pull requests at a time");
+    expect(note).toContain("Merge or close one of those open pull requests, or get write access");
+    expect(note).toContain("then run infinitary-share-axi finish again");
+    expect(note).not.toContain("Run infinitary-share-axi finish;");
+
+    const blocked = await share.finish();
+    expect(blocked.refused).toBe("refused");
+    expect(blocked.text).toContain("at most 3 open pull requests");
+    expect(blocked.text).toContain("then run infinitary-share-axi finish again");
+    expect(blocked.text).not.toContain("Run infinitary-share-axi finish;");
+    expect(hub.pulls.map(({ number, state }) => [number, state])).toEqual([
+      [301, "open"],
+      [302, "open"],
+      [303, "open"],
+    ]);
+
+    hub.pull(302).state = "closed";
+    const freed = await share.finish();
+    expect(freed.data?.published).toBe(true);
+    expect((await share.status({})).data?.state).toBe("waiting");
+    expect(hub.pull(301)).toMatchObject({ state: "open", title: "List alpha" });
+    expect(hub.pull(303)).toMatchObject({ state: "open", title: "List gamma" });
+    expect(hub.pulls.find((pull) => pull.title === "List tokyo-clock 1.0.0")?.state).toBe("open");
+  });
+
   it("counts a pushed file as sent, though nothing else was", async () => {
     hub.make(`${AUTHOR.login}/tools`, AUTHOR);
     hub.commit(`${AUTHOR.login}/tools`, "main", { "README.md": "my tools\n" });

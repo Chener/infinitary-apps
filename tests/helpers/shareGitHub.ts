@@ -27,6 +27,7 @@ export type StandInPull = {
   owner: string;
   state: "open" | "closed";
   merged: boolean;
+  draft?: boolean;
   createdAt: string;
 };
 type Answer = { status: number; body: unknown };
@@ -37,6 +38,10 @@ export class ShareGitHubStandIn {
   readonly comments: { issue: number; user: { id: number; login: string }; body: string }[] = [];
   /** Pull requests other people opened into a person's own repository, with the files each changes. */
   readonly proposals: { repository: string; number: number; files: string[] }[] = [];
+  /** Whether the project lets the signed-in account push to it, by full name; false when absent. */
+  readonly pushAccess = new Map<string, boolean>();
+  /** Refuses an open while the account already has this many non-draft open pull requests, as GitHub's limit does. */
+  refuseOpenOver: { limit: number; status: number } | undefined;
   /** Every read asked for, in order, by its path. */
   readonly reads: string[] = [];
   /** Every write that landed, in order, as `METHOD /path`. */
@@ -220,6 +225,32 @@ export class ShareGitHubStandIn {
     return pull;
   }
 
+  /** A pull request already open in the project, which a later open must not change. */
+  addOpenPull(
+    number: number,
+    branch: string,
+    options: { owner?: string; draft?: boolean; title?: string } = {},
+  ): StandInPull {
+    const owner = options.owner ?? this.author.login;
+    const fork = `${owner}/infinitary-apps`;
+    const head =
+      (existsSync(this.dir(fork)) ? this.branches(fork).get(branch) : undefined) ?? "c".repeat(40);
+    const pull: StandInPull = {
+      number,
+      title: options.title ?? `Other ${number}`,
+      body: "",
+      head,
+      owner,
+      state: "open",
+      merged: false,
+      draft: options.draft === true,
+      createdAt: new Date(this.now()).toISOString(),
+    };
+    this.pulls.push(pull);
+    this.pullBranches.set(number, branch);
+    return pull;
+  }
+
   readonly call = async (
     method: string,
     path: string,
@@ -267,11 +298,23 @@ export class ShareGitHubStandIn {
       this.make(fullName, this.author, { private: body.private === true });
       return { status: 201, body: this.view(fullName) };
     }
-    if (path === "/search/issues")
+    if (path === "/search/issues") {
+      const query = url.searchParams.get("q") ?? "";
+      if (query.includes("is:pr")) {
+        const drafts = query.includes("draft:true");
+        const total_count = this.pulls.filter(
+          (pull) =>
+            pull.state === "open" &&
+            pull.owner === this.author.login &&
+            (drafts ? pull.draft === true : true),
+        ).length;
+        return { status: 200, body: { total_count, incomplete_results: false, items: [] } };
+      }
       return {
         status: 200,
         body: { items: [{ number: RECORD, title: RECORD_TITLE, locked: true }] },
       };
+    }
     const byId = /^\/repositories\/(\d+)$/.exec(path)?.[1];
     if (byId) {
       const found = [...this.repos].find(([, repo]) => repo.id === Number(byId));
@@ -307,7 +350,23 @@ export class ShareGitHubStandIn {
           .map((pull) => this.pullView(pull)),
       };
     }
-    if (rest === "/pulls" && method === "POST") return this.openPull(body);
+    if (rest === "/pulls" && method === "POST") {
+      const limit = this.refuseOpenOver;
+      const [owner = ""] = String(body.head).split(":");
+      const open = this.pulls.filter(
+        (pull) => pull.state === "open" && pull.owner === owner && pull.draft !== true,
+      ).length;
+      if (limit && open >= limit.limit) {
+        const message =
+          limit.status === 422
+            ? "Validation Failed"
+            : limit.status === 403
+              ? "Forbidden"
+              : "Not Found";
+        return { status: limit.status, body: { message } };
+      }
+      return this.openPull(body);
+    }
     const patched = /^\/pulls\/(\d+)$/.exec(rest)?.[1];
     if (patched && method === "PATCH") {
       Object.assign(this.pull(Number(patched)), body);
@@ -452,6 +511,7 @@ export class ShareGitHubStandIn {
       owner: repo.owner,
       private: repo.private,
       default_branch: "main",
+      permissions: { push: this.pushAccess.get(fullName.toLowerCase()) ?? false, pull: true },
       fork: repo.fork !== undefined,
       ...(repo.fork ? { source: { full_name: repo.fork } } : {}),
     };

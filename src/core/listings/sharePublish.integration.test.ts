@@ -10,7 +10,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { AUTHOR, REGISTRY, ShareGitHubStandIn } from "../../../tests/helpers/shareGitHub";
 import { checkListing } from "../plugins/listingCheck";
 import { type DraftInput, draftShare, draftWithdrawal } from "./shareDraft";
-import { ShareGitHub } from "./shareGitHub";
+import { ShareGitHub, ShareGitHubError } from "./shareGitHub";
 import { publishShare, ShareChanged } from "./sharePublish";
 
 /**
@@ -328,5 +328,55 @@ describe("a share", () => {
     ).rejects.toThrow("agreement changed");
     expect(hub.pulls).toHaveLength(1);
     expect(hub.comments).toEqual([]);
+  });
+});
+
+describe("a listing pull request GitHub refuses to open", () => {
+  const seedThree = () => {
+    hub.addOpenPull(301, "listing/alpha", { title: "List alpha" });
+    hub.addOpenPull(302, "listing/beta", { title: "List beta" });
+    hub.addOpenPull(303, "listing/gamma", { title: "List gamma" });
+  };
+
+  it.each([403, 404, 422])(
+    "explains the open pull request limit when GitHub answers %i",
+    async (status) => {
+      seedThree();
+      hub.refuseOpenOver = { limit: 3, status };
+      const share = await drafted(panel());
+      const caught = await publish(share).then(
+        () => undefined,
+        (error: unknown) => error,
+      );
+      expect(caught).toBeInstanceOf(ShareGitHubError);
+      expect((caught as ShareGitHubError).status).toBe(status);
+      const said = (caught as Error).message;
+      expect(said).toContain(`GitHub answered ${status} to POST /repos/${REGISTRY}/pulls`);
+      expect(said).toContain(`This sign-in (${AUTHOR.login}) cannot write to ${REGISTRY}`);
+      expect(said).toContain("has 3 open pull requests there (0 are drafts)");
+      expect(said).toContain("at most 3 open pull requests at a time");
+      expect(said).toContain("these already fill it");
+      expect(said).toContain("Merge or close one of those open pull requests, or get write access");
+      expect(said).toContain("then run infinitary-share-axi finish again");
+      expect(hub.pulls.map(({ number, state, title }) => [number, state, title])).toEqual([
+        [301, "open", "List alpha"],
+        [302, "open", "List beta"],
+        [303, "open", "List gamma"],
+      ]);
+    },
+  );
+
+  it("keeps GitHub's refusal when the sign-in can write", async () => {
+    hub.pushAccess.set(REGISTRY.toLowerCase(), true);
+    hub.refuseOpenOver = { limit: 0, status: 422 };
+    const share = await drafted(panel());
+    const caught = await publish(share).then(
+      () => undefined,
+      (error: unknown) => error,
+    );
+    expect((caught as Error).message).toBe(
+      `GitHub answered 422 to POST /repos/${REGISTRY}/pulls: Validation Failed`,
+    );
+    expect((caught as Error).message).not.toContain("open pull requests");
   });
 });

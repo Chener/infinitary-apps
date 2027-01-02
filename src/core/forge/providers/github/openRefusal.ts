@@ -24,16 +24,31 @@ export async function readOpenRefusalFacts(reads: {
   const ref = await reads.branchRef();
   if (ref.status === 404) return { branchThere: false };
   if (ref.status !== 200) return undefined;
+  return { branchThere: true, ...(await readOpenAccess(reads)) };
+}
+
+/**
+ * Whether the sign-in can push to the project and, when it cannot, its open
+ * pull requests there: the facts both open_change and a share's refused open
+ * rest on (`readOpenRefusalFacts`, `ShareGitHub.openPull`). A reading that
+ * did not answer leaves the facts unknown, never "not there".
+ */
+export async function readOpenAccess(reads: {
+  read: (path: string) => Promise<unknown>;
+  viewerLogin: () => Promise<string>;
+  /** `/repos/<owner>/<name>` of the project the pull request goes into. */
+  repoPath: string;
+}): Promise<Pick<OpenRefusalFacts, "canPush" | "open">> {
   const repo = (await reads.read(reads.repoPath)) as {
     full_name?: string;
     permissions?: { push?: boolean };
   } | null;
   const push = repo?.permissions?.push;
-  if (typeof push !== "boolean") return { branchThere: true };
-  if (push) return { branchThere: true, canPush: true };
+  if (typeof push !== "boolean") return {};
+  if (push) return { canPush: true };
   const login = await reads.viewerLogin();
   const project = repo?.full_name;
-  if (!login || !project) return { branchThere: true, canPush: false };
+  if (!login || !project) return { canPush: false };
   // Search answers a total, so one short read counts every open pull request however many.
   const count = async (qualifiers: string) => {
     const q = encodeURIComponent(`repo:${project} is:pr is:open author:${login}${qualifiers}`);
@@ -44,5 +59,5 @@ export async function readOpenRefusalFacts(reads: {
     return answer.total_count;
   };
   const [pulls, drafts] = await Promise.all([count(""), count(" draft:true")]);
-  return { branchThere: true, canPush: false, open: { login, project, pulls, drafts } };
+  return { canPush: false, open: { login, project, pulls, drafts } };
 }

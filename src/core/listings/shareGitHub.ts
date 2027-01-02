@@ -1,5 +1,12 @@
 import { SHARE_AGREEMENT_SENTENCE } from "@shared/listingShare";
-import type { ApiReadMethod, ApiWriteMethod, ForgeApiResponse } from "../forge/api";
+import {
+  type ApiReadMethod,
+  type ApiWriteMethod,
+  EXPLAINED_OPEN_REFUSALS,
+  type ForgeApiResponse,
+  readOpenAccess,
+} from "../forge";
+import { shareOpenLimitWords } from "./shareRefusal";
 
 /**
  * GitHub as a share reads and writes it, through the app's own github.com
@@ -214,10 +221,36 @@ export class ShareGitHub {
   async openPull(
     registry: string,
     pull: { title: string; body: string; head: string },
+    account: Account,
   ): Promise<ListingPull> {
     const path = `/repos/${registry}/pulls`;
     const answer = await this.ask("POST", path, { ...pull, base: "registry" });
-    return pullOf(parsed(answer, "POST", path));
+    if (answer.status >= 300) {
+      const refused = refusal(answer, "POST", path);
+      if (EXPLAINED_OPEN_REFUSALS.includes(answer.status)) {
+        const words = await this.limitedWords(registry, account, refused).catch(() => undefined);
+        if (words) throw new ShareGitHubError(words, answer.status);
+      }
+      throw refused;
+    }
+    return pullOf(JSON.parse(answer.body) as Json);
+  }
+
+  /** What GitHub holds after refusing a share's open: write access and open pull requests. */
+  private async limitedWords(
+    registry: string,
+    account: Account,
+    refused: ShareGitHubError,
+  ): Promise<string | undefined> {
+    const access = await readOpenAccess({
+      read: async (path) => {
+        const answer = await this.ask("GET", path);
+        return answer.status >= 200 && answer.status < 300 ? JSON.parse(answer.body) : null;
+      },
+      viewerLogin: async () => account.login,
+      repoPath: `/repos/${registry}`,
+    });
+    return shareOpenLimitWords("GitHub", refused.message, { branchThere: true, ...access });
   }
 
   /** The words of a waiting pull request whose listing a newer share replaced. */
@@ -290,23 +323,25 @@ export class ShareGitHub {
   }
 }
 
-function parsed<T = Json>(answer: ForgeApiResponse, method: string, path: string): T {
-  if (answer.status >= 300) {
-    let said = "";
-    try {
-      const body = JSON.parse(answer.body) as { message?: string; errors?: { message?: string }[] };
-      said = [body.message, ...(body.errors ?? []).map((error) => error.message)]
-        .filter(Boolean)
-        .join(" ");
-    } catch {
-      // The status alone says what happened.
-    }
-    const where = path.split("?")[0];
-    throw new ShareGitHubError(
-      `GitHub answered ${answer.status} to ${method} ${where}${said ? `: ${said}` : ""}`,
-      answer.status,
-    );
+function refusal(answer: ForgeApiResponse, method: string, path: string): ShareGitHubError {
+  let said = "";
+  try {
+    const body = JSON.parse(answer.body) as { message?: string; errors?: { message?: string }[] };
+    said = [body.message, ...(body.errors ?? []).map((error) => error.message)]
+      .filter(Boolean)
+      .join(" ");
+  } catch {
+    // The status alone says what happened.
   }
+  const where = path.split("?")[0];
+  return new ShareGitHubError(
+    `GitHub answered ${answer.status} to ${method} ${where}${said ? `: ${said}` : ""}`,
+    answer.status,
+  );
+}
+
+function parsed<T = Json>(answer: ForgeApiResponse, method: string, path: string): T {
+  if (answer.status >= 300) throw refusal(answer, method, path);
   return JSON.parse(answer.body) as T;
 }
 

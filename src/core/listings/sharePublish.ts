@@ -170,7 +170,9 @@ async function sendListing(
   }
   // Closed since this share opened it: its review answered, and a stopped share asks for no second one.
   const answered = pulls.find((pull) => pull.head === head && pull.openedAt >= host.at);
-  return answered ?? github.openPull(registry, { ...words, head: `${account.login}:${branch}` });
+  return (
+    answered ?? github.openPull(registry, { ...words, head: `${account.login}:${branch}` }, account)
+  );
 }
 
 /** The pull request's own words: the listing's facts, and nothing about the person or their computer. */

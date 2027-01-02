@@ -127,7 +127,11 @@ const SAY = {
   running: "The app is publishing it now.",
   bringing: "The app is bringing GitHub's changes in now.",
   stopped: (why: string) =>
-    `It stopped partway after the captain's click: ${ended(why)} Run ${SHARE_COMMAND} finish; it makes nothing twice and needs no new click.`,
+    `It stopped partway after the captain's click: ${ended(why)}${
+      why.includes(`${SHARE_COMMAND} finish`)
+        ? " It makes nothing twice and needs no new click."
+        : ` Run ${SHARE_COMMAND} finish; it makes nothing twice and needs no new click.`
+    }`,
   notSent: (why: string) =>
     `Not published: ${ended(why)} Draft it again and show its new card to go on.`,
   noPull: "GitHub shows no pull request for this listing.",

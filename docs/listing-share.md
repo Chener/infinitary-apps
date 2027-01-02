@@ -405,6 +405,14 @@ or before the crewmate heard,
 it is told once at the next start (`CardWriteAsks.tellCutPresses`,
 and `tellCutShares` for a share taken before the click marked it untold).
 A finish that fails, such as with no connection, leaves the share stopped, to be finished later.
+When GitHub refuses to open the listing pull request with a 403,
+404 or 422,
+the share reads the same facts as `open_change` (`src/core/forge/providers/github/openRefusal.ts`):
+when the sign-in cannot write to the project and has open pull requests there,
+the answer names that count and the project's limit of 3 open pull requests for accounts without write access (drafts not counted,
+`docs/public-ci.md`),
+and says to merge or close one or get write access,
+then run `finish` again (`src/core/listings/shareRefusal.ts`).
 A share whose account, repository or listing changed since its card needs a new draft and a new click.
 
 ## Taking a listing back
@@ -417,7 +425,12 @@ Copies people already added stay with them, and the author's repository stays as
 Integration, with GitHub played by `tests/helpers/shareGitHub.ts`: real bare repositories on disk and the REST answers a share asks for.
 
 - `src/core/listings/sharePublish.integration.test.ts`: the files and listing shown are what lands, judged by the registry's own rules.
-  It also covers a repository's other files, a new version, sharing again after a refused review, taking back, and what is refused at the draft.
+  It also covers a repository's other files,
+  a new version,
+  sharing again after a refused review,
+  taking back,
+  a refused open explained by the project's open pull request limit,
+  and what is refused at the draft.
   Nothing is pushed while drafting, or once the listing, the repository or the agreement changed since the card.
 - `src/core/listings/shareStopped.bounded.integration.test.ts`: every write of a first share stopped before and after it lands, once and twice in a row, then finished.
 - `src/core/listings/sharePictures.bounded.integration.test.ts`:
@@ -425,7 +438,12 @@ Integration, with GitHub played by `tests/helpers/shareGitHub.ts`: real bare rep
   checked and drafted as a first share and as a new version,
   and a runbook and a take-back,
   which need none.
-- `src/core/listings/shareCommand.integration.test.ts`: what stops a share, the card's strip, the click, following and finishing, and a new version of an item shared under another id.
+- `src/core/listings/shareCommand.integration.test.ts`:
+  what stops a share,
+  the card's strip,
+  the click,
+  following and finishing (including status and finish when GitHub refuses the open at the project's pull request limit),
+  and a new version of an item shared under another id.
 - `src/core/listings/shareVersion.integration.test.ts`: a new version from the start command to the click, for a panel and a runbook:
   both sides' changes in it,
   what was kept out of it,

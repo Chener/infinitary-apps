@@ -7,6 +7,15 @@ export function asSentence(message: string): string {
   return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
+/** The sign-in's open pull requests when it cannot write and has at least one. */
+export function openLimitFacts(
+  facts: OpenRefusalFacts | undefined,
+): NonNullable<OpenRefusalFacts["open"]> | undefined {
+  const open = facts?.open;
+  if (!facts?.branchThere || facts.canPush !== false || !open || open.pulls === 0) return undefined;
+  return open;
+}
+
 /**
  * open_change's words when the sign-in cannot write to the project and
  * already has open pull requests there (#1989): GitHub may be holding it at
@@ -19,8 +28,8 @@ export function openLimitWords(
   message: string,
   facts: OpenRefusalFacts | undefined,
 ): string | undefined {
-  const open = facts?.open;
-  if (!facts?.branchThere || facts.canPush !== false || !open || open.pulls === 0) return undefined;
+  const open = openLimitFacts(facts);
+  if (!open) return undefined;
   // i18n-exempt: open_change's answer, served to a crewmate, never shown to a person
   const pulls = `${open.pulls} open pull request${open.pulls === 1 ? "" : "s"}`;
   // i18n-exempt: open_change's answer, served to a crewmate, never shown to a person
