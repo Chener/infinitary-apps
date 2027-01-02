@@ -1,0 +1,17 @@
+{
+  "id": "ai-usage",
+  "kind": "panel",
+  "name": "AI usage",
+  "description": "Shows the quota left on your AI subscriptions and today's API spend.",
+  "author": "Chener",
+  "repository": "https://github.com/Chener/ai-usage",
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "commit": "905a892cab7d7118b3cb8d75cec33bb8a53cc64c",
+      "listedOn": "2027-01-02"
+    }
+  ],
+  "repositoryId": 1521306487
+}
